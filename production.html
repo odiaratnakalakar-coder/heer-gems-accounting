@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101828">
+<title>Heer Gems | Production Management</title>
+<style>
+:root{--navy:#101828;--navy2:#1d2939;--gold:#d6ad60;--bg:#f4f6fa;--white:#fff;--text:#182230;--muted:#667085;--green:#079455;--red:#d92d20;--border:#eaecf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Odia","Nirmala UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:18px}
+.login-card{background:#fff;width:100%;max-width:420px;padding:26px;border-radius:16px;border:1px solid var(--border);box-shadow:0 8px 30px #10182812}
+.brand{text-align:center;margin-bottom:22px}.brand h1{color:#b8872f;font-size:25px}.brand p{color:var(--muted);font-size:13px;margin-top:6px}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;outline:none;color:var(--text)}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--navy);color:#fff;font-size:13px;font-weight:600}
+.btn:hover{opacity:.9}.btn-gold{background:var(--gold);color:#101828}.btn-red{background:#fee4e2;color:var(--red)}.btn-light{background:#eef2f6;color:#344054}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.login-card .btn{width:100%}
+.login-msg{font-size:13px;line-height:1.5;margin-top:12px;color:var(--red)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--navy);color:#fff;padding:22px 14px;flex-shrink:0}
+.sidebar .brand{text-align:left;padding:4px 8px 20px;border-bottom:1px solid #344054}
+.sidebar .brand h1{font-size:22px}.sidebar .brand p{color:#d0d5dd}
+.menu-title{color:#98a2b3;font-size:11px;margin:20px 10px 9px}
+.menu button{display:block;width:100%;text-align:left;padding:12px;margin-bottom:5px;border:0;border-radius:8px;background:transparent;color:#d0d5dd;font-size:14px}
+.menu button.active,.menu button:hover{background:#344054;color:var(--gold)}
+.side-foot{margin-top:28px;padding:12px 8px;color:#98a2b3;font-size:12px;line-height:1.7}
+.main{flex:1;min-width:0}
+.topbar{background:#fff;padding:15px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar h2{font-size:19px}.topbar p{font-size:12px;color:var(--muted);margin-top:5px}
+.top-actions{display:flex;gap:8px;align-items:center}.top-actions select{width:auto;max-width:150px}
+.content{padding:22px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(115deg,#101828,#344054);color:#fff;border-radius:13px;padding:24px;margin-bottom:18px}
+.hero h2{color:var(--gold);font-size:24px;margin-bottom:8px}.hero p{font-size:14px;color:#e4e7ec;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.card,.panel{background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 2px 5px #10182808}
+.card{padding:17px;min-width:0}.card-label{font-size:12px;color:var(--muted);margin-bottom:10px}.card-value{font-size:24px;font-weight:700;overflow-wrap:anywhere}.card-note{font-size:11px;color:var(--muted);margin-top:8px}
+.gold{color:#b8872f}.green{color:var(--green)}.red{color:var(--red)}
+.panel{margin-bottom:18px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-head h3{font-size:16px}.panel-body{padding:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.toolbar{margin:0 0 13px}.toolbar input{flex:1;min-width:140px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 13px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#f9fafb;color:#475467;font-weight:700}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;background:#f2f4f7;font-size:11px}
+.notice{padding:12px;border-radius:8px;background:#fffaeb;border:1px solid #fedf89;color:#93370d;font-size:13px;line-height:1.6;margin-bottom:16px}
+.status{font-size:12px;color:var(--muted)}
+.month-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.month-tools .field{margin:0;min-width:160px}
+.dept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dept-box{padding:13px;border:1px solid var(--border);border-radius:9px;background:#fcfcfd}
+.dept-box h4{font-size:14px;margin-bottom:8px}
+.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:210px}}
+@media(max-width:650px){
+ .app{display:block}.sidebar{width:100%;padding:12px}.sidebar .brand{padding:4px 5px 10px;margin-bottom:8px}
+ .sidebar .brand h1{font-size:20px}.menu-title,.side-foot{display:none}
+ .menu{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px}.menu button{width:auto;flex-shrink:0;white-space:nowrap;margin:0;padding:10px;font-size:12px}
+ .topbar{padding:12px}.topbar h2{font-size:16px}.top-actions select{max-width:115px;font-size:12px}
+ .content{padding:12px}.hero{padding:18px}.hero h2{font-size:20px}
+ .cards{gap:9px}.card{padding:12px}.card-value{font-size:20px}.card-label{font-size:11px}
+ .panel-head,.panel-body{padding:12px}.form-grid{grid-template-columns:1fr}.dept-grid{grid-template-columns:1fr}
+}
+@media print{
+ .sidebar,.topbar,.no-print,.form-actions,.toolbar{display:none!important}
+ .app,.main{display:block;width:100%}.content{padding:0}.page{display:none!important}
+ .page.active{display:block!important}body{background:#fff}.panel,.card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand"><h1>💎 HEER GEMS</h1><p>Production Management System</p></div>
+  <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email" required></div>
+  <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required></div>
+  <button id="loginBtn" class="btn btn-gold">Login</button>
+  <p id="loginMsg" class="login-msg"></p>
+ </div>
+</div>
+
+<div id="appScreen" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><h1>💎 HEER GEMS</h1><p>Production Management</p></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav class="menu">
+   <button class="active" data-page="dashboard">📊 Dashboard</button>
+   <button data-page="entry">📝 Daily Entry</button>
+   <button data-page="records">📋 Records</button>
+   <button data-page="reports">📈 Monthly Reports</button>
+  </nav>
+  <div class="side-foot">Heer Gems<br>Production Unit<br><span id="userEmail"></span></div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div><h2 id="pageTitle">Dashboard</h2><p id="todayText"></p></div>
+   <div class="top-actions"><span class="status" id="syncStatus">Connected</span><button class="btn btn-light no-print" id="logoutBtn">Logout</button></div>
+  </header>
+  <div class="content">
+
+   <section class="page active" id="dashboard">
+    <div class="hero"><h2>Welcome to Heer Gems</h2><p>Daily production, ripening, cancel and karigar records in one place.</p></div>
+    <div class="cards">
+     <div class="card"><div class="card-label">Today's Total Karigar</div><div class="card-value" id="todayKarigar">0</div><div class="card-note">Across all departments</div></div>
+     <div class="card"><div class="card-label">Today's Production</div><div class="card-value gold" id="todayProduction">0</div><div class="card-note">Pieces</div></div>
+     <div class="card"><div class="card-label">Today's Ripening</div><div class="card-value green" id="todayRipening">0</div><div class="card-note">Pieces</div></div>
+     <div class="card"><div class="card-label">Today's Cancel</div><div class="card-value red" id="todayCancel">0</div><div class="card-note">Pieces</div></div>
+    </div>
+    <div class="panel">
+     <div class="panel-head"><h3>Today's Department Summary</h3><button class="btn btn-gold no-print" onclick="showPage('entry')">+ Add Entry</button></div>
+     <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th></tr></thead><tbody id="todayTable"></tbody></table></div>
+    </div>
+   </section>
+
+   <section class="page" id="entry">
+    <div class="panel">
+     <div class="panel-head"><h3 id="entryHeading">Daily Production Entry</h3><span class="badge">Unit: Piece</span></div>
+     <div class="panel-body">
+      <div class="notice">ପ୍ରତ୍ୟେକ ବିଭାଗର ଦୈନିକ ହିସାବ ଏଠାରେ ଲେଖନ୍ତୁ। ଏକ ତାରିଖରେ ଏକ ବିଭାଗ ପାଇଁ ଏକାଧିକ ରେକର୍ଡ ରଖିପାରିବେ।</div>
+      <form id="entryForm">
+       <input type="hidden" id="editId">
+       <div class="form-grid">
+        <div class="field"><label for="entryDate">Date *</label><input type="date" id="entryDate" required></div>
+        <div class="field"><label for="department">Department *</label><select id="department" required><option value="">Select Department</option><option>Talia 1</option><option>Talia 2</option><option>Pel 1</option><option>Mathala 1</option><option>Mathala 2</option></select></div>
+        <div class="field"><label for="karigar">Total Karigar *</label><input type="number" id="karigar" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="production">Total Production (Piece) *</label><input type="number" id="production" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="ripening">Total Ripening (Piece) *</label><input type="number" id="ripening" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="cancel">Total Cancel (Piece) *</label><input type="number" id="cancel" min="0" step="1" value="0" required></div>
+        <div class="field" style="grid-column:1/-1"><label for="remarks">Remarks (Optional)</label><input id="remarks" maxlength="250" placeholder="Any note"></div>
+       </div>
+       <div class="form-actions"><button class="btn btn-gold" id="saveEntryBtn" type="submit">Save Entry</button><button class="btn btn-light" type="button" id="clearEntryBtn">Clear</button></div>
+      </form>
+     </div>
+    </div>
+   </section>
+
+   <section class="page" id="records">
+    <div class="panel">
+     <div class="panel-head"><h3>Daily Production Records</h3><button class="btn no-print" onclick="window.print()">Print</button></div>
+     <div class="panel-body">
+      <div class="toolbar"><input id="recordSearch" placeholder="Search date or department..."><input id="recordMonth" type="month" aria-label="Filter month"></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th><th>Remarks</th><th class="no-print">Action</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
+     </div>
+    </div>
+   </section>
+
+   <section class="page" id="reports">
+    <div class="panel">
+     <div class="panel-head"><h3>Monthly Production Report</h3><button class="btn no-print" onclick="window.print()">Print / Save PDF</button></div>
+     <div class="panel-body">
+      <div class="month-tools no-print"><div class="field"><label for="reportMonth">Select Month</label><input type="month" id="reportMonth"></div><button class="btn btn-gold" id="refreshReportBtn">Show Report</button></div>
+      <h3 id="reportTitle" style="margin:18px 0 12px">Monthly Summary</h3>
+      <div class="cards">
+       <div class="card"><div class="card-label">Total Karigar</div><div class="card-value" id="monthKarigar">0</div></div>
+       <div class="card"><div class="card-label">Total Production</div><div class="card-value gold" id="monthProduction">0</div></div>
+       <div class="card"><div class="card-label">Total Ripening</div><div class="card-value green" id="monthRipening">0</div></div>
+       <div class="card"><div class="card-label">Total Cancel</div><div class="card-value red" id="monthCancel">0</div></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+       <div class="panel-head"><h3>Department-wise Monthly Total</h3></div>
+       <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th></tr></thead><tbody id="monthlyDeptTable"></tbody></table></div>
+      </div>
+      <div class="panel">
+       <div class="panel-head"><h3>Daily Totals</h3></div>
+       <div class="table-wrap"><table><thead><tr><th>Date</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th></tr></thead><tbody id="monthlyDailyTable"></tbody></table></div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+  </div>
+  <div class="footer">Heer Gems Production Management System</div>
+ </main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* Firebase project: heer-gems-accounting
+   If your Firebase Console shows a different apiKey/appId, replace only those values below. */
+const firebaseConfig = {
+ apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+ authDomain: "heer-gems-accounting.firebaseapp.com",
+ projectId: "heer-gems-accounting",
+ storageBucket: "heer-gems-accounting.firebasestorage.app",
+ messagingSenderId: "402585164284",
+ appId: "1:402585164284:web:f84b1f138f2a15ef2f7a79"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const COLLECTION = "heer_gems_production_daily";
+const DEPARTMENTS = ["Talia 1","Talia 2","Pel 1","Mathala 1","Mathala 2"];
+let allRecords = [];
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+const todayISO = () => {
+ const d = new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+};
+const num = v => Math.max(0, Number(v)||0);
+const fmt = v => num(v).toLocaleString("en-IN");
+const monthNow = () => todayISO().slice(0,7);
+
+$("entryDate").value = todayISO();
+$("reportMonth").value = monthNow();
+$("recordMonth").value = monthNow();
+$("todayText").textContent = new Date().toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+
+window.showPage = function(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+ document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={dashboard:"Dashboard",entry:"Daily Production Entry",records:"Production Records",reports:"Monthly Reports"};
+ $("pageTitle").textContent=titles[page]||"Heer Gems";
+ if(page==="reports") renderMonthlyReport();
+ if(page==="records") renderRecords();
+};
+
+document.querySelectorAll(".menu button").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
+ $("loginMsg").textContent="";
+ if(!email||!password){$("loginMsg").textContent="Email ଓ Password ଲେଖନ୍ତୁ।";return;}
+ $("loginBtn").disabled=true;$("loginBtn").textContent="Logging in...";
+ try{await signInWithEmailAndPassword(auth,email,password);}
+ catch(e){$("loginMsg").textContent=authMessage(e);}
+ finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Login";}
+});
+$("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+
+function authMessage(e){
+ const code=e?.code||"";
+ if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Email କିମ୍ବା Password ଠିକ୍ ନୁହେଁ।";
+ if(code.includes("too-many-requests"))return "ଅଧିକ ଚେଷ୍ଟା ହୋଇଛି। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
+ return "Login ହେଲା ନାହିଁ: "+(e?.message||code);
+}
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(user){
+  $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
+  $("userEmail").textContent=user.email||"Signed in";
+  await loadRecords();
+ }else{
+  $("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+ }
+});
+
+async function loadRecords(){
+ $("syncStatus").textContent="Loading...";
+ try{
+  const q=query(collection(db,COLLECTION),orderBy("date","desc"));
+  const snap=await getDocs(q);
+  allRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("syncStatus").textContent="Firebase Connected";
+  renderAll();
+ }catch(e){
+  console.error(e);$("syncStatus").textContent="Load error";
+  alert("ଡାଟା ଲୋଡ୍ ହେଲା ନାହିଁ। Firebase Rules ଓ Internet ଯାଞ୍ଚ କରନ୍ତୁ।\n"+e.message);
+ }
+}
+function sumRows(rows,key){return rows.reduce((s,r)=>s+num(r[key]),0);}
+function emptyRow(cols,msg="No records found"){return `<tr><td class="empty" colspan="${cols}">${msg}</td></tr>`;}
+
+function renderDashboard(){
+ const today=allRecords.filter(r=>r.date===todayISO());
+ $("todayKarigar").textContent=fmt(sumRows(today,"karigar"));
+ $("todayProduction").textContent=fmt(sumRows(today,"production"));
+ $("todayRipening").textContent=fmt(sumRows(today,"ripening"));
+ $("todayCancel").textContent=fmt(sumRows(today,"cancel"));
+ $("todayTable").innerHTML=DEPARTMENTS.map(dep=>{
+  const rows=today.filter(r=>r.department===dep);
+  return `<tr><td>${dep}</td><td>${fmt(sumRows(rows,"karigar"))}</td><td>${fmt(sumRows(rows,"production"))}</td><td>${fmt(sumRows(rows,"ripening"))}</td><td>${fmt(sumRows(rows,"cancel"))}</td></tr>`;
+ }).join("")||emptyRow(5);
+}
+function renderRecords(){
+ const search=$("recordSearch").value.trim().toLowerCase();
+ const month=$("recordMonth").value;
+ const rows=allRecords.filter(r=>(!month||String(r.date||"").startsWith(month))&&(!search||`${r.date} ${r.department} ${r.remarks||""}`.toLowerCase().includes(search)));
+ $("recordsTable").innerHTML=rows.length?rows.map(r=>`<tr>
+ <td>${r.date||""}</td><td>${r.department||""}</td><td>${fmt(r.karigar)}</td><td>${fmt(r.production)}</td><td>${fmt(r.ripening)}</td><td>${fmt(r.cancel)}</td><td>${escapeHTML(r.remarks||"")}</td>
+ <td class="no-print"><button class="btn btn-light" onclick="editRecord('${r.id}')">Edit</button> <button class="btn btn-red" onclick="removeRecord('${r.id}')">Delete</button></td></tr>`).join(""):emptyRow(8);
+}
+function renderMonthlyReport(){
+ const month=$("reportMonth").value||monthNow();
+ const rows=allRecords.filter(r=>String(r.date||"").startsWith(month));
+ $("reportTitle").textContent="Monthly Summary — "+month;
+ $("monthKarigar").textContent=fmt(sumRows(rows,"karigar"));
+ $("monthProduction").textContent=fmt(sumRows(rows,"production"));
+ $("monthRipening").textContent=fmt(sumRows(rows,"ripening"));
+ $("monthCancel").textContent=fmt(sumRows(rows,"cancel"));
+ $("monthlyDeptTable").innerHTML=DEPARTMENTS.map(dep=>{
+  const list=rows.filter(r=>r.department===dep);
+  return `<tr><td>${dep}</td><td>${fmt(sumRows(list,"karigar"))}</td><td>${fmt(sumRows(list,"production"))}</td><td>${fmt(sumRows(list,"ripening"))}</td><td>${fmt(sumRows(list,"cancel"))}</td></tr>`;
+ }).join("")+`<tr><th>Grand Total</th><th>${fmt(sumRows(rows,"karigar"))}</th><th>${fmt(sumRows(rows,"production"))}</th><th>${fmt(sumRows(rows,"ripening"))}</th><th>${fmt(sumRows(rows,"cancel"))}</th></tr>`;
+ const byDate={};
+ rows.forEach(r=>{const d=r.date||"Unknown";if(!byDate[d])byDate[d]=[];byDate[d].push(r);});
+ const dates=Object.keys(byDate).sort();
+ $("monthlyDailyTable").innerHTML=dates.length?dates.map(d=>`<tr><td>${d}</td><td>${fmt(sumRows(byDate[d],"karigar"))}</td><td>${fmt(sumRows(byDate[d],"production"))}</td><td>${fmt(sumRows(byDate[d],"ripening"))}</td><td>${fmt(sumRows(byDate[d],"cancel"))}</td></tr>`).join(""):emptyRow(5);
+}
+function renderAll(){renderDashboard();renderRecords();renderMonthlyReport();}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+$("entryForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser){alert("ପ୍ରଥମେ Login କରନ୍ତୁ।");return;}
+ const id=$("editId").value;
+ const record={
+  date:$("entryDate").value,
+  department:$("department").value,
+  karigar:num($("karigar").value),
+  production:num($("production").value),
+  ripening:num($("ripening").value),
+  cancel:num($("cancel").value),
+  remarks:$("remarks").value.trim(),
+  updatedAt:serverTimestamp(),
+  updatedBy:currentUser.uid
+ };
+ if(!record.date||!record.department){alert("Date ଓ Department ଚୟନ କରନ୍ତୁ।");return;}
+ $("saveEntryBtn").disabled=true;$("saveEntryBtn").textContent="Saving...";
+ try{
+  if(id){await updateDoc(doc(db,COLLECTION,id),record);}
+  else{record.createdAt=serverTimestamp();record.createdBy=currentUser.uid;await addDoc(collection(db,COLLECTION),record);}
+  clearEntry();await loadRecords();showPage("records");
+  alert(id?"ରେକର୍ଡ Update ହୋଇଛି।":"ରେକର୍ଡ Save ହୋଇଛି।");
+ }catch(err){console.error(err);alert("Save ହେଲା ନାହିଁ। "+err.message);}
+ finally{$("saveEntryBtn").disabled=false;$("saveEntryBtn").textContent="Save Entry";}
+});
+function clearEntry(){
+ $("entryForm").reset();$("editId").value="";$("entryDate").value=todayISO();
+ $("karigar").value=0;$("production").value=0;$("ripening").value=0;$("cancel").value=0;
+ $("entryHeading").textContent="Daily Production Entry";$("saveEntryBtn").textContent="Save Entry";
+}
+$("clearEntryBtn").addEventListener("click",clearEntry);
+
+window.editRecord=function(id){
+ const r=allRecords.find(x=>x.id===id);if(!r)return;
+ $("editId").value=r.id;$("entryDate").value=r.date||todayISO();$("department").value=r.department||"";
+ $("karigar").value=num(r.karigar);$("production").value=num(r.production);$("ripening").value=num(r.ripening);$("cancel").value=num(r.cancel);$("remarks").value=r.remarks||"";
+ $("entryHeading").textContent="Edit Production Entry";$("saveEntryBtn").textContent="Update Entry";showPage("entry");window.scrollTo(0,0);
+};
+window.removeRecord=async function(id){
+ if(!confirm("ଏହି ରେକର୍ଡ Delete କରିବେ କି? ଏହା ପୁଣି ଫେରାଇ ଆଣିବା କଷ୍ଟକର।"))return;
+ try{await deleteDoc(doc(db,COLLECTION,id));await loadRecords();alert("ରେକର୍ଡ Delete ହୋଇଛି।");}
+ catch(e){alert("Delete ହେଲା ନାହିଁ। "+e.message);}
+};
+$("recordSearch").addEventListener("input",renderRecords);
+$("recordMonth").addEventListener("change",renderRecords);
+$("refreshReportBtn").addEventListener("click",renderMonthlyReport);
+$("reportMonth").addEventListener("change",renderMonthlyReport);
+</script>
+</body>
+</html>
