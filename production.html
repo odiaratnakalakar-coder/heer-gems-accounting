@@ -108,16 +108,16 @@ th{background:#f9fafb;color:#475467;font-weight:700}
   <div class="content">
 
    <section class="page active" id="dashboard">
-    <div class="hero"><h2>Welcome to Heer Gems</h2><p>Daily production, ripening, cancel and karigar records in one place.</p></div>
+    <div class="hero"><h2>Welcome to Heer Gems</h2><p>Daily production, repairing, cancel and karigar records in one place.</p></div>
     <div class="cards">
      <div class="card"><div class="card-label">Today's Total Karigar</div><div class="card-value" id="todayKarigar">0</div><div class="card-note">Across all departments</div></div>
      <div class="card"><div class="card-label">Today's Production</div><div class="card-value gold" id="todayProduction">0</div><div class="card-note">Pieces</div></div>
-     <div class="card"><div class="card-label">Today's Ripening</div><div class="card-value green" id="todayRipening">0</div><div class="card-note">Pieces</div></div>
+     <div class="card"><div class="card-label">Today's Repairing</div><div class="card-value green" id="todayRepairing">0</div><div class="card-note">Pieces</div></div>
      <div class="card"><div class="card-label">Today's Cancel</div><div class="card-value red" id="todayCancel">0</div><div class="card-note">Pieces</div></div>
     </div>
     <div class="panel">
      <div class="panel-head"><h3>Today's Department Summary</h3><button class="btn btn-gold no-print" onclick="showPage('entry')">+ Add Entry</button></div>
-     <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th></tr></thead><tbody id="todayTable"></tbody></table></div>
+     <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="todayTable"></tbody></table></div>
     </div>
    </section>
 
@@ -133,7 +133,7 @@ th{background:#f9fafb;color:#475467;font-weight:700}
         <div class="field"><label for="department">Department *</label><select id="department" required><option value="">Select Department</option><option>Talia 1</option><option>Talia 2</option><option>Pel 1</option><option>Mathala 1</option><option>Mathala 2</option></select></div>
         <div class="field"><label for="karigar">Total Karigar *</label><input type="number" id="karigar" min="0" step="1" value="0" required></div>
         <div class="field"><label for="production">Total Production (Piece) *</label><input type="number" id="production" min="0" step="1" value="0" required></div>
-        <div class="field"><label for="ripening">Total Ripening (Piece) *</label><input type="number" id="ripening" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="ripening">Total Repairing (Piece) *</label><input type="number" id="ripening" min="0" step="1" value="0" required></div>
         <div class="field"><label for="cancel">Total Cancel (Piece) *</label><input type="number" id="cancel" min="0" step="1" value="0" required></div>
         <div class="field" style="grid-column:1/-1"><label for="remarks">Remarks (Optional)</label><input id="remarks" maxlength="250" placeholder="Any note"></div>
        </div>
@@ -148,7 +148,7 @@ th{background:#f9fafb;color:#475467;font-weight:700}
      <div class="panel-head"><h3>Daily Production Records</h3><button class="btn no-print" onclick="window.print()">Print</button></div>
      <div class="panel-body">
       <div class="toolbar"><input id="recordSearch" placeholder="Search date or department..."><input id="recordMonth" type="month" aria-label="Filter month"></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th><th>Remarks</th><th class="no-print">Action</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th><th>Remarks</th><th class="no-print">Action</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
      </div>
     </div>
    </section>
@@ -162,16 +162,16 @@ th{background:#f9fafb;color:#475467;font-weight:700}
       <div class="cards">
        <div class="card"><div class="card-label">Total Karigar</div><div class="card-value" id="monthKarigar">0</div></div>
        <div class="card"><div class="card-label">Total Production</div><div class="card-value gold" id="monthProduction">0</div></div>
-       <div class="card"><div class="card-label">Total Ripening</div><div class="card-value green" id="monthRipening">0</div></div>
+       <div class="card"><div class="card-label">Total Repairing</div><div class="card-value green" id="monthRepairing">0</div></div>
        <div class="card"><div class="card-label">Total Cancel</div><div class="card-value red" id="monthCancel">0</div></div>
       </div>
       <div class="panel" style="margin-top:12px">
        <div class="panel-head"><h3>Department-wise Monthly Total</h3></div>
-       <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th></tr></thead><tbody id="monthlyDeptTable"></tbody></table></div>
+       <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDeptTable"></tbody></table></div>
       </div>
       <div class="panel">
        <div class="panel-head"><h3>Daily Totals</h3></div>
-       <div class="table-wrap"><table><thead><tr><th>Date</th><th>Karigar</th><th>Production</th><th>Ripening</th><th>Cancel</th></tr></thead><tbody id="monthlyDailyTable"></tbody></table></div>
+       <div class="table-wrap"><table><thead><tr><th>Date</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDailyTable"></tbody></table></div>
       </div>
      </div>
     </div>
@@ -280,7 +280,7 @@ function renderDashboard(){
  const today=allRecords.filter(r=>r.date===todayISO());
  $("todayKarigar").textContent=fmt(sumRows(today,"karigar"));
  $("todayProduction").textContent=fmt(sumRows(today,"production"));
- $("todayRipening").textContent=fmt(sumRows(today,"ripening"));
+ $("todayRepairing").textContent=fmt(sumRows(today,"ripening"));
  $("todayCancel").textContent=fmt(sumRows(today,"cancel"));
  $("todayTable").innerHTML=DEPARTMENTS.map(dep=>{
   const rows=today.filter(r=>r.department===dep);
@@ -301,7 +301,7 @@ function renderMonthlyReport(){
  $("reportTitle").textContent="Monthly Summary — "+month;
  $("monthKarigar").textContent=fmt(sumRows(rows,"karigar"));
  $("monthProduction").textContent=fmt(sumRows(rows,"production"));
- $("monthRipening").textContent=fmt(sumRows(rows,"ripening"));
+ $("monthRepairing").textContent=fmt(sumRows(rows,"ripening"));
  $("monthCancel").textContent=fmt(sumRows(rows,"cancel"));
  $("monthlyDeptTable").innerHTML=DEPARTMENTS.map(dep=>{
   const list=rows.filter(r=>r.department===dep);
