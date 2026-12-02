@@ -3,234 +3,188 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101828">
-<title>Heer Gems | Production Management</title>
-
+<title>HEER GEMS | Production Management</title>
 <style>
-:root{
- --navy:#101828;--navy2:#1d2939;--gold:#d6ad60;
- --bg:#f4f6fa;--white:#fff;--text:#182230;
- --muted:#667085;--green:#079455;--red:#d92d20;
- --border:#eaecf0;
-}
+:root{--navy:#101828;--navy2:#344054;--gold:#d6ad60;--bg:#f4f6fa;--text:#182230;--muted:#667085;--green:#079455;--red:#d92d20;--border:#eaecf0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,"Noto Sans Odia","Nirmala UI",sans-serif;background:var(--bg);color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-input,select{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
-.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:#fff;font-size:13px;font-weight:600}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-light{background:#eef2f6;color:#344054}
-.btn-red{background:#fee4e2;color:var(--red)}
-.btn:disabled{opacity:.5}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:18px}
-.login-card{background:#fff;width:100%;max-width:420px;padding:26px;border-radius:16px;border:1px solid var(--border);box-shadow:0 8px 30px #10182812}
-.brand{text-align:center;margin-bottom:22px}
-.brand h1{color:#b8872f;font-size:25px}
-.brand p{color:var(--muted);font-size:13px;margin-top:6px}
-.field{margin-bottom:13px;min-width:0}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
-.login-card .btn{width:100%}
-.login-msg{font-size:13px;margin-top:12px;color:var(--red)}
+input,select{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:8px;background:white}
+.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-size:13px;font-weight:bold}
+.goldbtn{background:var(--gold);color:var(--navy)}
+.lightbtn{background:#eef2f6;color:#344054}
+.redbtn{background:#fee4e2;color:var(--red)}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px}
+.loginbox{background:white;padding:25px;border-radius:15px;width:100%;max-width:400px}
+.loginbox h1{text-align:center;color:#b8872f;margin-bottom:8px}
+.loginbox p{text-align:center;color:var(--muted);margin-bottom:20px}
+.field{margin-bottom:12px;min-width:0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
 .app{display:flex;min-height:100vh}
-.sidebar{width:240px;background:var(--navy);color:#fff;padding:22px 14px;flex-shrink:0}
-.sidebar .brand{text-align:left;padding:4px 8px 20px;border-bottom:1px solid #344054}
-.sidebar .brand h1{font-size:22px}
-.sidebar .brand p{color:#d0d5dd}
-.menu-title{color:#98a2b3;font-size:11px;margin:20px 10px 9px}
-.menu button{display:block;width:100%;text-align:left;padding:12px;margin-bottom:5px;border:0;border-radius:8px;background:transparent;color:#d0d5dd;font-size:14px}
+.sidebar{width:235px;background:var(--navy);color:white;padding:15px;flex-shrink:0}
+.brand{padding:10px;border-bottom:1px solid #344054;margin-bottom:15px}
+.brand h2{color:var(--gold)}
+.brand p{font-size:12px;color:#d0d5dd}
+.menu button{display:block;width:100%;text-align:left;padding:12px;margin:4px 0;border:0;border-radius:8px;background:transparent;color:white}
 .menu button.active,.menu button:hover{background:#344054;color:var(--gold)}
-.side-foot{margin-top:28px;padding:12px 8px;color:#98a2b3;font-size:12px;line-height:1.7}
 .main{flex:1;min-width:0}
-.topbar{background:#fff;padding:15px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.topbar h2{font-size:19px}
-.topbar p{font-size:12px;color:var(--muted);margin-top:5px}
-.top-actions{display:flex;gap:8px;align-items:center}
-.top-actions select{width:auto;max-width:150px}
-.content{padding:22px}
-.page{display:none}
-.page.active{display:block}
-.hero{background:linear-gradient(115deg,#101828,#344054);color:#fff;border-radius:13px;padding:24px;margin-bottom:18px}
-.hero h2{color:var(--gold);font-size:23px;margin-bottom:8px}
-.hero p{font-size:14px;color:#e4e7ec;line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
-.card,.panel{background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 2px 5px #10182808}
-.card{padding:16px;min-width:0}
-.card-label{font-size:12px;color:var(--muted);margin-bottom:10px}
-.card-value{font-size:23px;font-weight:700;overflow-wrap:anywhere}
-.card-note{font-size:11px;color:var(--muted);margin-top:8px}
-.gold{color:#b8872f}.green{color:var(--green)}.red{color:var(--red)}
-.panel{margin-bottom:18px;overflow:hidden}
-.panel-head{padding:15px 17px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.panel-head h3{font-size:16px}
-.panel-body{padding:17px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.form-actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.toolbar{margin:0 0 13px}
+.topbar{background:white;padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar select{width:auto;max-width:140px}
+.content{padding:20px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(115deg,#101828,#344054);color:white;border-radius:12px;padding:20px;margin-bottom:16px}
+.hero h2{color:var(--gold);margin-bottom:7px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.card,.panel{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.card{padding:14px;min-width:0}
+.card small{color:var(--muted)}
+.card strong{display:block;font-size:22px;margin-top:8px;overflow-wrap:anywhere}
+.panel{margin-bottom:16px}
+.panelhead{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panelbody{padding:15px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions,.toolbar,.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toolbar{margin:0 0 12px}
 .toolbar input{flex:1;min-width:130px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
-th{background:#f9fafb;color:#475467;font-weight:700}
-.empty{text-align:center;padding:22px;color:var(--muted)}
-.badge{display:inline-block;padding:5px 8px;border-radius:20px;background:#f2f4f7;font-size:11px}
-.notice{padding:12px;border-radius:8px;background:#fffaeb;border:1px solid #fedf89;color:#93370d;font-size:13px;line-height:1.6;margin-bottom:15px}
-.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
-.outside-dept{border:1px solid var(--border);border-radius:12px;background:#fff;margin-bottom:18px;overflow:hidden}
-.outside-dept-head{background:var(--navy2);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.outside-dept-head h3{color:var(--gold)}
-.outside-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.outside-stat{background:#f9fafb;border:1px solid var(--border);border-radius:9px;padding:11px;min-width:0}
-.outside-stat small{color:var(--muted);font-size:11px}
-.outside-stat strong{display:block;font-size:19px;margin-top:6px;overflow-wrap:anywhere}
-.outside-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.outside-tabs button.active{background:var(--gold);color:var(--navy)}
-.sub-panel{padding:12px;border-bottom:1px solid var(--border)}
-.sub-panel:last-child{border-bottom:0}
-.sub-title{font-weight:700;margin-bottom:10px}
-.company-tools{display:flex;gap:8px;flex-wrap:wrap}
-.company-tools input{max-width:300px}
-@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.outside-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{font-size:12px;padding:10px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#f9fafb}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.badge{background:#f2f4f7;padding:5px 8px;border-radius:20px;font-size:11px}
+.deptbox{border:1px solid var(--border);border-radius:10px;margin-bottom:15px;overflow:hidden;background:white}
+.depthead{background:var(--navy2);color:white;padding:12px;font-weight:bold}
+.subsection{padding:12px;border-bottom:1px solid var(--border)}
+.subsection h4{margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.stat{background:#f9fafb;border:1px solid var(--border);padding:10px;border-radius:8px;min-width:0}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+.footer{text-align:center;padding:15px;color:var(--muted);font-size:11px}
 @media(max-width:900px){
- .app{display:block}.sidebar{width:100%;padding:12px}
- .sidebar .brand{padding:4px 5px 10px;margin-bottom:8px}
- .sidebar .brand h1{font-size:20px}
- .menu-title,.side-foot{display:none}
- .menu{display:flex;flex-wrap:wrap;gap:6px}
- .menu button{width:auto;flex:1 1 42%;text-align:center;margin:0;padding:10px 5px;font-size:12px}
- .topbar{padding:12px;display:flex;flex-direction:column;align-items:stretch}
- .top-actions{width:100%;display:grid;grid-template-columns:1fr auto}
- .top-actions select{grid-column:1/-1;width:100%;max-width:none}
- .content{padding:12px}.hero{padding:18px}.panel-head,.panel-body{padding:12px}
- .form-grid{grid-template-columns:1fr}
+ .app{display:block}.sidebar{width:100%;padding:10px}
+ .brand{padding:5px;margin-bottom:8px}
+ .menu{display:flex;flex-wrap:wrap;gap:5px}
+ .menu button{width:auto;flex:1 1 40%;text-align:center;padding:9px 5px;font-size:12px;margin:0}
+ .topbar{display:flex;flex-direction:column;align-items:stretch;padding:12px}
+ .topbar select{width:100%;max-width:none}
+ .content{padding:10px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}}
 @media print{
- .sidebar,.topbar,.no-print,.form-actions,.toolbar,.outside-tabs{display:none!important}
- .app,.main{display:block;width:100%}
- .content{padding:0}
- .page{display:none!important}
- .page.active{display:block!important}
- body{background:#fff}
- .panel,.card,.outside-dept{break-inside:avoid;box-shadow:none}
+ @page{size:A4 portrait;margin:8mm}
+ body{background:white}
+ body *{visibility:hidden!important}
+ body.print-entry #entryPrintArea,
+ body.print-entry #entryPrintArea *,
+ body.print-ledger #ledgerPrintArea,
+ body.print-ledger #ledgerPrintArea *{visibility:visible!important}
+ body.print-entry #entryPrintArea,
+ body.print-ledger #ledgerPrintArea{
+  position:absolute!important;left:0!important;top:0!important;
+  width:100%!important;background:white!important;
+  border:0!important;box-shadow:none!important;
+ }
+ .no-print{display:none!important}
+ #entryPrintArea input,#entryPrintArea select{
+  border:0!important;padding:2px!important;background:white!important;
+ }
+ #entryPrintArea .panelbody{padding:4px}
+ #entryPrintArea .formgrid{gap:5px}
+ #entryPrintArea .field{margin:0}
+ #entryPrintArea label{font-size:10px}
+ #entryPrintArea input,#entryPrintArea select{font-size:12px}
+ #entryPrintArea .stats{grid-template-columns:repeat(4,1fr)}
+ #ledgerPrintArea .panelbody{padding:3px}
+ #ledgerPrintArea table{width:100%;white-space:normal}
+ #ledgerPrintArea th,#ledgerPrintArea td{font-size:9px;padding:5px}
 }
 </style>
 </head>
-
 <body>
 
-<div id="loginScreen" class="login-wrap">
- <div class="login-card">
-  <div class="brand">
-   <h1>💎 HEER GEMS</h1>
-   <p>Production Management System</p>
-  </div>
-  <div class="field">
-   <label>Email</label>
-   <input id="loginEmail" type="email" placeholder="Admin email" autocomplete="username">
-  </div>
-  <div class="field">
-   <label>Password</label>
-   <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-  </div>
-  <button id="loginBtn" class="btn btn-gold">Login</button>
-  <p id="loginMsg" class="login-msg"></p>
+<div id="loginScreen" class="login">
+ <div class="loginbox">
+  <h1>💎 HEER GEMS</h1>
+  <p>Production Management System</p>
+  <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="Admin Email"></div>
+  <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Password"></div>
+  <button class="btn goldbtn" id="loginBtn">Login</button>
+  <p id="loginMsg"></p>
  </div>
 </div>
 
 <div id="appScreen" class="app hidden">
-
  <aside class="sidebar">
-  <div class="brand">
-   <h1>💎 HEER GEMS</h1>
-   <p>Production Management</p>
-  </div>
-  <div class="menu-title">MAIN MENU</div>
+  <div class="brand"><h2>💎 HEER GEMS</h2><p>Production Management</p></div>
   <nav class="menu">
    <button class="active" data-page="dashboard">📊 Dashboard</button>
    <button data-page="entry">📝 Daily Entry</button>
    <button data-page="records">📋 Records</button>
    <button data-page="reports">📈 Monthly Reports</button>
    <button data-page="outside">🏢 Outside Company</button>
+   <button data-page="ledger">📒 Company Account Book</button>
   </nav>
-  <div class="side-foot">Heer Gems<br>Production Unit<br><span id="userEmail"></span></div>
+  <p style="font-size:11px;color:#98a2b3;margin:15px 5px" id="userEmail"></p>
  </aside>
 
  <main class="main">
   <header class="topbar">
-   <div>
-    <h2 id="pageTitle">Dashboard</h2>
-    <p id="todayText"></p>
-   </div>
-   <div class="top-actions">
+   <div><h3 id="pageTitle">Dashboard</h3><small id="todayText"></small></div>
+   <div style="display:flex;gap:8px;align-items:center">
     <select id="languageSelect">
      <option value="en">English</option>
      <option value="or">ଓଡ଼ିଆ</option>
      <option value="hi">हिन्दी</option>
      <option value="gu">ગુજરાતી</option>
     </select>
-    <span id="syncStatus" class="status">Connected</span>
-    <button class="btn btn-light no-print" id="logoutBtn">Logout</button>
+    <button class="btn lightbtn no-print" id="logoutBtn">Logout</button>
    </div>
   </header>
 
   <div class="content">
 
-   <!-- DASHBOARD -->
-   <section class="page active" id="dashboard">
-    <div class="hero">
-     <h2 id="welcomeTitle">Welcome to Heer Gems</h2>
-     <p id="welcomeText">Daily production, repairing, cancel and karigar records in one place.</p>
-    </div>
+   <!-- PRODUCTION DASHBOARD -->
+   <section id="dashboard" class="page active">
+    <div class="hero"><h2>Welcome to Heer Gems</h2><p>Daily Production Management</p></div>
     <div class="cards">
-     <div class="card"><div class="card-label" id="todayKarigarLabel">Today's Total Karigar</div><div class="card-value" id="todayKarigar">0</div><div class="card-note">All Departments</div></div>
-     <div class="card"><div class="card-label" id="todayProductionLabel">Today's Production</div><div class="card-value gold" id="todayProduction">0</div><div class="card-note">Pieces</div></div>
-     <div class="card"><div class="card-label" id="todayRepairingLabel">Today's Repairing</div><div class="card-value green" id="todayRepairing">0</div><div class="card-note">Pieces</div></div>
-     <div class="card"><div class="card-label" id="todayCancelLabel">Today's Cancel</div><div class="card-value red" id="todayCancel">0</div><div class="card-note">Pieces</div></div>
+     <div class="card"><small>Today's Karigar</small><strong id="todayKarigar">0</strong></div>
+     <div class="card"><small>Today's Production</small><strong id="todayProduction">0</strong></div>
+     <div class="card"><small>Today's Repairing</small><strong id="todayRepairing">0</strong></div>
+     <div class="card"><small>Today's Cancel</small><strong id="todayCancel">0</strong></div>
     </div>
     <div class="panel">
-     <div class="panel-head"><h3 id="todaySummaryTitle">Today's Department Summary</h3><button class="btn btn-gold no-print" id="addEntryBtn">+ Add Entry</button></div>
-     <div class="table-wrap">
-      <table>
-       <thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead>
-       <tbody id="todayTable"></tbody>
-      </table>
-     </div>
+     <div class="panelhead"><h3>Today's Department Summary</h3><button class="btn goldbtn no-print" onclick="showPage('entry')">+ Add Entry</button></div>
+     <div class="tablewrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="todayTable"></tbody></table></div>
     </div>
    </section>
 
    <!-- DAILY ENTRY -->
-   <section class="page" id="entry">
-    <div class="panel">
-     <div class="panel-head"><h3 id="entryHeading">Daily Production Entry</h3><span class="badge">Unit: Piece</span></div>
-     <div class="panel-body">
-      <div class="notice">Enter daily figures for each department.</div>
+   <section id="entry" class="page">
+    <div class="panel" id="entryPrintArea">
+     <div class="panelhead"><h3 id="entryHeading">Daily Production Entry</h3><span class="badge">HEER GEMS</span></div>
+     <div class="panelbody">
       <form id="entryForm">
        <input type="hidden" id="editId">
-       <div class="form-grid">
-        <div class="field"><label>Date *</label><input type="text" id="entryDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" required></div>
-        <div class="field">
-         <label>Department *</label>
-         <select id="department" required>
-          <option value="">Select Department</option>
-          <option value="Talia 1">Talia 1</option>
-          <option value="Talia 2">Talia 2</option>
-          <option value="Pel 1">Pel 1</option>
-          <option value="Mathala 1">Mathala 1</option>
-          <option value="Mathala 2">Mathala 2</option>
-         </select>
-        </div>
-        <div class="field"><label>Total Karigar *</label><input type="number" id="karigar" min="0" step="1" value="0" required></div>
-        <div class="field"><label>Total Production (Piece) *</label><input type="number" id="production" min="0" step="1" value="0" required></div>
-        <div class="field"><label>Total Repairing (Piece) *</label><input type="number" id="ripening" min="0" step="1" value="0" required></div>
-        <div class="field"><label>Total Cancel (Piece) *</label><input type="number" id="cancel" min="0" step="1" value="0" required></div>
-        <div class="field" style="grid-column:1/-1"><label>Remarks</label><input id="remarks" maxlength="250"></div>
+       <div class="formgrid">
+        <div class="field"><label>Date *</label><input id="entryDate" placeholder="DD/MM/YYYY" maxlength="10" required></div>
+        <div class="field"><label>Department *</label><select id="department" required><option value="">Select</option><option>Talia 1</option><option>Talia 2</option><option>Pel 1</option><option>Mathala 1</option><option>Mathala 2</option></select></div>
+        <div class="field"><label>Total Karigar</label><input id="karigar" type="number" min="0" value="0" required></div>
+        <div class="field"><label>Total Production</label><input id="production" type="number" min="0" value="0" required></div>
+        <div class="field"><label>Total Repairing</label><input id="ripening" type="number" min="0" value="0" required></div>
+        <div class="field"><label>Total Cancel</label><input id="cancel" type="number" min="0" value="0" required></div>
+        <div class="field" style="grid-column:1/-1"><label>Remarks</label><input id="remarks"></div>
        </div>
-       <div class="form-actions">
-        <button class="btn btn-gold" id="saveEntryBtn" type="submit">Save Entry</button>
-        <button class="btn btn-light" type="button" id="clearEntryBtn">Clear</button>
+       <div class="actions no-print">
+        <button class="btn goldbtn" type="submit" id="saveEntryBtn">Save Entry</button>
+        <button class="btn lightbtn" type="button" id="clearEntryBtn">Clear</button>
+        <button class="btn" type="button" onclick="printEntry()">Print Entry</button>
        </div>
       </form>
      </div>
@@ -238,134 +192,119 @@ th{background:#f9fafb;color:#475467;font-weight:700}
    </section>
 
    <!-- RECORDS -->
-   <section class="page" id="records">
+   <section id="records" class="page">
     <div class="panel">
-     <div class="panel-head"><h3>Daily Production Records</h3><button class="btn no-print" id="printRecordsBtn">Print</button></div>
-     <div class="panel-body">
-      <div class="toolbar">
-       <input id="recordSearch" placeholder="Search date or department">
-       <input id="recordMonth" type="month">
-      </div>
-      <div class="table-wrap">
-       <table>
-        <thead><tr><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th><th>Remarks</th><th class="no-print">Action</th></tr></thead>
-        <tbody id="recordsTable"></tbody>
-       </table>
-      </div>
+     <div class="panelhead"><h3>Daily Production Records</h3><button class="btn no-print" onclick="window.print()">Print</button></div>
+     <div class="panelbody">
+      <div class="toolbar"><input id="recordSearch" placeholder="Search Date / Department"><input id="recordMonth" type="month"></div>
+      <div class="tablewrap"><table><thead><tr><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th><th>Remarks</th><th class="no-print">Action</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
      </div>
     </div>
    </section>
 
    <!-- MONTHLY REPORT -->
-   <section class="page" id="reports">
+   <section id="reports" class="page">
     <div class="panel">
-     <div class="panel-head"><h3>Monthly Production Report</h3><button class="btn no-print" id="printReportBtn">Print / Save PDF</button></div>
-     <div class="panel-body">
-      <div class="toolbar no-print">
-       <input type="month" id="reportMonth">
-       <button class="btn btn-gold" id="refreshReportBtn">Show Report</button>
-      </div>
-      <h3 id="reportTitle" style="margin:15px 0">Monthly Summary</h3>
+     <div class="panelhead"><h3>Monthly Production Report</h3><button class="btn no-print" onclick="window.print()">Print / PDF</button></div>
+     <div class="panelbody">
+      <div class="toolbar no-print"><input id="reportMonth" type="month"><button class="btn goldbtn" id="refreshReportBtn">Show Report</button></div>
+      <h3 id="reportTitle">Monthly Summary</h3>
       <div class="cards">
-       <div class="card"><div class="card-label">Total Karigar</div><div class="card-value" id="monthKarigar">0</div></div>
-       <div class="card"><div class="card-label">Total Production</div><div class="card-value gold" id="monthProduction">0</div></div>
-       <div class="card"><div class="card-label">Total Repairing</div><div class="card-value green" id="monthRepairing">0</div></div>
-       <div class="card"><div class="card-label">Total Cancel</div><div class="card-value red" id="monthCancel">0</div></div>
+       <div class="card"><small>Total Karigar</small><strong id="monthKarigar">0</strong></div>
+       <div class="card"><small>Production</small><strong id="monthProduction">0</strong></div>
+       <div class="card"><small>Repairing</small><strong id="monthRepairing">0</strong></div>
+       <div class="card"><small>Cancel</small><strong id="monthCancel">0</strong></div>
       </div>
-      <div class="panel">
-       <div class="panel-head"><h3>Department-wise Monthly Total</h3></div>
-       <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDeptTable"></tbody></table></div>
-      </div>
-      <div class="panel">
-       <div class="panel-head"><h3>Daily Totals</h3></div>
-       <div class="table-wrap"><table><thead><tr><th>Date</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDailyTable"></tbody></table></div>
-      </div>
+      <div class="tablewrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDeptTable"></tbody></table></div>
+      <h3 style="margin:15px 0">Daily Totals</h3>
+      <div class="tablewrap"><table><thead><tr><th>Date</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDailyTable"></tbody></table></div>
      </div>
     </div>
    </section>
 
    <!-- OUTSIDE COMPANY -->
-   <section class="page" id="outside">
-    <div class="hero">
-     <h2>🏢 Outside Company Management</h2>
-     <p>Work Out / Work In — Company-wise Piece and Payment Account</p>
+   <section id="outside" class="page">
+    <div class="hero"><h2>🏢 Outside Company Management</h2><p>Work Out / Work In — Company-wise Account</p></div>
+    <div class="tabs no-print">
+     <button class="btn goldbtn" id="workOutTab">📤 Work Out – କାମ ଦେବା</button>
+     <button class="btn lightbtn" id="workInTab">📥 Work In – କାମ ନେବା</button>
     </div>
 
-    <div class="cards">
-     <div class="card"><div class="card-label">Work Out Amount</div><div class="card-value gold" id="outTotalAmount">₹0</div></div>
-     <div class="card"><div class="card-label">Work In Amount</div><div class="card-value gold" id="inTotalAmount">₹0</div></div>
-     <div class="card"><div class="card-label">Work Out Balance</div><div class="card-value red" id="outTotalBalance">₹0</div></div>
-     <div class="card"><div class="card-label">Work In Balance</div><div class="card-value green" id="inTotalBalance">₹0</div></div>
-    </div>
-
-    <div class="panel">
-     <div class="panel-head"><h3>Outside Company Entry</h3><span class="badge">Separate Account</span></div>
-     <div class="panel-body">
+    <div class="panel" id="entryPrintAreaOutside">
+     <div class="panelhead"><h3 id="outsideHeading">📤 Work Out Entry</h3><span class="badge">HEER GEMS</span></div>
+     <div class="panelbody">
       <form id="outsideForm">
        <input type="hidden" id="outsideEditId">
-       <div class="form-grid">
-        <div class="field">
-         <label>Work Type *</label>
-         <select id="outsideType" required>
-          <option value="OUT">📤 Work Out — କାମ ଦେବା</option>
-          <option value="IN">📥 Work In — କାମ ନେବା</option>
-         </select>
-        </div>
-        <div class="field"><label>Date *</label><input type="date" id="outsideDate" required></div>
-        <div class="field">
-         <label>Department *</label>
-         <select id="outsideDepartment" required>
-          <option value="">Select Department</option>
-          <option value="Talia">ତଳିଆ (Talia)</option>
-          <option value="Pel">ପେଲ୍ (Pel)</option>
-          <option value="Mathal">ମଥାଳ (Mathal)</option>
-          <option value="Table">ଟେବୁଲ୍ (Table)</option>
-          <option value="Russian">ରଶିଆନ୍ (Russian)</option>
-         </select>
-        </div>
-        <div class="field">
-         <label>Company Name *</label>
-         <input id="outsideCompany" list="outsideCompanyList" placeholder="Enter Company Name" maxlength="100" required>
-         <datalist id="outsideCompanyList"></datalist>
-        </div>
-        <div class="field"><label>Total Piece *</label><input type="number" id="outsideTotal" min="0" step="1" value="0" required></div>
-        <div class="field"><label>Repairing Piece</label><input type="number" id="outsideRepair" min="0" step="1" value="0"></div>
-        <div class="field"><label>Cancel Piece *</label><input type="number" id="outsideCancel" min="0" step="1" value="0" required></div>
-        <div class="field"><label>Rate Per Piece (₹) *</label><input type="number" id="outsideRate" min="0" step="0.01" value="0" required></div>
-        <div class="field"><label>Paid Amount (₹)</label><input type="number" id="outsidePaid" min="0" step="0.01" value="0"></div>
-        <div class="field"><label>Remarks</label><input id="outsideRemarks" maxlength="250"></div>
+       <div class="formgrid">
+        <div class="field"><label>Work Type</label><select id="outsideType"><option value="OUT">Work Out – କାମ ଦେବା</option><option value="IN">Work In – କାମ ନେବା</option></select></div>
+        <div class="field"><label>Date *</label><input id="outsideDate" type="date" required></div>
+        <div class="field"><label>Department *</label><select id="outsideDepartment" required><option value="">Select Department</option><option value="Talia">ତଳିଆ</option><option value="Pel">ପେଲ୍</option><option value="Mathal">ମଥାଳ</option><option value="Table">ଟେବୁଲ୍</option><option value="Russian">ରଶିଆନ୍</option></select></div>
+        <div class="field"><label>Company Name *</label><input id="outsideCompany" list="companyList" required placeholder="Company Name"><datalist id="companyList"></datalist></div>
+        <div class="field"><label>Total Piece *</label><input id="outsideTotal" type="number" min="0" value="0" required></div>
+        <div class="field"><label>Repairing Piece</label><input id="outsideRepair" type="number" min="0" value="0"></div>
+        <div class="field"><label>Cancel Piece *</label><input id="outsideCancel" type="number" min="0" value="0" required></div>
+        <div class="field"><label>Rate Per Piece (₹) *</label><input id="outsideRate" type="number" min="0" step="0.01" value="0" required></div>
+        <div class="field"><label>Paid Amount (₹)</label><input id="outsidePaid" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>Remarks</label><input id="outsideRemarks"></div>
        </div>
-
-       <div class="outside-grid" style="margin-top:15px">
-        <div class="outside-stat"><small>Net Piece (Total − Cancel)</small><strong id="outsideNet">0</strong></div>
-        <div class="outside-stat"><small>Total Amount</small><strong id="outsideAmount">₹0.00</strong></div>
-        <div class="outside-stat"><small>Paid Amount</small><strong id="outsidePaidView">₹0.00</strong></div>
-        <div class="outside-stat"><small>Balance</small><strong id="outsideBalance">₹0.00</strong></div>
+       <div class="stats">
+        <div class="stat"><small>Net Piece</small><strong id="outsideNet">0</strong></div>
+        <div class="stat"><small>Total Amount</small><strong id="outsideAmount">₹0</strong></div>
+        <div class="stat"><small>Paid</small><strong id="outsidePaidView">₹0</strong></div>
+        <div class="stat"><small>Balance</small><strong id="outsideBalance">₹0</strong></div>
        </div>
-       <div class="form-actions">
-        <button class="btn btn-gold" id="outsideSaveBtn" type="submit">Save Outside Entry</button>
-        <button class="btn btn-light" type="button" id="outsideClearBtn">Clear</button>
+       <div class="actions no-print">
+        <button class="btn goldbtn" type="submit" id="outsideSaveBtn">Save Entry</button>
+        <button class="btn lightbtn" type="button" id="outsideClearBtn">Clear</button>
+        <button class="btn" type="button" onclick="printOutsideEntry()">🖨️ Print Entry A4</button>
        </div>
       </form>
      </div>
     </div>
 
     <div class="panel">
-     <div class="panel-head">
-      <h3>Outside Company Dashboard</h3>
-      <button class="btn no-print" id="outsidePrintBtn">Print / PDF</button>
+     <div class="panelhead"><h3>Outside Company Records</h3><button class="btn no-print" onclick="showPage('ledger')">📒 Company Ledger</button></div>
+     <div class="panelbody">
+      <div class="toolbar no-print"><input id="outsideSearch" placeholder="Search Company"><input id="outsideMonth" type="month"></div>
+      <div id="outsideRecords"></div>
      </div>
-     <div class="panel-body">
-      <div class="outside-tabs">
-       <button class="btn active" data-outfilter="ALL">All</button>
-       <button class="btn btn-light" data-outfilter="OUT">📤 Work Out</button>
-       <button class="btn btn-light" data-outfilter="IN">📥 Work In</button>
+    </div>
+   </section>
+
+   <!-- COMPANY LEDGER -->
+   <section id="ledger" class="page">
+    <div class="panel">
+     <div class="panelhead"><h3>📒 Company Account Book</h3><button class="btn no-print" onclick="printLedger()">🖨️ Print Ledger A4</button></div>
+     <div class="panelbody">
+      <div class="toolbar no-print">
+       <select id="ledgerType"><option value="OUT">📤 Work Out</option><option value="IN">📥 Work In</option></select>
+       <select id="ledgerCompany"><option value="">Select Company</option></select>
+       <input id="ledgerMonth" type="month">
+       <button class="btn goldbtn" id="showLedgerBtn">Show Ledger</button>
       </div>
-      <div class="toolbar">
-       <input id="outsideSearch" placeholder="Search Company / Department">
-       <input type="month" id="outsideMonth">
+      <div id="ledgerPrintArea">
+       <div style="text-align:center;margin-bottom:12px">
+        <h2 style="color:#b8872f">💎 HEER GEMS</h2>
+        <h3>COMPANY ACCOUNT BOOK</h3>
+        <p id="ledgerSubtitle">Company Ledger</p>
+       </div>
+       <div class="stats">
+        <div class="stat"><small>Total Piece</small><strong id="ledgerTotalPiece">0</strong></div>
+        <div class="stat"><small>Total Cancel</small><strong id="ledgerCancel">0</strong></div>
+        <div class="stat"><small>Net Piece</small><strong id="ledgerNet">0</strong></div>
+        <div class="stat"><small>Total Amount</small><strong id="ledgerAmount">₹0</strong></div>
+        <div class="stat"><small>Total Paid</small><strong id="ledgerPaid">₹0</strong></div>
+        <div class="stat"><small>Balance</small><strong id="ledgerBalance">₹0</strong></div>
+       </div>
+       <div class="tablewrap">
+        <table>
+         <thead><tr><th>Date</th><th>Department</th><th>Total Piece</th><th>Repairing</th><th>Cancel</th><th>Net Piece</th><th>Rate</th><th>Amount</th><th>Paid</th><th>Balance</th></tr></thead>
+         <tbody id="ledgerTable"></tbody>
+         <tfoot id="ledgerFoot"></tfoot>
+        </table>
+       </div>
+       <p style="font-size:10px;margin-top:15px">Heer Gems Production Management</p>
       </div>
-      <div id="outsideDepartmentTables"></div>
      </div>
     </div>
    </section>
@@ -380,7 +319,6 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-/* HEER GEMS FIREBASE CONFIG */
 const firebaseConfig={
  apiKey:"AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
  authDomain:"heer-gems-accounting.firebaseapp.com",
@@ -394,604 +332,340 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-/* OLD COLLECTION - DO NOT CHANGE */
 const COLLECTION="heer_gems_production_daily";
-
-/* NEW SEPARATE COLLECTION */
 const OUTSIDE_COLLECTION="heer_gems_outside_company";
-
 const DEPARTMENTS=["Talia 1","Talia 2","Pel 1","Mathala 1","Mathala 2"];
-const OUTSIDE_DEPARTMENTS=["Talia","Pel","Mathal","Table","Russian"];
-
-const DEPT_NAMES={
- en:["Talia 1","Talia 2","Pel 1","Mathala 1","Mathala 2"],
- or:["ତାଲିଆ ୧","ତାଲିଆ ୨","ପେଲ୍ ୧","ମଥାଳା ୧","ମଥାଳା ୨"],
- hi:["तालिया 1","तालिया 2","पेल 1","मथाला 1","मथाला 2"],
- gu:["તાલિયા 1","તાલિયા 2","પેલ 1","મથાળા 1","મથાળા 2"]
+const OUTDEPTS=["Talia","Pel","Mathal","Table","Russian"];
+const DEPT={
+ Talia:"ତଳିଆ",Pel:"ପେଲ୍",Mathal:"ମଥାଳ",Table:"ଟେବୁଲ୍",Russian:"ରଶିଆନ୍"
 };
 
-const OUTSIDE_NAMES={
- en:["Talia","Pel","Mathal","Table","Russian"],
- or:["ତଳିଆ","ପେଲ୍","ମଥାଳ","ଟେବୁଲ୍","ରଶିଆନ୍"],
- hi:["तालिया","पेल","मथाल","टेबल","रशियन"],
- gu:["તાલિયા","પેલ","મથાળ","ટેબલ","રશિયન"]
-};
-
-const LANG={
- en:{
-  dashboard:"Dashboard",daily:"Daily Entry",records:"Records",reports:"Monthly Reports",outside:"Outside Company",
-  welcome:"Welcome to Heer Gems",karigar:"Today's Total Karigar",production:"Today's Production",
-  repairing:"Today's Repairing",cancel:"Today's Cancel",summary:"Today's Department Summary",
-  date:"Date",department:"Department",save:"Save Entry",update:"Update Entry",clear:"Clear",
-  search:"Search date or department",edit:"Edit",delete:"Delete",noRecords:"No records found",
-  monthly:"Monthly Production Report",show:"Show Report",print:"Print / Save PDF",
-  logout:"Logout",login:"Login",connected:"Connected",loading:"Loading..."
- },
- or:{
-  dashboard:"ଡ୍ୟାସବୋର୍ଡ",daily:"ଦୈନିକ ଏଣ୍ଟ୍ରି",records:"ରେକର୍ଡ",reports:"ମାସିକ ରିପୋର୍ଟ",outside:"ବାହାର କମ୍ପାନୀ",
-  welcome:"ହୀର୍ ଜେମ୍ସକୁ ସ୍ୱାଗତ",karigar:"ଆଜିର ମୋଟ କାରିଗର",production:"ଆଜିର ଉତ୍ପାଦନ",
-  repairing:"ଆଜିର ରିପେୟାରିଂ",cancel:"ଆଜିର କ୍ୟାନସେଲ୍",summary:"ଆଜିର ବିଭାଗ ଅନୁସାରେ ହିସାବ",
-  date:"ତାରିଖ",department:"ବିଭାଗ",save:"ସେଭ୍ କରନ୍ତୁ",update:"ଅପଡେଟ୍",clear:"ସଫା କରନ୍ତୁ",
-  search:"ତାରିଖ କିମ୍ବା ବିଭାଗ ଖୋଜନ୍ତୁ",edit:"ଏଡିଟ୍",delete:"ଡିଲିଟ୍",noRecords:"କୌଣସି ରେକର୍ଡ ନାହିଁ",
-  monthly:"ମାସିକ ଉତ୍ପାଦନ ରିପୋର୍ଟ",show:"ରିପୋର୍ଟ ଦେଖନ୍ତୁ",print:"ପ୍ରିଣ୍ଟ / PDF ସେଭ୍",
-  logout:"ଲଗଆଉଟ୍",login:"ଲଗଇନ୍",connected:"ସଂଯୁକ୍ତ",loading:"ଲୋଡ୍ ହେଉଛି..."
- },
- hi:{
-  dashboard:"डैशबोर्ड",daily:"दैनिक एंट्री",records:"रिकॉर्ड",reports:"मासिक रिपोर्ट",outside:"बाहरी कंपनी",
-  welcome:"हीर जेम्स में आपका स्वागत है",karigar:"आज के कुल कारीगर",production:"आज का उत्पादन",
-  repairing:"आज की रिपेयरिंग",cancel:"आज का कैंसल",summary:"आज का विभागवार सारांश",
-  date:"तारीख",department:"विभाग",save:"सेव करें",update:"अपडेट करें",clear:"साफ करें",
-  search:"तारीख या विभाग खोजें",edit:"एडिट",delete:"डिलीट",noRecords:"कोई रिकॉर्ड नहीं मिला",
-  monthly:"मासिक उत्पादन रिपोर्ट",show:"रिपोर्ट दिखाएं",print:"प्रिंट / PDF सेव करें",
-  logout:"लॉगआउट",login:"लॉगिन",connected:"कनेक्टेड",loading:"लोड हो रहा है..."
- },
- gu:{
-  dashboard:"ડેશબોર્ડ",daily:"દૈનિક એન્ટ્રી",records:"રેકોર્ડ",reports:"માસિક રિપોર્ટ",outside:"બાહ્ય કંપની",
-  welcome:"હીર જેમ્સમાં આપનું સ્વાગત છે",karigar:"આજના કુલ કારીગર",production:"આજનું ઉત્પાદન",
-  repairing:"આજનું રિપેરિંગ",cancel:"આજનું કેન્સલ",summary:"આજનો વિભાગવાર હિસાબ",
-  date:"તારીખ",department:"વિભાગ",save:"સેવ કરો",update:"અપડેટ કરો",clear:"સાફ કરો",
-  search:"તારીખ અથવા વિભાગ શોધો",edit:"એડિટ",delete:"ડિલીટ",noRecords:"કોઈ રેકોર્ડ મળ્યો નથી",
-  monthly:"માસિક ઉત્પાદન રિપોર્ટ",show:"રિપોર્ટ બતાવો",print:"પ્રિન્ટ / PDF સેવ કરો",
-  logout:"લૉગઆઉટ",login:"લૉગિન",connected:"જોડાયેલ",loading:"લોડ થઈ રહ્યું છે..."
- }
-};
-
-let currentLang=localStorage.getItem("heerGemsLanguage")||"en";
-let currentUser=null;
-let allRecords=[];
-let outsideRecords=[];
-let outsideFilter="ALL";
+let currentUser=null,allRecords=[],outsideRecords=[];
+let workType="OUT";
+let ledgerRows=[];
 
 const $=id=>document.getElementById(id);
-const t=k=>(LANG[currentLang]||LANG.en)[k]||LANG.en[k]||k;
 const num=v=>Math.max(0,Number(v)||0);
 const fmt=v=>num(v).toLocaleString("en-IN");
 const money=v=>"₹"+num(v).toFixed(2);
-
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function todayISO(){
+const today=()=>{
  const d=new Date();
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function monthNow(){return todayISO().slice(0,7)}
-function formatDate(iso){
- const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+};
+const monthNow=()=>today().slice(0,7);
+const dateDisplay=s=>{
+ const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
  return m?`${m[3]}/${m[2]}/${m[1]}`:"";
-}
-function toISODate(s){
+};
+const toISO=s=>{
  const m=String(s||"").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
  if(!m)return "";
  const d=new Date(+m[3],+m[2]-1,+m[1]);
- if(d.getFullYear()!==+m[3]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[1])return "";
- return `${m[3]}-${m[2]}-${m[1]}`;
-}
-function sumRows(rows,key){return rows.reduce((s,r)=>s+num(r[key]),0)}
-function emptyRow(n){return `<tr><td colspan="${n}" class="empty">${t("noRecords")}</td></tr>`}
+ return d.getFullYear()===+m[3]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[1]?`${m[3]}-${m[2]}-${m[1]}`:"";
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum=(a,k)=>a.reduce((s,r)=>s+num(r[k]),0);
 
-function departmentName(name){
- const i=DEPARTMENTS.indexOf(name);
- return i<0?name:DEPT_NAMES[currentLang][i];
+function showPage(p){
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));
+ document.querySelectorAll(".menu button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));
+ $("pageTitle").textContent=p==="outside"?"Outside Company":p==="ledger"?"Company Account Book":p;
+ if(p==="ledger")populateLedgerCompanies();
 }
-function outsideDepartmentName(name){
- const i=OUTSIDE_DEPARTMENTS.indexOf(name);
- return i<0?name:OUTSIDE_NAMES[currentLang][i];
-}
-
-/* LANGUAGE */
-function applyLanguage(){
- const L=LANG[currentLang]||LANG.en;
- document.documentElement.lang=currentLang;
- const menu=[
-  ["dashboard","📊 "],["entry","📝 "],["records","📋 "],["reports","📈 "],["outside","🏢 "]
- ];
- menu.forEach(([id,icon])=>{
-  const b=document.querySelector(`[data-page="${id}"]`);
-  if(b)b.textContent=icon+t(id);
- });
- $("welcomeTitle").textContent=t("welcome");
- $("todayKarigarLabel").textContent=t("karigar");
- $("todayProductionLabel").textContent=t("production");
- $("todayRepairingLabel").textContent=t("repairing");
- $("todayCancelLabel").textContent=t("cancel");
- $("todaySummaryTitle").textContent=t("summary");
- $("logoutBtn").textContent=t("logout");
- $("loginBtn").textContent=t("login");
- $("recordSearch").placeholder=t("search");
- $("pageTitle").textContent=t(document.querySelector(".page.active")?.id||"dashboard");
- renderAll();
- renderOutside();
-}
-$("languageSelect").value=currentLang;
-$("languageSelect").addEventListener("change",e=>{
- currentLang=e.target.value;
- localStorage.setItem("heerGemsLanguage",currentLang);
- applyLanguage();
-});
-
-/* NAVIGATION */
-function showPage(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
- document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $("pageTitle").textContent=t(page==="entry"?"daily":page);
- if(page==="reports")renderMonthlyReport();
- if(page==="records")renderRecords();
- if(page==="outside")renderOutside();
-}
-document.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 window.showPage=showPage;
-$("addEntryBtn").addEventListener("click",()=>showPage("entry"));
-$("printRecordsBtn").addEventListener("click",()=>window.print());
-$("printReportBtn").addEventListener("click",()=>window.print());
-$("outsidePrintBtn").addEventListener("click",()=>window.print());
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-/* LOGIN */
-$("loginBtn").addEventListener("click",async()=>{
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
- $("loginMsg").textContent="";
- if(!email||!password){$("loginMsg").textContent="Email ଓ Password ଲେଖନ୍ତୁ।";return}
- $("loginBtn").disabled=true;
- try{await signInWithEmailAndPassword(auth,email,password)}
- catch(e){$("loginMsg").textContent=authMessage(e)}
- finally{$("loginBtn").disabled=false;$("loginBtn").textContent=t("login")}
-});
+$("loginBtn").onclick=async()=>{
+ try{
+  await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+  $("loginMsg").textContent="";
+ }catch(e){$("loginMsg").textContent="Login failed: "+e.message}
+};
 $("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-
-function authMessage(e){
- if(e.code?.includes("invalid-credential")||e.code?.includes("wrong-password")||e.code?.includes("user-not-found"))return "Email କିମ୍ବା Password ଠିକ୍ ନୁହେଁ।";
- if(e.code?.includes("too-many-requests"))return "ଅଧିକ ଚେଷ୍ଟା ହୋଇଛି। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
- return "Login ହେଲା ନାହିଁ: "+e.message;
-}
+$("logoutBtn").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
+ $("loginScreen").classList.toggle("hidden",!!user);
+ $("appScreen").classList.toggle("hidden",!user);
  if(user){
-  $("loginScreen").classList.add("hidden");
-  $("appScreen").classList.remove("hidden");
   $("userEmail").textContent=user.email||"Signed in";
-  await loadRecords();
-  await loadOutsideRecords();
- }else{
-  $("appScreen").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-  allRecords=[];
-  outsideRecords=[];
+  await loadProduction();
+  await loadOutside();
  }
 });
 
-/* LOAD OLD PRODUCTION DATA */
-async function loadRecords(){
- $("syncStatus").textContent=t("loading");
+async function loadProduction(){
  try{
-  const q=query(collection(db,COLLECTION),orderBy("date","desc"));
-  const snap=await getDocs(q);
+  const snap=await getDocs(query(collection(db,COLLECTION),orderBy("date","desc")));
   allRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
-  $("syncStatus").textContent=t("connected");
-  renderAll();
- }catch(e){
-  console.error(e);
-  $("syncStatus").textContent="Load Error";
-  alert("Production data load failed: "+e.message);
- }
+  renderProduction();
+ }catch(e){console.error(e);alert("Production load error: "+e.message)}
+}
+async function loadOutside(){
+ try{
+  const snap=await getDocs(collection(db,OUTSIDE_COLLECTION));
+  outsideRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderOutside();
+  populateCompanyList();
+  populateLedgerCompanies();
+ }catch(e){console.error(e);alert("Outside Company load error: "+e.message)}
 }
 
-/* DAILY DASHBOARD */
-function renderDashboard(){
- const today=allRecords.filter(r=>r.date===todayISO());
- $("todayKarigar").textContent=fmt(sumRows(today,"karigar"));
- $("todayProduction").textContent=fmt(sumRows(today,"production"));
- $("todayRepairing").textContent=fmt(sumRows(today,"ripening"));
- $("todayCancel").textContent=fmt(sumRows(today,"cancel"));
-
- $("todayTable").innerHTML=DEPARTMENTS.map(dep=>{
-  const rows=today.filter(r=>r.department===dep);
-  return `<tr><td>${departmentName(dep)}</td><td>${fmt(sumRows(rows,"karigar"))}</td><td>${fmt(sumRows(rows,"production"))}</td><td>${fmt(sumRows(rows,"ripening"))}</td><td>${fmt(sumRows(rows,"cancel"))}</td></tr>`;
- }).join("");
-}
-
-/* DAILY ENTRY */
-$("entryDate").value=formatDate(todayISO());
-$("entryForm").addEventListener("submit",async e=>{
+/* PRODUCTION */
+$("entryDate").value=(()=>{
+ const d=new Date();
+ return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+})();
+$("entryForm").onsubmit=async e=>{
  e.preventDefault();
- if(!currentUser)return alert("Please login first.");
+ if(!currentUser)return;
  const id=$("editId").value;
- const record={
-  date:toISODate($("entryDate").value),
+ const data={
+  date:toISO($("entryDate").value),
   department:$("department").value,
   karigar:num($("karigar").value),
   production:num($("production").value),
   ripening:num($("ripening").value),
   cancel:num($("cancel").value),
   remarks:$("remarks").value.trim(),
-  updatedAt:serverTimestamp(),
-  updatedBy:currentUser.uid
+  updatedAt:serverTimestamp(),updatedBy:currentUser.uid
  };
- if(!record.date||!record.department)return alert("Enter a valid date and department.");
- $("saveEntryBtn").disabled=true;
+ if(!data.date||!data.department)return alert("Enter valid date and department.");
  try{
-  if(id)await updateDoc(doc(db,COLLECTION,id),record);
-  else{
-   record.createdAt=serverTimestamp();
-   record.createdBy=currentUser.uid;
-   await addDoc(collection(db,COLLECTION),record);
-  }
-  clearEntry();
-  await loadRecords();
+  if(id)await updateDoc(doc(db,COLLECTION,id),data);
+  else{data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;await addDoc(collection(db,COLLECTION),data)}
+  clearProduction();
+  await loadProduction();
   showPage("records");
-  alert(id?"Record updated.":"Record saved.");
- }catch(err){alert("Save failed: "+err.message)}
- finally{$("saveEntryBtn").disabled=false}
-});
-
-function clearEntry(){
- $("entryForm").reset();
- $("editId").value="";
- $("entryDate").value=formatDate(todayISO());
+  alert("Production entry saved.");
+ }catch(e){alert("Save error: "+e.message)}
+};
+function clearProduction(){
+ $("entryForm").reset();$("editId").value="";
+ $("entryDate").value=dateDisplay(today());
  ["karigar","production","ripening","cancel"].forEach(id=>$(id).value=0);
- $("entryHeading").textContent="Daily Production Entry";
- $("saveEntryBtn").textContent=t("save");
 }
-$("clearEntryBtn").addEventListener("click",clearEntry);
-
-$("entryDate").addEventListener("input",e=>{
- const d=e.target.value.replace(/\D/g,"").slice(0,8);
- e.target.value=d.length>4?`${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}`:d.length>2?`${d.slice(0,2)}/${d.slice(2)}`:d;
-});
-
+$("clearEntryBtn").onclick=clearProduction;
 window.editRecord=id=>{
- const r=allRecords.find(x=>x.id===id);
- if(!r)return;
- $("editId").value=id;
- $("entryDate").value=formatDate(r.date);
- $("department").value=r.department||"";
- $("karigar").value=num(r.karigar);
- $("production").value=num(r.production);
- $("ripening").value=num(r.ripening);
- $("cancel").value=num(r.cancel);
- $("remarks").value=r.remarks||"";
- $("entryHeading").textContent="Edit Production Entry";
- $("saveEntryBtn").textContent=t("update");
+ const r=allRecords.find(x=>x.id===id);if(!r)return;
+ $("editId").value=id;$("entryDate").value=dateDisplay(r.date);
+ $("department").value=r.department;$("karigar").value=num(r.karigar);
+ $("production").value=num(r.production);$("ripening").value=num(r.ripening);
+ $("cancel").value=num(r.cancel);$("remarks").value=r.remarks||"";
  showPage("entry");
 };
+window.deleteRecord=async id=>{
+ if(!confirm("Delete this record?"))return;
+ await deleteDoc(doc(db,COLLECTION,id));await loadProduction();
+};
+function renderProduction(){
+ const rows=allRecords.filter(r=>r.date===today());
+ $("todayKarigar").textContent=fmt(sum(rows,"karigar"));
+ $("todayProduction").textContent=fmt(sum(rows,"production"));
+ $("todayRepairing").textContent=fmt(sum(rows,"ripening"));
+ $("todayCancel").textContent=fmt(sum(rows,"cancel"));
+ $("todayTable").innerHTML=DEPARTMENTS.map(dep=>{
+  const a=rows.filter(r=>r.department===dep);
+  return `<tr><td>${dep}</td><td>${fmt(sum(a,"karigar"))}</td><td>${fmt(sum(a,"production"))}</td><td>${fmt(sum(a,"ripening"))}</td><td>${fmt(sum(a,"cancel"))}</td></tr>`;
+ }).join("");
+ renderRecords();renderMonthly();
+}
+function renderRecords(){
+ const s=$("recordSearch").value.toLowerCase(),m=$("recordMonth").value;
+ const a=allRecords.filter(r=>(!m||String(r.date).startsWith(m))&&(!s||`${r.date} ${r.department} ${r.remarks||""}`.toLowerCase().includes(s)));
+ $("recordsTable").innerHTML=a.length?a.map(r=>`
+ <tr><td>${dateDisplay(r.date)}</td><td>${esc(r.department)}</td><td>${fmt(r.karigar)}</td><td>${fmt(r.production)}</td><td>${fmt(r.ripening)}</td><td>${fmt(r.cancel)}</td><td>${esc(r.remarks)}</td><td class="no-print"><button class="btn lightbtn" onclick="editRecord('${r.id}')">Edit</button> <button class="btn redbtn" onclick="deleteRecord('${r.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No records</td></tr>`;
+}
+function renderMonthly(){
+ const m=$("reportMonth").value||monthNow(),a=allRecords.filter(r=>String(r.date).startsWith(m));
+ $("reportTitle").textContent="Monthly Report — "+m;
+ $("monthKarigar").textContent=fmt(sum(a,"karigar"));
+ $("monthProduction").textContent=fmt(sum(a,"production"));
+ $("monthRepairing").textContent=fmt(sum(a,"ripening"));
+ $("monthCancel").textContent=fmt(sum(a,"cancel"));
+ $("monthlyDeptTable").innerHTML=DEPARTMENTS.map(dep=>{
+  const x=a.filter(r=>r.department===dep);
+  return `<tr><td>${dep}</td><td>${fmt(sum(x,"karigar"))}</td><td>${fmt(sum(x,"production"))}</td><td>${fmt(sum(x,"ripening"))}</td><td>${fmt(sum(x,"cancel"))}</td></tr>`;
+ }).join("");
+ const groups={};a.forEach(r=>(groups[r.date]??=[]).push(r));
+ $("monthlyDailyTable").innerHTML=Object.keys(groups).sort().map(d=>`<tr><td>${dateDisplay(d)}</td><td>${fmt(sum(groups[d],"karigar"))}</td><td>${fmt(sum(groups[d],"production"))}</td><td>${fmt(sum(groups[d],"ripening"))}</td><td>${fmt(sum(groups[d],"cancel"))}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">No records</td></tr>`;
+}
+$("recordSearch").oninput=renderRecords;
+$("recordMonth").onchange=renderRecords;
+$("reportMonth").value=monthNow();
+$("recordMonth").value=monthNow();
+$("reportMonth").onchange=renderMonthly;
+$("refreshReportBtn").onclick=renderMonthly;
 
-window.removeRecord=async id=>{
- if(!confirm("Delete this production record?"))return;
- try{
-  await deleteDoc(doc(db,COLLECTION,id));
-  await loadRecords();
-  alert("Record deleted.");
- }catch(e){alert(e.message)}
+/* PRINT ENTRY */
+window.printEntry=()=>{
+ document.body.classList.remove("print-entry","print-ledger");
+ document.body.classList.add("print-entry");
+ window.print();
+ document.body.classList.remove("print-entry");
 };
 
-/* OLD RECORDS */
-function renderRecords(){
- const search=$("recordSearch").value.trim().toLowerCase();
- const month=$("recordMonth").value;
- const rows=allRecords.filter(r=>
-  (!month||String(r.date||"").startsWith(month))&&
-  (!search||`${r.date} ${r.department} ${r.remarks||""}`.toLowerCase().includes(search))
- );
- $("recordsTable").innerHTML=rows.length?rows.map(r=>`
- <tr>
-  <td>${formatDate(r.date)}</td><td>${departmentName(r.department)}</td>
-  <td>${fmt(r.karigar)}</td><td>${fmt(r.production)}</td>
-  <td>${fmt(r.ripening)}</td><td>${fmt(r.cancel)}</td>
-  <td>${escapeHTML(r.remarks||"")}</td>
-  <td class="no-print">
-   <button class="btn btn-light" onclick="editRecord('${r.id}')">${t("edit")}</button>
-   <button class="btn btn-red" onclick="removeRecord('${r.id}')">${t("delete")}</button>
-  </td>
- </tr>`).join(""):emptyRow(8);
-}
-
-/* MONTHLY REPORT */
-function renderMonthlyReport(){
- const month=$("reportMonth").value||monthNow();
- const rows=allRecords.filter(r=>String(r.date||"").startsWith(month));
- $("reportTitle").textContent=t("monthly")+" — "+month;
- $("monthKarigar").textContent=fmt(sumRows(rows,"karigar"));
- $("monthProduction").textContent=fmt(sumRows(rows,"production"));
- $("monthRepairing").textContent=fmt(sumRows(rows,"ripening"));
- $("monthCancel").textContent=fmt(sumRows(rows,"cancel"));
-
- $("monthlyDeptTable").innerHTML=DEPARTMENTS.map(dep=>{
-  const a=rows.filter(r=>r.department===dep);
-  return `<tr><td>${departmentName(dep)}</td><td>${fmt(sumRows(a,"karigar"))}</td><td>${fmt(sumRows(a,"production"))}</td><td>${fmt(sumRows(a,"ripening"))}</td><td>${fmt(sumRows(a,"cancel"))}</td></tr>`;
- }).join("")+`<tr><th>Grand Total</th><th>${fmt(sumRows(rows,"karigar"))}</th><th>${fmt(sumRows(rows,"production"))}</th><th>${fmt(sumRows(rows,"ripening"))}</th><th>${fmt(sumRows(rows,"cancel"))}</th></tr>`;
-
- const grouped={};
- rows.forEach(r=>(grouped[r.date]??=[]).push(r));
- const dates=Object.keys(grouped).sort();
- $("monthlyDailyTable").innerHTML=dates.length?dates.map(d=>`
- <tr><td>${formatDate(d)}</td><td>${fmt(sumRows(grouped[d],"karigar"))}</td><td>${fmt(sumRows(grouped[d],"production"))}</td><td>${fmt(sumRows(grouped[d],"ripening"))}</td><td>${fmt(sumRows(grouped[d],"cancel"))}</td></tr>`).join(""):emptyRow(5);
-}
-function renderAll(){renderDashboard();renderRecords();renderMonthlyReport()}
-$("recordSearch").addEventListener("input",renderRecords);
-$("recordMonth").value=monthNow();
-$("recordMonth").addEventListener("change",renderRecords);
-$("reportMonth").value=monthNow();
-$("reportMonth").addEventListener("change",renderMonthlyReport);
-$("refreshReportBtn").addEventListener("click",renderMonthlyReport);
-
-/* ==========================
-   OUTSIDE COMPANY MANAGEMENT
-   ========================== */
-
-function outsideCalculate(){
+/* OUTSIDE WORK */
+function calculateOutside(){
  const total=num($("outsideTotal").value);
  const cancel=num($("outsideCancel").value);
  const rate=num($("outsideRate").value);
  const paid=num($("outsidePaid").value);
- const net=total-cancel;
- const amount=net*rate;
- const balance=amount-paid;
-
+ const net=total-cancel,amount=net*rate,balance=amount-paid;
  $("outsideNet").textContent=fmt(net);
  $("outsideAmount").textContent=money(amount);
  $("outsidePaidView").textContent=money(paid);
  $("outsideBalance").textContent=money(balance);
+ return {net,amount,balance};
 }
-["outsideTotal","outsideCancel","outsideRate","outsidePaid"].forEach(id=>{
- $(id).addEventListener("input",outsideCalculate);
-});
+["outsideTotal","outsideCancel","outsideRate","outsidePaid"].forEach(id=>$(id).addEventListener("input",calculateOutside));
+$("outsideDate").value=today();
 
-$("outsideDate").value=todayISO();
-$("outsideMonth").value=monthNow();
-
-function clearOutsideForm(){
- $("outsideForm").reset();
- $("outsideEditId").value="";
- $("outsideDate").value=todayISO();
- $("outsideTotal").value=0;
- $("outsideRepair").value=0;
- $("outsideCancel").value=0;
- $("outsideRate").value=0;
- $("outsidePaid").value=0;
- $("outsideSaveBtn").textContent="Save Outside Entry";
- outsideCalculate();
+function setWorkType(type){
+ workType=type;$("outsideType").value=type;
+ $("outsideHeading").textContent=type==="OUT"?"📤 Work Out Entry – କାମ ଦେବା":"📥 Work In Entry – କାମ ନେବା";
+ $("workOutTab").className=type==="OUT"?"btn goldbtn":"btn lightbtn";
+ $("workInTab").className=type==="IN"?"btn goldbtn":"btn lightbtn";
 }
-$("outsideClearBtn").addEventListener("click",clearOutsideForm);
+$("workOutTab").onclick=()=>setWorkType("OUT");
+$("workInTab").onclick=()=>setWorkType("IN");
+$("outsideType").onchange=()=>setWorkType($("outsideType").value);
+setWorkType("OUT");
 
-/* LOAD OUTSIDE RECORDS */
-async function loadOutsideRecords(){
- if(!currentUser)return;
- try{
-  const snap=await getDocs(collection(db,OUTSIDE_COLLECTION));
-  outsideRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderOutside();
-  loadOutsideCompanies();
- }catch(e){
-  console.error(e);
-  alert("Outside Company data load failed: "+e.message);
- }
+function clearOutside(){
+ $("outsideForm").reset();$("outsideEditId").value="";
+ $("outsideDate").value=today();$("outsideType").value=workType;
+ ["outsideTotal","outsideRepair","outsideCancel","outsideRate","outsidePaid"].forEach(id=>$(id).value=0);
+ calculateOutside();setWorkType(workType);
 }
+$("outsideClearBtn").onclick=clearOutside;
 
-function loadOutsideCompanies(){
- const names=[...new Set(outsideRecords.map(r=>r.company).filter(Boolean))].sort();
- $("outsideCompanyList").innerHTML=names.map(n=>`<option value="${escapeHTML(n)}"></option>`).join("");
-}
-
-/* SAVE OUTSIDE ENTRY */
-$("outsideForm").addEventListener("submit",async e=>{
+$("outsideForm").onsubmit=async e=>{
  e.preventDefault();
- if(!currentUser)return alert("Please login first.");
-
+ if(!currentUser)return alert("Login required.");
  const id=$("outsideEditId").value;
- const total=num($("outsideTotal").value);
- const cancel=num($("outsideCancel").value);
- const repair=num($("outsideRepair").value);
- const rate=num($("outsideRate").value);
+ const total=num($("outsideTotal").value),cancel=num($("outsideCancel").value);
+ const repair=num($("outsideRepair").value),rate=num($("outsideRate").value);
  const paid=num($("outsidePaid").value);
- const net=total-cancel;
- const amount=net*rate;
-
- if(!OUTSIDE_DEPARTMENTS.includes($("outsideDepartment").value))return alert("Select Department.");
- if(!$("outsideCompany").value.trim())return alert("Enter Company Name.");
- if(cancel>total)return alert("Cancel Piece cannot be greater than Total Piece.");
- if(repair>total)return alert("Repairing Piece cannot be greater than Total Piece.");
- if(paid>amount)return alert("Paid Amount cannot be greater than Total Amount.");
-
- const record={
+ const net=total-cancel,amount=net*rate;
+ if(!OUTDEPTS.includes($("outsideDepartment").value))return alert("Select department.");
+ if(!$("outsideCompany").value.trim())return alert("Enter company name.");
+ if(cancel>total||repair>total)return alert("Cancel / Repairing cannot exceed Total Piece.");
+ if(paid>amount)return alert("Paid cannot exceed Total Amount.");
+ const data={
   type:$("outsideType").value,
   date:$("outsideDate").value,
   department:$("outsideDepartment").value,
   company:$("outsideCompany").value.trim(),
-  totalPiece:total,
-  repairing:repair,
-  cancelPiece:cancel,
-  netPiece:net,
-  rate:rate,
-  totalAmount:amount,
-  paidAmount:paid,
-  balance:amount-paid,
+  totalPiece:total,repairing:repair,cancelPiece:cancel,
+  netPiece:net,rate,totalAmount:amount,paidAmount:paid,balance:amount-paid,
   remarks:$("outsideRemarks").value.trim(),
-  updatedAt:serverTimestamp(),
-  updatedBy:currentUser.uid
+  updatedAt:serverTimestamp(),updatedBy:currentUser.uid
  };
-
- $("outsideSaveBtn").disabled=true;
  try{
-  if(id)await updateDoc(doc(db,OUTSIDE_COLLECTION,id),record);
-  else{
-   record.createdAt=serverTimestamp();
-   record.createdBy=currentUser.uid;
-   await addDoc(collection(db,OUTSIDE_COLLECTION),record);
-  }
-  clearOutsideForm();
-  await loadOutsideRecords();
-  alert(id?"Outside record updated successfully.":"Outside record saved successfully.");
- }catch(err){
-  console.error(err);
-  alert("Outside save failed: "+err.message);
- }finally{$("outsideSaveBtn").disabled=false}
-});
+  if(id)await updateDoc(doc(db,OUTSIDE_COLLECTION,id),data);
+  else{data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;await addDoc(collection(db,OUTSIDE_COLLECTION),data)}
+  clearOutside();await loadOutside();alert("Outside entry saved.");
+ }catch(e){alert("Outside save error: "+e.message)}
+};
 
-/* OUTSIDE DASHBOARD */
-function renderOutside(){
- const month=$("outsideMonth").value;
- const search=$("outsideSearch").value.trim().toLowerCase();
-
- const filtered=outsideRecords.filter(r=>
-  (!month||String(r.date||"").startsWith(month))&&
-  (outsideFilter==="ALL"||r.type===outsideFilter)&&
-  (!search||`${r.company} ${r.department} ${r.date}`.toLowerCase().includes(search))
- );
-
- const out=filtered.filter(r=>r.type==="OUT");
- const incoming=filtered.filter(r=>r.type==="IN");
-
- const sum=(arr,key)=>arr.reduce((s,r)=>s+num(r[key]),0);
-
- $("outTotalAmount").textContent=money(sum(out,"totalAmount"));
- $("inTotalAmount").textContent=money(sum(incoming,"totalAmount"));
- $("outTotalBalance").textContent=money(sum(out,"balance"));
- $("inTotalBalance").textContent=money(sum(incoming,"balance"));
-
- $("outsideDepartmentTables").innerHTML=OUTSIDE_DEPARTMENTS.map(dep=>{
-  const list=filtered.filter(r=>r.department===dep);
-  const workOut=list.filter(r=>r.type==="OUT");
-  const workIn=list.filter(r=>r.type==="IN");
-
-  function table(items,type){
-   const totalPiece=sum(items,"totalPiece");
-   const cancelPiece=sum(items,"cancelPiece");
-   const netPiece=sum(items,"netPiece");
-   const amount=sum(items,"totalAmount");
-   const paid=sum(items,"paidAmount");
-   const balance=sum(items,"balance");
-
-   return `
-   <div class="sub-panel">
-    <div class="sub-title">${type==="OUT"?"📤 Work Out — କାମ ଦେବା":"📥 Work In — କାମ ନେବା"}</div>
-    <div class="outside-grid">
-     <div class="outside-stat"><small>Total Piece</small><strong>${fmt(totalPiece)}</strong></div>
-     <div class="outside-stat"><small>Net Piece</small><strong>${fmt(netPiece)}</strong></div>
-     <div class="outside-stat"><small>Total Amount</small><strong>${money(amount)}</strong></div>
-     <div class="outside-stat"><small>Balance</small><strong class="red">${money(balance)}</strong></div>
-    </div>
-    <div class="table-wrap">
-     <table>
-      <thead><tr>
-       <th>Date</th><th>Company</th><th>Total Piece</th>
-       <th>Repairing</th><th>Cancel</th><th>Net Piece</th>
-       <th>Rate</th><th>Amount</th><th>Paid</th><th>Balance</th>
-       <th class="no-print">Action</th>
-      </tr></thead>
-      <tbody>
-       ${items.length?items.map(r=>`
-        <tr>
-         <td>${formatDate(r.date)}</td>
-         <td>${escapeHTML(r.company)}</td>
-         <td>${fmt(r.totalPiece)}</td>
-         <td>${fmt(r.repairing)}</td>
-         <td>${fmt(r.cancelPiece)}</td>
-         <td>${fmt(r.netPiece)}</td>
-         <td>${money(r.rate)}</td>
-         <td>${money(r.totalAmount)}</td>
-         <td>${money(r.paidAmount)}</td>
-         <td>${money(r.balance)}</td>
-         <td class="no-print">
-          <button class="btn btn-light" onclick="editOutside('${r.id}')">Edit</button>
-          <button class="btn btn-red" onclick="deleteOutside('${r.id}')">Delete</button>
-         </td>
-        </tr>`).join(""):
-        `<tr><td colspan="11" class="empty">No records found</td></tr>`}
-      </tbody>
-      <tfoot><tr>
-       <th colspan="2">Total</th><th>${fmt(totalPiece)}</th>
-       <th>${fmt(sum(items,"repairing"))}</th><th>${fmt(cancelPiece)}</th>
-       <th>${fmt(netPiece)}</th><th></th><th>${money(amount)}</th>
-       <th>${money(paid)}</th><th>${money(balance)}</th><th></th>
-      </tr></tfoot>
-     </table>
-    </div>
-   </div>`;
-  }
-
-  return `
-   <div class="outside-dept">
-    <div class="outside-dept-head">
-     <h3>${outsideDepartmentName(dep)}</h3>
-     <span>${list.length} Entries</span>
-    </div>
-    ${table(workOut,"OUT")}
-    ${table(workIn,"IN")}
-   </div>`;
- }).join("");
+function populateCompanyList(){
+ const names=[...new Set(outsideRecords.map(r=>r.company).filter(Boolean))].sort();
+ $("companyList").innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join("");
 }
-
-/* EDIT OUTSIDE ENTRY */
+function renderOutside(){
+ const search=$("outsideSearch").value.toLowerCase(),month=$("outsideMonth").value;
+ const a=outsideRecords.filter(r=>(!month||String(r.date).startsWith(month))&&(!search||r.company.toLowerCase().includes(search)));
+ const groups={};
+ a.forEach(r=>(groups[r.company]??=[]).push(r));
+ $("outsideRecords").innerHTML=Object.keys(groups).sort().map(company=>`
+ <div class="deptbox"><div class="depthead">${esc(company)}</div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Department</th><th>Total Piece</th><th>Cancel</th><th>Net Piece</th><th>Rate</th><th>Amount</th><th>Paid</th><th>Balance</th><th class="no-print">Action</th></tr></thead>
+ <tbody>${groups[company].map(r=>`
+ <tr><td>${dateDisplay(r.date)}</td><td>${r.type==="OUT"?"Work Out":"Work In"}</td><td>${DEPT[r.department]||r.department}</td><td>${fmt(r.totalPiece)}</td><td>${fmt(r.cancelPiece)}</td><td>${fmt(r.netPiece)}</td><td>${money(r.rate)}</td><td>${money(r.totalAmount)}</td><td>${money(r.paidAmount)}</td><td>${money(r.balance)}</td><td class="no-print"><button class="btn lightbtn" onclick="editOutside('${r.id}')">Edit</button> <button class="btn redbtn" onclick="deleteOutside('${r.id}')">Delete</button></td></tr>`).join("")}</tbody></table></div></div>`).join("")||'<p class="empty">No Outside Company Records</p>';
+}
 window.editOutside=id=>{
- const r=outsideRecords.find(x=>x.id===id);
- if(!r)return;
- $("outsideEditId").value=r.id;
- $("outsideType").value=r.type;
- $("outsideDate").value=r.date;
- $("outsideDepartment").value=r.department;
- $("outsideCompany").value=r.company;
- $("outsideTotal").value=r.totalPiece;
- $("outsideRepair").value=r.repairing;
- $("outsideCancel").value=r.cancelPiece;
- $("outsideRate").value=r.rate;
- $("outsidePaid").value=r.paidAmount;
+ const r=outsideRecords.find(x=>x.id===id);if(!r)return;
+ $("outsideEditId").value=id;$("outsideType").value=r.type;
+ $("outsideDate").value=r.date;$("outsideDepartment").value=r.department;
+ $("outsideCompany").value=r.company;$("outsideTotal").value=r.totalPiece;
+ $("outsideRepair").value=r.repairing;$("outsideCancel").value=r.cancelPiece;
+ $("outsideRate").value=r.rate;$("outsidePaid").value=r.paidAmount;
  $("outsideRemarks").value=r.remarks||"";
- $("outsideSaveBtn").textContent="Update Outside Entry";
- outsideCalculate();
- showPage("outside");
- window.scrollTo(0,0);
+ setWorkType(r.type);calculateOutside();showPage("outside");
 };
-
-/* DELETE OUTSIDE ENTRY */
 window.deleteOutside=async id=>{
- if(!confirm("Delete this Outside Company record?"))return;
- try{
-  await deleteDoc(doc(db,OUTSIDE_COLLECTION,id));
-  await loadOutsideRecords();
-  alert("Outside record deleted.");
- }catch(e){alert("Delete failed: "+e.message)}
+ if(!confirm("Delete this Outside entry?"))return;
+ try{await deleteDoc(doc(db,OUTSIDE_COLLECTION,id));await loadOutside()}
+ catch(e){alert(e.message)}
+};
+$("outsideSearch").oninput=renderOutside;
+$("outsideMonth").value=monthNow();
+$("outsideMonth").onchange=renderOutside;
+
+/* A4 WORK OUT / WORK IN ENTRY PRINT */
+window.printOutsideEntry=()=>{
+ const {net,amount,balance}=calculateOutside();
+ if(!$("outsideCompany").value.trim())return alert("Enter Company Name before printing.");
+ document.body.classList.remove("print-entry","print-ledger");
+ document.body.classList.add("print-entry");
+ window.print();
+ document.body.classList.remove("print-entry");
 };
 
-/* OUTSIDE FILTERS */
-document.querySelectorAll("[data-outfilter]").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  outsideFilter=btn.dataset.outfilter;
-  document.querySelectorAll("[data-outfilter]").forEach(b=>{
-   b.classList.toggle("active",b===btn);
-   b.classList.toggle("btn-light",b!==btn);
-  });
-  renderOutside();
- });
-});
-$("outsideSearch").addEventListener("input",renderOutside);
-$("outsideMonth").addEventListener("change",renderOutside);
+/* COMPANY LEDGER */
+function populateLedgerCompanies(){
+ const type=$("ledgerType").value;
+ const old=$("ledgerCompany").value;
+ const names=[...new Set(outsideRecords.filter(r=>r.type===type).map(r=>r.company))].sort();
+ $("ledgerCompany").innerHTML='<option value="">Select Company</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+ if(names.includes(old))$("ledgerCompany").value=old;
+}
+$("ledgerType").onchange=populateLedgerCompanies;
+$("showLedgerBtn").onclick=renderLedger;
 
-/* FIRST SETUP */
+function renderLedger(){
+ const company=$("ledgerCompany").value,type=$("ledgerType").value,month=$("ledgerMonth").value;
+ if(!company)return alert("Select Company.");
+ ledgerRows=outsideRecords.filter(r=>r.company===company&&r.type===type&&(!month||String(r.date).startsWith(month)));
+ $("ledgerSubtitle").textContent=company+" | "+(type==="OUT"?"WORK OUT – କାମ ଦେବା":"WORK IN – କାମ ନେବା")+(month?" | "+month:"");
+ const total=sum(ledgerRows,"totalPiece"),cancel=sum(ledgerRows,"cancelPiece"),net=sum(ledgerRows,"netPiece");
+ const amount=sum(ledgerRows,"totalAmount"),paid=sum(ledgerRows,"paidAmount"),balance=sum(ledgerRows,"balance");
+ $("ledgerTotalPiece").textContent=fmt(total);
+ $("ledgerCancel").textContent=fmt(cancel);
+ $("ledgerNet").textContent=fmt(net);
+ $("ledgerAmount").textContent=money(amount);
+ $("ledgerPaid").textContent=money(paid);
+ $("ledgerBalance").textContent=money(balance);
+ $("ledgerTable").innerHTML=ledgerRows.length?ledgerRows.map(r=>`
+ <tr><td>${dateDisplay(r.date)}</td><td>${DEPT[r.department]||r.department}</td><td>${fmt(r.totalPiece)}</td><td>${fmt(r.repairing)}</td><td>${fmt(r.cancelPiece)}</td><td>${fmt(r.netPiece)}</td><td>${money(r.rate)}</td><td>${money(r.totalAmount)}</td><td>${money(r.paidAmount)}</td><td>${money(r.balance)}</td></tr>`).join(""):'<tr><td colspan="10" class="empty">No entries</td></tr>';
+ $("ledgerFoot").innerHTML=`<tr><th colspan="2">GRAND TOTAL</th><th>${fmt(total)}</th><th>${fmt(sum(ledgerRows,"repairing"))}</th><th>${fmt(cancel)}</th><th>${fmt(net)}</th><th></th><th>${money(amount)}</th><th>${money(paid)}</th><th>${money(balance)}</th></tr>`;
+}
+window.printLedger=()=>{
+ if(!$("ledgerCompany").value)return alert("Select Company and Show Ledger first.");
+ renderLedger();
+ document.body.classList.remove("print-entry","print-ledger");
+ document.body.classList.add("print-ledger");
+ window.print();
+ document.body.classList.remove("print-ledger");
+};
+$("ledgerMonth").value=monthNow();
+
+window.onafterprint=()=>{
+ document.body.classList.remove("print-entry","print-ledger");
+};
+
+/* LANGUAGE PREFERENCE */
+const savedLang=localStorage.getItem("heerGemsLanguage")||"en";
+$("languageSelect").value=savedLang;
+$("languageSelect").onchange=e=>{
+ localStorage.setItem("heerGemsLanguage",e.target.value);
+ // Existing records remain unchanged; labels can be translated in the next language update.
+ alert("Language preference saved.");
+};
+
 $("todayText").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-applyLanguage();
 </script>
 </body>
 </html>
