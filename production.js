@@ -1,805 +1,835 @@
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  onSnapshot,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// ===================================
-// FIREBASE CONFIGURATION
-// ===================================
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
-  authDomain: "heer-gems-accounting.firebaseapp.com",
-  projectId: "heer-gems-accounting",
-  storageBucket: "heer-gems-accounting.firebasestorage.app",
-  messagingSenderId: "402585164284",
-  appId: "1:402585164284:web:f84b1f138f2a15ef2f7a79"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-// New collection - Production
-const productionRef = collection(db, "productionEntries");
-
-let productionData = [];
-let unsubscribeProduction = null;
-
-// ===================================
-// COMMON FUNCTIONS
-// ===================================
-
-const $ = id => document.getElementById(id);
-
-function todayISO() {
-  const d = new Date();
-  const offset = d.getTimezoneOffset();
-  return new Date(d.getTime() - offset * 60000)
-    .toISOString().split("T")[0];
-}
-
-function formatDate(date) {
-  if (!date) return "";
-
-  if (date.includes("/")) return date;
-
-  const p = date.split("-");
-  return `${p[2]}/${p[1]}/${p[0]}`;
-}
-
-function dateToISO(date) {
-  if (!date) return "";
-
-  if (date.includes("-")) return date;
-
-  const p = date.split("/");
-  if (p.length !== 3) return "";
-
-  return `${p[2]}-${p[1].padStart(2,"0")}-${p[0].padStart(2,"0")}`;
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-function numberValue(id) {
-  return Number($(id).value) || 0;
-}
-
-function showMessage(message, type = "success") {
-  alert(message);
-}
-
-// ===================================
-// LOGIN
-// ===================================
-
-$("loginBtn").addEventListener("click", login);
-
-async function login() {
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-
-  if (!email || !password) {
-    $("loginMsg").textContent = "Email ଓ Password ଦିଅନ୍ତୁ";
-    return;
-  }
-
-  $("loginBtn").disabled = true;
-  $("loginMsg").textContent = "Please wait...";
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    $("loginMsg").textContent = "";
-  } catch (error) {
-    $("loginMsg").textContent = error.message;
-  } finally {
-    $("loginBtn").disabled = false;
-  }
-}
-
-// ===================================
-// LOGOUT
-// ===================================
-
-$("logoutBtn").addEventListener("click", async () => {
-  if (!confirm("Logout କରିବେ କି?")) return;
-
-  try {
-    await signOut(auth);
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
-});
-
-// ===================================
-// AUTH STATE
-// ===================================
-
-onAuthStateChanged(auth, user => {
-
-  if (user) {
-    $("loginScreen").classList.add("hidden");
-    $("appScreen").classList.remove("hidden");
-
-    $("userEmail").textContent = user.email || "";
-
-    startProductionListener();
-
-    setDefaultDates();
-
-  } else {
-    $("loginScreen").classList.remove("hidden");
-    $("appScreen").classList.add("hidden");
-
-    if (unsubscribeProduction) {
-      unsubscribeProduction();
-      unsubscribeProduction = null;
-    }
-
-    productionData = [];
-  }
-});
-
-// ===================================
-// DEFAULT DATES
-// ===================================
-
-function setDefaultDates() {
-  const today = todayISO();
-  const month = today.slice(0, 7);
-
-  $("entryDate").value = formatDate(today);
-  $("outsideDate").value = today;
-  $("rawDate").value = today;
-  $("workDate").value = today;
-  $("paymentDate").value = today;
-  $("financeDate").value = today;
-
-  $("dailyPrintDate").value = today;
-  $("printFromDate").value = today;
-  $("printToDate").value = today;
-
-  $("recordMonth").value = month;
-  $("reportMonth").value = month;
-  $("rawMonth").value = month;
-  $("workMonth").value = month;
-  $("accountReportMonth").value = month;
-
-  $("todayText").textContent =
-    "Today: " + formatDate(today);
-}
-
-// ===================================
-// PAGE NAVIGATION
-// ===================================
-
-function openPage(page) {
-
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
-  });
-
-  const target = $(page);
-
-  if (!target) return;
-
-  target.classList.add("active");
-
-  document.querySelectorAll("[data-page]").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === page
-    );
-  });
-
-  $("pageTitle").textContent =
-    document.querySelector(`[data-page="${page}"]`)?.textContent.trim()
-    || page;
-
-  $("sidebar").classList.remove("open");
-
-  if (page === "dashboard") renderDashboard();
-  if (page === "records") renderRecords();
-  if (page === "reports") renderMonthlyReport();
-}
-
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    openPage(button.dataset.page);
-  });
-});
-
-document.querySelectorAll("[data-open]").forEach(button => {
-  button.addEventListener("click", () => {
-    openPage(button.dataset.open);
-  });
-});
-
-$("menuToggle").addEventListener("click", () => {
-  $("sidebar").classList.toggle("open");
-});
-
-// ===================================
-// FIRESTORE REALTIME LISTENER
-// ===================================
-
-function startProductionListener() {
-
-  if (unsubscribeProduction) unsubscribeProduction();
-
-  unsubscribeProduction = onSnapshot(
-    productionRef,
-
-    snapshot => {
-
-      productionData = snapshot.docs.map(item => ({
-        id: item.id,
-        ...item.data()
-      }));
-
-      productionData.sort((a, b) =>
-        dateToISO(b.date).localeCompare(dateToISO(a.date))
-      );
-
-      renderDashboard();
-      renderRecords();
-      renderMonthlyReport();
-
-    },
-
-    error => {
-      console.error("Firestore Error:", error);
-      showMessage("Database Error: " + error.message, "error");
-    }
-  );
-}
-
-// ===================================
-// DAILY ENTRY SAVE
-// ===================================
-
-$("entryForm").addEventListener("submit", async event => {
-
-  event.preventDefault();
-
-  const editId = $("editId").value;
-
-  const date = $("entryDate").value.trim();
-  const dateISO = dateToISO(date);
-
-  if (!dateISO || !/^\d{4}-\d{2}-\d{2}$/.test(dateISO)) {
-    showMessage("ଠିକ୍ Date ଦିଅନ୍ତୁ");
-    return;
-  }
-
-  const data = {
-    date: formatDate(dateISO),
-    dateISO,
-    department: $("department").value,
-    karigar: numberValue("karigar"),
-    production: numberValue("production"),
-    repairing: numberValue("ripening"),
-    cancel: numberValue("cancel"),
-    remarks: $("remarks").value.trim(),
-    updatedAt: serverTimestamp()
-  };
-
-  if (!data.department) {
-    showMessage("Department Select କରନ୍ତୁ");
-    return;
-  }
-
-  try {
-
-    if (editId) {
-
-      await updateDoc(
-        doc(db, "productionEntries", editId),
-        data
-      );
-
-      showMessage("Production Entry Updated Successfully");
-
-    } else {
-
-      data.createdAt = serverTimestamp();
-
-      await addDoc(productionRef, data);
-
-      showMessage("Production Entry Saved Successfully");
-    }
-
-    clearEntry();
-
-    openPage("records");
-
-  } catch (error) {
-    console.error(error);
-    showMessage("Save Error: " + error.message, "error");
-  }
-
-});
-
-// ===================================
-// CLEAR ENTRY
-// ===================================
-
-function clearEntry() {
-  $("entryForm").reset();
-
-  $("editId").value = "";
-  $("entryDate").value = formatDate(todayISO());
-
-  $("karigar").value = 0;
-  $("production").value = 0;
-  $("ripening").value = 0;
-  $("cancel").value = 0;
-}
-
-$("clearEntryBtn").addEventListener("click", clearEntry);
-
-// ===================================
-// RECORDS TABLE
-// ===================================
-
-function renderRecords() {
-
-  const tbody = $("recordsTable");
-  if (!tbody) return;
-
-  const search = $("recordSearch").value.toLowerCase();
-  const month = $("recordMonth").value;
-
-  const filtered = productionData.filter(item => {
-
-    const matchSearch =
-      (item.date || "").toLowerCase().includes(search) ||
-      (item.department || "").toLowerCase().includes(search);
-
-    const matchMonth =
-      !month || (item.dateISO || "").startsWith(month);
-
-    return matchSearch && matchMonth;
-  });
-
-  if (!filtered.length) {
-    tbody.innerHTML =
-      `<tr><td colspan="8">No Records Found</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = filtered.map(item => `
-
-    <tr>
-      <td>${escapeHTML(item.date)}</td>
-      <td>${escapeHTML(item.department)}</td>
-      <td>${item.karigar || 0}</td>
-      <td>${item.production || 0}</td>
-      <td>${item.repairing || 0}</td>
-      <td>${item.cancel || 0}</td>
-      <td>${escapeHTML(item.remarks)}</td>
-
-      <td>
-        <button onclick="editProduction('${item.id}')">
-          Edit
-        </button>
-
-        <button onclick="deleteProduction('${item.id}')">
-          Delete
-        </button>
-      </td>
-    </tr>
-
-  `).join("");
-
-}
-
-$("recordSearch").addEventListener("input", renderRecords);
-$("recordMonth").addEventListener("change", renderRecords);
-
-// ===================================
-// EDIT PRODUCTION
-// ===================================
-
-window.editProduction = function(id) {
-
-  const item = productionData.find(x => x.id === id);
-
-  if (!item) return;
-
-  $("editId").value = item.id;
-  $("entryDate").value = item.date;
-  $("department").value = item.department;
-  $("karigar").value = item.karigar || 0;
-  $("production").value = item.production || 0;
-  $("ripening").value = item.repairing || 0;
-  $("cancel").value = item.cancel || 0;
-  $("remarks").value = item.remarks || "";
-
-  openPage("entry");
-};
-
-// ===================================
-// DELETE PRODUCTION
-// ===================================
-
-window.deleteProduction = async function(id) {
-
-  if (!confirm("ଏହି Production Record Delete କରିବେ କି?")) {
-    return;
-  }
-
-  try {
-
-    await deleteDoc(
-      doc(db, "productionEntries", id)
-    );
-
-    showMessage("Record Deleted Successfully");
-
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
-
-};
-
-// ===================================
-// DASHBOARD
-// ===================================
-
-function renderDashboard() {
-
-  const today = todayISO();
-  const todaysData = productionData.filter(
-    item => item.dateISO === today
-  );
-
-  const total = todaysData.reduce((sum, item) => {
-
-    sum.karigar += Number(item.karigar || 0);
-    sum.production += Number(item.production || 0);
-    sum.repairing += Number(item.repairing || 0);
-    sum.cancel += Number(item.cancel || 0);
-
-    return sum;
-
-  }, {
-    karigar: 0,
-    production: 0,
-    repairing: 0,
-    cancel: 0
-  });
-
-  $("todayKarigar").textContent = total.karigar;
-  $("todayProduction").textContent = total.production;
-  $("todayRepairing").textContent = total.repairing;
-  $("todayCancel").textContent = total.cancel;
-
-  const departments = {};
-
-  todaysData.forEach(item => {
-
-    const name = item.department || "Other";
-
-    if (!departments[name]) {
-      departments[name] = {
-        karigar: 0,
-        production: 0,
-        repairing: 0,
-        cancel: 0
-      };
-    }
-
-    departments[name].karigar += Number(item.karigar || 0);
-    departments[name].production += Number(item.production || 0);
-    departments[name].repairing += Number(item.repairing || 0);
-    departments[name].cancel += Number(item.cancel || 0);
-
-  });
-
-  $("todayTable").innerHTML =
-    Object.entries(departments).map(([name, d]) => `
-
-      <tr>
-        <td>${escapeHTML(name)}</td>
-        <td>${d.karigar}</td>
-        <td>${d.production}</td>
-        <td>${d.repairing}</td>
-        <td>${d.cancel}</td>
-      </tr>
-
-    `).join("") ||
-    `<tr><td colspan="5">No Production Today</td></tr>`;
-
-}
-
-// ===================================
-// MONTHLY REPORT
-// ===================================
-
-function renderMonthlyReport() {
-
-  const month = $("reportMonth").value;
-
-  if (!month) return;
-
-  const data = productionData.filter(item =>
-    (item.dateISO || "").startsWith(month)
-  );
-
-  const total = {
-    karigar: 0,
-    production: 0,
-    repairing: 0,
-    cancel: 0
-  };
-
-  const departments = {};
-  const daily = {};
-
-  data.forEach(item => {
-
-    const k = Number(item.karigar || 0);
-    const p = Number(item.production || 0);
-    const r = Number(item.repairing || 0);
-    const c = Number(item.cancel || 0);
-
-    total.karigar += k;
-    total.production += p;
-    total.repairing += r;
-    total.cancel += c;
-
-    const dept = item.department || "Other";
-
-    if (!departments[dept]) {
-      departments[dept] = {
-        karigar: 0,
-        production: 0,
-        repairing: 0,
-        cancel: 0
-      };
-    }
-
-    departments[dept].karigar += k;
-    departments[dept].production += p;
-    departments[dept].repairing += r;
-    departments[dept].cancel += c;
-
-    const day = item.dateISO;
-
-    if (!daily[day]) {
-      daily[day] = {
-        karigar: 0,
-        production: 0,
-        repairing: 0,
-        cancel: 0
-      };
-    }
-
-    daily[day].karigar += k;
-    daily[day].production += p;
-    daily[day].repairing += r;
-    daily[day].cancel += c;
-
-  });
-
-  $("monthKarigar").textContent = total.karigar;
-  $("monthProduction").textContent = total.production;
-  $("monthRepairing").textContent = total.repairing;
-  $("monthCancel").textContent = total.cancel;
-
-  $("reportTitle").textContent =
-    "Monthly Summary - " + month;
-
-  $("monthlyDeptTable").innerHTML =
-    Object.entries(departments).map(([name, d]) => `
-
-      <tr>
-        <td>${escapeHTML(name)}</td>
-        <td>${d.karigar}</td>
-        <td>${d.production}</td>
-        <td>${d.repairing}</td>
-        <td>${d.cancel}</td>
-      </tr>
-
-    `).join("") ||
-    `<tr><td colspan="5">No Data</td></tr>`;
-
-  $("monthlyDailyTable").innerHTML =
-    Object.entries(daily).sort(([a], [b]) =>
-      a.localeCompare(b)
-    ).map(([date, d]) => `
-
-      <tr>
-        <td>${formatDate(date)}</td>
-        <td>${d.karigar}</td>
-        <td>${d.production}</td>
-        <td>${d.repairing}</td>
-        <td>${d.cancel}</td>
-      </tr>
-
-    `).join("") ||
-    `<tr><td colspan="5">No Data</td></tr>`;
-
-}
-
-$("refreshReportBtn").addEventListener("click", renderMonthlyReport);
-$("reportMonth").addEventListener("change", renderMonthlyReport);
-
-// ===================================
-// A4 PRINT
-// ===================================
-
-window.printEntry = function() {
-
-  const department = $("department").value;
-
-  if (!department) {
-    showMessage("ପ୍ରଥମେ Entry କରନ୍ତୁ");
-    return;
-  }
-
-  window.print();
-};
-
-// ===================================
-// DAILY / DATE RANGE PRINT
-// ===================================
-
-$("dailyPrintBtn").addEventListener("click", () => {
-
-  const date = $("dailyPrintDate").value;
-
-  if (!date) {
-    showMessage("Date Select କରନ୍ତୁ");
-    return;
-  }
-
-  const data = productionData.filter(item =>
-    item.dateISO === date
-  );
-
-  printProductionTable(data, "Daily Production Report");
-
-});
-
-$("dateRangePrintBtn").addEventListener("click", () => {
-
-  const from = $("printFromDate").value;
-  const to = $("printToDate").value;
-
-  if (!from || !to || from > to) {
-    showMessage("ଠିକ୍ Date Range Select କରନ୍ତୁ");
-    return;
-  }
-
-  const data = productionData.filter(item =>
-    item.dateISO >= from && item.dateISO <= to
-  );
-
-  printProductionTable(data, "Date Range Production Report");
-
-});
-
-function printProductionTable(data, title) {
-
-  const rows = data.map(item => `
-
-    <tr>
-      <td>${escapeHTML(item.date)}</td>
-      <td>${escapeHTML(item.department)}</td>
-      <td>${item.karigar || 0}</td>
-      <td>${item.production || 0}</td>
-      <td>${item.repairing || 0}</td>
-      <td>${item.cancel || 0}</td>
-      <td>${escapeHTML(item.remarks)}</td>
-    </tr>
-
-  `).join("");
-
-  const win = window.open("", "_blank");
-
-  if (!win) {
-    showMessage("Print Popup Allow କରନ୍ତୁ");
-    return;
-  }
-
-  win.document.write(`
-
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>${title}</title>
-
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          padding: 20px;
-        }
-
-        h2 {
-          text-align: center;
-          color: #b58b36;
-        }
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-        }
-
-        th, td {
-          border: 1px solid #555;
-          padding: 8px;
-          text-align: center;
-        }
-
-        th {
-          background: #eee;
-        }
-
-        @page {
-          size: A4 landscape;
-          margin: 12mm;
-        }
-      </style>
-    </head>
-
-    <body>
-
-      <h2>💎 HEER GEMS</h2>
-      <h3 style="text-align:center">${title}</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Department</th>
-            <th>Karigar</th>
-            <th>Production</th>
-            <th>Repairing</th>
-            <th>Cancel</th>
-            <th>Remarks</th>
-          </tr>
-        </thead>
-
-        <tbody>${rows}</tbody>
-      </table>
-
-      <script>
-        window.onload = () => {
-          window.print();
-        };
-      <\/script>
-
-    </body>
-    </html>
-
-  `);
-
-  win.document.close();
-
-}
+<!DOCTYPE html>  <html lang="or">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#101828">  
+<title>HEER GEMS - Production & Accounting</title>  
+<link rel="stylesheet" href="production.css">  
+</head>  
+<body>  <!-- LOGIN -->  <div id="loginScreen" class="login">  
+  <div class="loginbox">  
+    <h1>💎 HEER GEMS</h1>  
+    <p>Production & Accounting Management</p>  <label>Email</label>  
+<input id="loginEmail" type="email" placeholder="Admin Email">  
+
+<label>Password</label>  
+<input id="loginPassword" type="password" placeholder="Password">  
+
+<button class="btn gold" id="loginBtn">Login</button>  
+<p id="loginMsg"></p>
+
+  </div>  
+</div>  <!-- MAIN APP -->  <div id="appScreen" class="app hidden">    <!-- SIDEBAR -->    <aside class="sidebar" id="sidebar">  <div class="brand">  
+  <h2>💎 HEER GEMS</h2>  
+  <p>Production & Accounting</p>  
+</div>  
+
+<div class="language-box">  
+  <label for="languageSelect">🌐 Language</label>  
+  <select id="languageSelect">  
+    <option value="or">ଓଡ଼ିଆ</option>  
+    <option value="hi">हिन्दी</option>  
+    <option value="en">English</option>  
+    <option value="gu">ગુજરાતી</option>  
+  </select>  
+</div>  
+
+<nav class="menu">  
+
+  <div class="menu-heading">PRODUCTION MANAGEMENT</div>  
+
+  <button data-page="dashboard">🏠 Dashboard</button>  
+  <button data-page="entry">📝 Daily Entry</button>  
+  <button data-page="records">📋 Records</button>  
+  <button data-page="reports">📊 Monthly Reports</button>  
+  <button data-page="outside">🏭 Outside Company</button>  
+  <button data-page="ledger">📒 Company Account Book</button>  
+  <button data-page="rawMaterial">💎 Raw Material</button>  
+  <button data-page="manager">👨‍💼 Manager</button>  
+
+  <div class="menu-heading">ACCOUNTING MANAGEMENT</div>  
+
+  <button data-page="workers">👷 Worker Management</button>  
+  <button data-page="workEntry">💎 Work Entry</button>  
+  <button data-page="workerPayments">💰 Worker Payments</button>  
+  <button data-page="finance">📊 Income & Expenses</button>  
+  <button data-page="accountReports">📑 Accounting Reports</button>  
+
+</nav>  
+
+<p id="userEmail"></p>
+
+  </aside>    <!-- MAIN -->    <main class="main">  <header class="topbar">  
+  <button class="hamburger" id="menuToggle">☰</button>  
+
+  <div>  
+    <h3 id="pageTitle">Dashboard</h3>  
+    <small id="todayText"></small>  
+  </div>  
+
+  <button class="btn light" id="logoutBtn">Logout</button>  
+</header>  
+
+<div class="content">  
+
+  <!-- PRODUCTION DASHBOARD -->  
+  <section id="dashboard" class="page active">  
+
+    <div class="home-menu">  
+
+      <button data-open="dashboard"><span>🏠</span>Dashboard</button>  
+      <button data-open="entry"><span>📝</span>Daily Entry</button>  
+      <button data-open="records"><span>📋</span>Records</button>  
+      <button data-open="reports"><span>📊</span>Monthly Reports</button>  
+      <button data-open="outside"><span>🏭</span>Outside Company</button>  
+      <button data-open="ledger"><span>📒</span>Company Account Book</button>  
+      <button data-open="rawMaterial"><span>💎</span>Raw Material</button>  
+      <button data-open="manager"><span>👨‍💼</span>Manager</button>  
+
+      <button data-open="workers"><span>👷</span>Worker Management</button>  
+      <button data-open="workEntry"><span>💎</span>Work Entry</button>  
+      <button data-open="workerPayments"><span>💰</span>Worker Payments</button>  
+      <button data-open="finance"><span>📊</span>Income & Expenses</button>  
+      <button data-open="accountReports"><span>📑</span>Accounting Reports</button>  
+
+    </div>  
+
+    <div class="hero">  
+      <h2>Welcome to HEER GEMS</h2>  
+      <p>Production & Accounting Management System</p>  
+    </div>  
+
+    <div class="cards">  
+      <div class="card">  
+        <small>Today's Karigar</small>  
+        <strong id="todayKarigar">0</strong>  
+      </div>  
+
+      <div class="card">  
+        <small>Today's Production</small>  
+        <strong id="todayProduction">0</strong>  
+      </div>  
+
+      <div class="card">  
+        <small>Today's Repairing</small>  
+        <strong id="todayRepairing">0</strong>  
+      </div>  
+
+      <div class="card">  
+        <small>Today's Cancel</small>  
+        <strong id="todayCancel">0</strong>  
+      </div>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Today's Department Summary</h3>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Department</th>  
+              <th>Karigar</th>  
+              <th>Production</th>  
+              <th>Repairing</th>  
+              <th>Cancel</th>  
+            </tr>  
+          </thead>  
+          <tbody id="todayTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- DAILY PRODUCTION ENTRY -->  
+  <section id="entry" class="page">  
+    <div class="panel">  
+      <h3>Daily Production Entry</h3>  
+
+      <form id="entryForm">  
+        <input type="hidden" id="editId">  
+
+        <label>Date</label>  
+        <input id="entryDate" placeholder="DD/MM/YYYY" required>  
+
+        <label>Department</label>  
+        <select id="department" required>  
+          <option value="">Select</option>  
+          <option>Talia 1</option>  
+          <option>Talia 2</option>  
+          <option>Pel 1</option>  
+          <option>Mathala 1</option>  
+          <option>Mathala 2</option>  
+          <option>Table</option>  
+          <option>Russian</option>  
+        </select>  
+
+        <label>Total Karigar</label>  
+        <input id="karigar" type="number" min="0" value="0">  
+
+        <label>Total Production</label>  
+        <input id="production" type="number" min="0" value="0">  
+
+        <label>Total Repairing</label>  
+        <input id="ripening" type="number" min="0" value="0">  
+
+        <label>Total Cancel</label>  
+        <input id="cancel" type="number" min="0" value="0">  
+
+        <label>Remarks</label>  
+        <input id="remarks">  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save Entry</button>  
+          <button class="btn light" type="button" id="clearEntryBtn">Clear</button>  
+          <button class="btn" type="button" onclick="printEntry()">Print A4</button>  
+        </div>  
+      </form>  
+    </div>  
+  </section>  
+
+  <!-- PRODUCTION RECORDS -->  
+  <section id="records" class="page">  
+    <div class="panel">  
+      <h3>Daily Production Records</h3>  
+
+      <input id="recordSearch" placeholder="Search Date / Department">  
+      <input id="recordMonth" type="month">  
+
+      <!-- DAILY / DATE RANGE A4 PRINT -->  
+      <div class="panel daily-print-panel no-print">  
+        <h3>📄 Daily / Date Range A4 Print</h3>  
+        <div class="print-grid">  
+          <div class="print-box">  
+            <h4>📅 Daily Print</h4>  
+            <label for="dailyPrintDate">Select Date</label>  
+            <input type="date" id="dailyPrintDate">  
+            <button type="button" class="btn gold" id="dailyPrintBtn">🖨️ Daily Print A4</button>  
+          </div>  
+          <div class="print-box">  
+            <h4>📆 Date Range Print</h4>  
+            <label for="printFromDate">From Date</label>  
+            <input type="date" id="printFromDate">  
+            <label for="printToDate">To Date</label>  
+            <input type="date" id="printToDate">  
+            <button type="button" class="btn gold" id="dateRangePrintBtn">🖨️ Date Range Print A4</button>  
+          </div>  
+        </div>  
+      </div>  
+
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Department</th>  
+              <th>Karigar</th>  
+              <th>Production</th>  
+              <th>Repairing</th>  
+              <th>Cancel</th>  
+              <th>Remarks</th>  
+              <th>Action</th>  
+            </tr>  
+          </thead>  
+          <tbody id="recordsTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- MONTHLY PRODUCTION REPORT -->  
+  <section id="reports" class="page">  
+    <div class="panel">  
+      <h3>Monthly Production Report</h3>  
+
+      <input id="reportMonth" type="month">  
+      <button class="btn gold" id="refreshReportBtn">Show Report</button>  
+
+      <h3 id="reportTitle">Monthly Summary</h3>  
+
+      <div class="cards">  
+        <div class="card">Karigar<strong id="monthKarigar">0</strong></div>  
+        <div class="card">Production<strong id="monthProduction">0</strong></div>  
+        <div class="card">Repairing<strong id="monthRepairing">0</strong></div>  
+        <div class="card">Cancel<strong id="monthCancel">0</strong></div>  
+      </div>  
+
+      <h3>Department Wise Report</h3>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Department</th>  
+              <th>Karigar</th>  
+              <th>Production</th>  
+              <th>Repairing</th>  
+              <th>Cancel</th>  
+            </tr>  
+          </thead>  
+          <tbody id="monthlyDeptTable"></tbody>  
+        </table>  
+      </div>  
+
+      <h3>Daily Totals</h3>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Karigar</th>  
+              <th>Production</th>  
+              <th>Repairing</th>  
+              <th>Cancel</th>  
+            </tr>  
+          </thead>  
+          <tbody id="monthlyDailyTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- OUTSIDE COMPANY -->  
+  <section id="outside" class="page">  
+
+    <div class="hero">  
+      <h2>Outside Company</h2>  
+      <p>Work Out / Work In</p>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Outside Company Entry</h3>  
+
+      <form id="outsideForm">  
+        <input type="hidden" id="outsideEditId">  
+
+        <label>Work Type</label>  
+        <select id="outsideType">  
+          <option value="OUT">Work Out</option>  
+          <option value="IN">Work In</option>  
+        </select>  
+
+        <label>Date</label>  
+        <input id="outsideDate" type="date" required>  
+
+        <label>Department</label>  
+        <select id="outsideDepartment">  
+          <option value="">Select</option>  
+          <option value="Talia">Talia</option>  
+          <option value="Pel">Pel</option>  
+          <option value="Mathal">Mathal</option>  
+          <option value="Table">Table</option>  
+          <option value="Russian">Russian</option>  
+        </select>  
+
+        <label>Company Name</label>  
+        <input id="outsideCompany" list="companyList" required>  
+        <datalist id="companyList"></datalist>  
+
+        <label>Total Piece</label>  
+        <input id="outsideTotal" type="number" min="0" value="0">  
+
+        <label>Repairing Piece</label>  
+        <input id="outsideRepair" type="number" min="0" value="0">  
+
+        <label>Cancel Piece</label>  
+        <input id="outsideCancel" type="number" min="0" value="0">  
+
+        <label>Rate Per Piece</label>  
+        <input id="outsideRate" type="number" min="0" step="0.01" value="0">  
+
+        <label>Paid Amount</label>  
+        <input id="outsidePaid" type="number" min="0" step="0.01" value="0">  
+
+        <label>Remarks</label>  
+        <input id="outsideRemarks">  
+
+        <div class="stats">  
+          <div class="stat">Net Piece<strong id="outsideNet">0</strong></div>  
+          <div class="stat">Amount<strong id="outsideAmount">₹0</strong></div>  
+          <div class="stat">Paid<strong id="outsidePaidView">₹0</strong></div>  
+          <div class="stat">Balance<strong id="outsideBalance">₹0</strong></div>  
+        </div>  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save</button>  
+          <button class="btn light" type="button" id="outsideClearBtn">Clear</button>  
+          <button class="btn wa" type="button" onclick="shareOutsideWhatsApp()">WhatsApp</button>  
+          <button class="btn" type="button" onclick="printOutsideEntry()">Print A4</button>  
+        </div>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Outside Company Records</h3>  
+      <input id="outsideSearch" placeholder="Search Company">  
+      <input id="outsideMonth" type="month">  
+      <div id="outsideRecords"></div>  
+    </div>  
+  </section>  
+
+  <!-- COMPANY LEDGER -->  
+  <section id="ledger" class="page">  
+    <div class="panel">  
+      <h3>Company Account Book</h3>  
+
+      <select id="ledgerType">  
+        <option value="OUT">Work Out</option>  
+        <option value="IN">Work In</option>  
+      </select>  
+
+      <select id="ledgerCompany">  
+        <option value="">Select Company</option>  
+      </select>  
+
+      <input id="ledgerMonth" type="month">  
+
+      <button class="btn gold" id="showLedgerBtn">Show Ledger</button>  
+      <button class="btn" onclick="printLedger()">Print Ledger</button>  
+
+      <h3 id="ledgerSubtitle">Company Ledger</h3>  
+
+      <div class="stats">  
+        <div class="stat">Total Piece<strong id="ledgerTotalPiece">0</strong></div>  
+        <div class="stat">Cancel<strong id="ledgerCancel">0</strong></div>  
+        <div class="stat">Net<strong id="ledgerNet">0</strong></div>  
+        <div class="stat">Amount<strong id="ledgerAmount">₹0</strong></div>  
+        <div class="stat">Paid<strong id="ledgerPaid">₹0</strong></div>  
+        <div class="stat">Balance<strong id="ledgerBalance">₹0</strong></div>  
+      </div>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Department</th>  
+              <th>Total</th>  
+              <th>Repairing</th>  
+              <th>Cancel</th>  
+              <th>Net</th>  
+              <th>Rate</th>  
+              <th>Amount</th>  
+              <th>Paid</th>  
+              <th>Balance</th>  
+            </tr>  
+          </thead>  
+          <tbody id="ledgerTable"></tbody>  
+          <tfoot id="ledgerFoot"></tfoot>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- RAW MATERIAL -->  
+  <section id="rawMaterial" class="page">  
+    <div class="panel">  
+      <h3>💎 Raw Material Daily Entry</h3>  
+
+      <form id="rawForm">  
+        <input type="hidden" id="rawEditId">  
+
+        <label>Date</label>  
+        <input id="rawDate" type="date" required>  
+
+        <label>Manager Name</label>  
+        <input id="rawManager" required placeholder="Manager Name">  
+
+        <label>Department</label>  
+        <select id="rawDepartment" required>  
+          <option value="">Select Department</option>  
+          <option>Talia 1</option>  
+          <option>Talia 2</option>  
+          <option>Pel 1</option>  
+          <option>Mathala 1</option>  
+          <option>Mathala 2</option>  
+          <option>Table</option>  
+          <option>Russian</option>  
+        </select>  
+
+        <label>ଆସିଥିବା Piece</label>  
+        <input id="rawReceived" type="number" min="0" value="0" required>  
+
+        <label>ଆସିଥିବା Carat</label>  
+        <input id="rawReceivedCarat" type="number" min="0" step="0.01" value="0" required>  
+
+        <label>ତିଆରି Piece</label>  
+        <input id="rawFinished" type="number" min="0" value="0" required>  
+
+        <label>ତିଆରି Carat</label>  
+        <input id="rawFinishedCarat" type="number" min="0" step="0.01" value="0" required>  
+
+        <label>ଅତିରିକ୍ତ Piece</label>  
+        <input id="rawExtra" type="number" min="0" value="0">  
+
+        <label>Remarks</label>  
+        <input id="rawRemarks">  
+
+        <div class="stats">  
+          <div class="stat">ବାକି Piece<strong id="rawBalance">0</strong></div>  
+          <div class="stat">ବାକି Carat<strong id="rawCaratBalance">0.00</strong></div>  
+        </div>  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save Raw Entry</button>  
+          <button class="btn light" type="button" id="rawClearBtn">Clear</button>  
+        </div>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Raw Material Records</h3>  
+      <input id="rawMonth" type="month">  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Manager</th>  
+              <th>Department</th>  
+              <th>Received</th>  
+              <th>Received Carat</th>  
+              <th>Finished</th>  
+              <th>Finished Carat</th>  
+              <th>Extra Piece</th>  
+              <th>Balance</th>  
+              <th>Balance Carat</th>  
+              <th>Action</th>  
+            </tr>  
+          </thead>  
+          <tbody id="rawTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- MANAGER -->  
+  <section id="manager" class="page">  
+    <div class="panel">  
+      <h3>👨‍💼 Manager Management</h3>  
+
+      <form id="managerForm">  
+        <input type="hidden" id="managerEditId">  
+
+        <label>Manager Name</label>  
+        <input id="managerName" required>  
+
+        <label>Department</label>  
+        <select id="managerDepartment" required>  
+          <option value="">Select Department</option>  
+          <option>Talia 1</option>  
+          <option>Talia 2</option>  
+          <option>Pel 1</option>  
+          <option>Mathala 1</option>  
+          <option>Mathala 2</option>  
+          <option>Table</option>  
+          <option>Russian</option>  
+        </select>  
+
+        <label>Manager Photo</label>  
+        <input id="managerPhoto" type="file" accept="image/*">  
+
+        <div id="managerPhotoPreview"></div>  
+
+        <button class="btn gold" type="submit">Save Manager</button>  
+        <button class="btn light" type="button" id="managerClearBtn">Clear</button>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Manager List</h3>  
+      <div id="managerList"></div>  
+    </div>  
+  </section>  
+
+  <!-- ACCOUNTING: WORKERS -->  
+  <section id="workers" class="page">  
+    <div class="panel">  
+      <h3>👷 Worker Management</h3>  
+
+      <form id="workerForm">  
+        <input type="hidden" id="workerEditId">  
+
+        <label>Worker Name</label>  
+        <input id="workerName" required>  
+
+        <label>Mobile Number</label>  
+        <input id="workerPhone" type="tel">  
+
+        <label>Worker Code</label>  
+        <input id="workerCode">  
+
+        <label>Default Rate</label>  
+        <input id="workerRate" type="number" min="0" step="0.01" value="0">  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save Worker</button>  
+          <button class="btn light" type="button" id="workerClearBtn">Clear</button>  
+        </div>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Worker List</h3>  
+      <input id="workerSearch" placeholder="Search Worker">  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Name</th>  
+              <th>Mobile</th>  
+              <th>Code</th>  
+              <th>Rate</th>  
+              <th>Action</th>  
+            </tr>  
+          </thead>  
+          <tbody id="workerTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- ACCOUNTING: WORK ENTRY -->  
+  <section id="workEntry" class="page">  
+    <div class="panel">  
+      <h3>💎 Worker Work Entry</h3>  
+
+      <form id="workForm">  
+        <input type="hidden" id="workEditId">  
+
+        <label>Date</label>  
+        <input type="date" id="workDate" required>  
+
+        <label>Worker</label>  
+        <select id="workWorker" required>  
+          <option value="">Select Worker</option>  
+        </select>  
+
+        <label>Work Type</label>  
+        <input id="workType" required>  
+
+        <label>Quantity</label>  
+        <input type="number" id="workQuantity" min="0" step="0.01" required>  
+
+        <label>Rate</label>  
+        <input type="number" id="workRate" min="0" step="0.01" required>  
+
+        <label>Total Amount</label>  
+        <input type="number" id="workAmount" readonly>  
+
+        <label>Note</label>  
+        <input id="workNote">  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save Work</button>  
+          <button class="btn light" type="button" id="workClearBtn">Clear</button>  
+        </div>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Work Records</h3>  
+      <input type="month" id="workMonth">  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Worker</th>  
+              <th>Work Type</th>  
+              <th>Quantity</th>  
+              <th>Rate</th>  
+              <th>Amount</th>  
+              <th>Action</th>  
+            </tr>  
+          </thead>  
+          <tbody id="workTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- ACCOUNTING: WORKER PAYMENTS -->  
+  <section id="workerPayments" class="page">  
+    <div class="panel">  
+      <h3>💰 Worker Payments</h3>  
+
+      <form id="paymentForm">  
+        <input type="hidden" id="paymentEditId">  
+
+        <label>Date</label>  
+        <input type="date" id="paymentDate" required>  
+
+        <label>Worker</label>  
+        <select id="paymentWorker" required>  
+          <option value="">Select Worker</option>  
+        </select>  
+
+        <label>Payment Amount</label>  
+        <input type="number" id="paymentAmount" min="0.01" step="0.01" required>  
+
+        <label>Payment Method</label>  
+        <select id="paymentMethod">  
+          <option value="Cash">Cash</option>  
+          <option value="Bank">Bank</option>  
+          <option value="UPI">UPI</option>  
+        </select>  
+
+        <label>Note</label>  
+        <input id="paymentNote">  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save Payment</button>  
+          <button class="btn light" type="button" id="paymentClearBtn">Clear</button>  
+        </div>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Payment Records</h3>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Worker</th>  
+              <th>Amount</th>  
+              <th>Method</th>  
+              <th>Action</th>  
+            </tr>  
+          </thead>  
+          <tbody id="paymentTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- ACCOUNTING: INCOME & EXPENSES -->  
+  <section id="finance" class="page">  
+    <div class="panel">  
+      <h3>📊 Income & Expenses</h3>  
+
+      <form id="financeForm">  
+        <input type="hidden" id="financeEditId">  
+
+        <label>Date</label>  
+        <input type="date" id="financeDate" required>  
+
+        <label>Transaction Type</label>  
+        <select id="financeType">  
+          <option value="income">Income</option>  
+          <option value="expense">Expense</option>  
+        </select>  
+
+        <label>Category</label>  
+        <input id="financeCategory" required>  
+
+        <label>Amount</label>  
+        <input type="number" id="financeAmount" min="0.01" step="0.01" required>  
+
+        <label>Note</label>  
+        <input id="financeNote">  
+
+        <div class="actions">  
+          <button class="btn gold" type="submit">Save Transaction</button>  
+          <button class="btn light" type="button" id="financeClearBtn">Clear</button>  
+        </div>  
+      </form>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Income & Expense Records</h3>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Date</th>  
+              <th>Type</th>  
+              <th>Category</th>  
+              <th>Amount</th>  
+              <th>Note</th>  
+              <th>Action</th>  
+            </tr>  
+          </thead>  
+          <tbody id="financeTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- ACCOUNTING REPORTS -->  
+  <section id="accountReports" class="page">  
+    <div class="panel">  
+      <h3>📑 Accounting Reports</h3>  
+
+      <label>Select Month</label>  
+      <input type="month" id="accountReportMonth">  
+
+      <div class="cards">  
+        <div class="card">  
+          <small>Total Work Amount</small>  
+          <strong id="reportWorkTotal">₹0.00</strong>  
+        </div>  
+
+        <div class="card">  
+          <small>Worker Payments</small>  
+          <strong id="reportPaidTotal">₹0.00</strong>  
+        </div>  
+
+        <div class="card">  
+          <small>Worker Due</small>  
+          <strong id="reportDueTotal">₹0.00</strong>  
+        </div>  
+
+        <div class="card">  
+          <small>Other Income</small>  
+          <strong id="reportIncomeTotal">₹0.00</strong>  
+        </div>  
+
+        <div class="card">  
+          <small>Company Expenses</small>  
+          <strong id="reportExpenseTotal">₹0.00</strong>  
+        </div>  
+
+        <div class="card">  
+          <small>Cash Balance</small>  
+          <strong id="reportCashBalance">₹0.00</strong>  
+        </div>  
+      </div>  
+    </div>  
+
+    <div class="panel">  
+      <h3>Worker-wise Report</h3>  
+
+      <div class="tablewrap">  
+        <table>  
+          <thead>  
+            <tr>  
+              <th>Worker</th>  
+              <th>Total Work</th>  
+              <th>Paid</th>  
+              <th>Due</th>  
+            </tr>  
+          </thead>  
+          <tbody id="workerReportTable"></tbody>  
+        </table>  
+      </div>  
+    </div>  
+  </section>  
+
+</div>  
+
+<footer class="footer">  
+  HEER GEMS Production & Accounting Management  
+</footer>
+
+  </main>  
+</div>  <script type="module" src="production.js"></script>  </body>  
+</html>
