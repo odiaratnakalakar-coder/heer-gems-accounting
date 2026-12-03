@@ -1,834 +1,478 @@
-
 <!DOCTYPE html>
 <html lang="or">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101828">
-<title>HEER GEMS - Production & Accounting</title>
-<link rel="stylesheet" href="production.css">
+<title>Heer Gems | Production Management</title>
+<style>
+:root{--navy:#101828;--navy2:#1d2939;--gold:#d6ad60;--bg:#f4f6fa;--white:#fff;--text:#182230;--muted:#667085;--green:#079455;--red:#d92d20;--border:#eaecf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Odia","Nirmala UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:18px}
+.login-card{background:#fff;width:100%;max-width:420px;padding:26px;border-radius:16px;border:1px solid var(--border);box-shadow:0 8px 30px #10182812}
+.brand{text-align:center;margin-bottom:22px}.brand h1{color:#b8872f;font-size:25px}.brand p{color:var(--muted);font-size:13px;margin-top:6px}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;outline:none;color:var(--text)}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--navy);color:#fff;font-size:13px;font-weight:600}
+.btn:hover{opacity:.9}.btn-gold{background:var(--gold);color:#101828}.btn-red{background:#fee4e2;color:var(--red)}.btn-light{background:#eef2f6;color:#344054}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.login-card .btn{width:100%}
+.login-msg{font-size:13px;line-height:1.5;margin-top:12px;color:var(--red)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--navy);color:#fff;padding:22px 14px;flex-shrink:0}
+.sidebar .brand{text-align:left;padding:4px 8px 20px;border-bottom:1px solid #344054}
+.sidebar .brand h1{font-size:22px}.sidebar .brand p{color:#d0d5dd}
+.menu-title{color:#98a2b3;font-size:11px;margin:20px 10px 9px}
+.menu button{display:block;width:100%;text-align:left;padding:12px;margin-bottom:5px;border:0;border-radius:8px;background:transparent;color:#d0d5dd;font-size:14px}
+.menu button.active,.menu button:hover{background:#344054;color:var(--gold)}
+.side-foot{margin-top:28px;padding:12px 8px;color:#98a2b3;font-size:12px;line-height:1.7}
+.main{flex:1;min-width:0}
+.topbar{background:#fff;padding:15px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar h2{font-size:19px}.topbar p{font-size:12px;color:var(--muted);margin-top:5px}
+.top-actions{display:flex;gap:8px;align-items:center}.top-actions select{width:auto;max-width:150px}
+.content{padding:22px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(115deg,#101828,#344054);color:#fff;border-radius:13px;padding:24px;margin-bottom:18px}
+.hero h2{color:var(--gold);font-size:24px;margin-bottom:8px}.hero p{font-size:14px;color:#e4e7ec;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.card,.panel{background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 2px 5px #10182808}
+.card{padding:17px;min-width:0}.card-label{font-size:12px;color:var(--muted);margin-bottom:10px}.card-value{font-size:24px;font-weight:700;overflow-wrap:anywhere}.card-note{font-size:11px;color:var(--muted);margin-top:8px}
+.gold{color:#b8872f}.green{color:var(--green)}.red{color:var(--red)}
+.panel{margin-bottom:18px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-head h3{font-size:16px}.panel-body{padding:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.toolbar{margin:0 0 13px}.toolbar input{flex:1;min-width:140px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 13px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#f9fafb;color:#475467;font-weight:700}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;background:#f2f4f7;font-size:11px}
+.notice{padding:12px;border-radius:8px;background:#fffaeb;border:1px solid #fedf89;color:#93370d;font-size:13px;line-height:1.6;margin-bottom:16px}
+.status{font-size:12px;color:var(--muted)}
+.month-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.month-tools .field{margin:0;min-width:160px}
+.dept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dept-box{padding:13px;border:1px solid var(--border);border-radius:9px;background:#fcfcfd}
+.dept-box h4{font-size:14px;margin-bottom:8px}
+.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:210px}}
+@media(max-width:650px){
+ .app{display:block}.sidebar{width:100%;padding:12px}.sidebar .brand{padding:4px 5px 10px;margin-bottom:8px}
+ .sidebar .brand h1{font-size:20px}.menu-title,.side-foot{display:none}
+ .menu{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px}.menu button{width:auto;flex-shrink:0;white-space:nowrap;margin:0;padding:10px;font-size:12px}
+ .topbar{padding:12px}.topbar h2{font-size:16px}.top-actions select{max-width:115px;font-size:12px}
+ .content{padding:12px}.hero{padding:18px}.hero h2{font-size:20px}
+ .cards{gap:9px}.card{padding:12px}.card-value{font-size:20px}.card-label{font-size:11px}
+ .panel-head,.panel-body{padding:12px}.form-grid{grid-template-columns:1fr}.dept-grid{grid-template-columns:1fr}
+}
+@media print{
+ .sidebar,.topbar,.no-print,.form-actions,.toolbar{display:none!important}
+ .app,.main{display:block;width:100%}.content{padding:0}.page{display:none!important}
+ .page.active{display:block!important}body{background:#fff}.panel,.card{break-inside:avoid;box-shadow:none}
+}
+
+/* Daily and Date Range Print controls */
+.daily-print-panel{margin:14px 0;border-left:4px solid var(--gold)}
+.print-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.print-box{padding:15px;border:1px solid var(--border);border-radius:10px;background:#fcfcfd;min-width:0}
+.print-box h4{font-size:14px;margin-bottom:12px;color:var(--navy)}
+.print-box .field{margin-bottom:10px}
+.print-box button{width:100%;min-height:42px;margin-top:3px}
+@media(max-width:560px){.print-grid{grid-template-columns:1fr}.print-box{padding:12px}}
+@media print{.daily-print-panel{display:none!important}}
+
+</style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="loginScreen" class="login">
-  <div class="loginbox">
-    <h1>💎 HEER GEMS</h1>
-    <p>Production & Accounting Management</p>
-
-    <label>Email</label>
-    <input id="loginEmail" type="email" placeholder="Admin Email">
-
-    <label>Password</label>
-    <input id="loginPassword" type="password" placeholder="Password">
-
-    <button class="btn gold" id="loginBtn">Login</button>
-    <p id="loginMsg"></p>
-  </div>
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand"><h1>💎 HEER GEMS</h1><p>Production Management System</p></div>
+  <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email" required></div>
+  <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required></div>
+  <button id="loginBtn" class="btn btn-gold">Login</button>
+  <p id="loginMsg" class="login-msg"></p>
+ </div>
 </div>
 
-<!-- MAIN APP -->
 <div id="appScreen" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><h1>💎 HEER GEMS</h1><p>Production Management</p></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav class="menu">
+   <button class="active" data-page="dashboard">📊 Dashboard</button>
+   <button data-page="entry">📝 Daily Entry</button>
+   <button data-page="records">📋 Records</button>
+   <button data-page="reports">📈 Monthly Reports</button>
+  </nav>
+  <div class="side-foot">Heer Gems<br>Production Unit<br><span id="userEmail"></span></div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div><h2 id="pageTitle">Dashboard</h2><p id="todayText"></p></div>
+   <div class="top-actions"><span class="status" id="syncStatus">Connected</span><button class="btn btn-light no-print" id="logoutBtn">Logout</button></div>
+  </header>
+  <div class="content">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-
-    <div class="brand">
-      <h2>💎 HEER GEMS</h2>
-      <p>Production & Accounting</p>
+   <section class="page active" id="dashboard">
+    <div class="hero"><h2>Welcome to Heer Gems</h2><p>Daily production, repairing, cancel and karigar records in one place.</p></div>
+    <div class="cards">
+     <div class="card"><div class="card-label">Today's Total Karigar</div><div class="card-value" id="todayKarigar">0</div><div class="card-note">Across all departments</div></div>
+     <div class="card"><div class="card-label">Today's Production</div><div class="card-value gold" id="todayProduction">0</div><div class="card-note">Pieces</div></div>
+     <div class="card"><div class="card-label">Today's Repairing</div><div class="card-value green" id="todayRepairing">0</div><div class="card-note">Pieces</div></div>
+     <div class="card"><div class="card-label">Today's Cancel</div><div class="card-value red" id="todayCancel">0</div><div class="card-note">Pieces</div></div>
     </div>
-
-    <div class="language-box">
-      <label for="languageSelect">🌐 Language</label>
-      <select id="languageSelect">
-        <option value="or">ଓଡ଼ିଆ</option>
-        <option value="hi">हिन्दी</option>
-        <option value="en">English</option>
-        <option value="gu">ગુજરાતી</option>
-      </select>
+    <div class="panel">
+     <div class="panel-head"><h3>Today's Department Summary</h3><button class="btn btn-gold no-print" onclick="showPage('entry')">+ Add Entry</button></div>
+     <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="todayTable"></tbody></table></div>
     </div>
+   </section>
 
-    <nav class="menu">
+   <section class="page" id="entry">
+    <div class="panel">
+     <div class="panel-head"><h3 id="entryHeading">Daily Production Entry</h3><span class="badge">Unit: Piece</span></div>
+     <div class="panel-body">
+      <div class="notice">ପ୍ରତ୍ୟେକ ବିଭାଗର ଦୈନିକ ହିସାବ ଏଠାରେ ଲେଖନ୍ତୁ। ଏକ ତାରିଖରେ ଏକ ବିଭାଗ ପାଇଁ ଏକାଧିକ ରେକର୍ଡ ରଖିପାରିବେ।</div>
+      <form id="entryForm">
+       <input type="hidden" id="editId">
+       <div class="form-grid">
+        <div class="field"><label for="entryDate">Date *</label><input type="date" id="entryDate" required></div>
+        <div class="field"><label for="department">Department *</label><select id="department" required><option value="">Select Department</option><option>Talia 1</option><option>Talia 2</option><option>Pel 1</option><option>Mathala 1</option><option>Mathala 2</option></select></div>
+        <div class="field"><label for="karigar">Total Karigar *</label><input type="number" id="karigar" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="production">Total Production (Piece) *</label><input type="number" id="production" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="ripening">Total Repairing (Piece) *</label><input type="number" id="ripening" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="cancel">Total Cancel (Piece) *</label><input type="number" id="cancel" min="0" step="1" value="0" required></div>
+        <div class="field" style="grid-column:1/-1"><label for="remarks">Remarks (Optional)</label><input id="remarks" maxlength="250" placeholder="Any note"></div>
+       </div>
+       <div class="form-actions"><button class="btn btn-gold" id="saveEntryBtn" type="submit">Save Entry</button><button class="btn btn-light" type="button" id="clearEntryBtn">Clear</button></div>
+      </form>
+     </div>
+    </div>
+   </section>
 
-      <div class="menu-heading">PRODUCTION MANAGEMENT</div>
+   <section class="page" id="records">
+    <div class="panel">
+     <div class="panel-head"><h3>Daily Production Records</h3><button class="btn no-print" onclick="window.print()">Print</button></div>
+     <div class="panel-body">
+      <div class="toolbar"><input id="recordSearch" placeholder="Search date or department..."><input id="recordMonth" type="month" aria-label="Filter month"></div>
 
-      <button data-page="dashboard">🏠 Dashboard</button>
-      <button data-page="entry">📝 Daily Entry</button>
-      <button data-page="records">📋 Records</button>
-      <button data-page="reports">📊 Monthly Reports</button>
-      <button data-page="outside">🏭 Outside Company</button>
-      <button data-page="ledger">📒 Company Account Book</button>
-      <button data-page="rawMaterial">💎 Raw Material</button>
-      <button data-page="manager">👨‍💼 Manager</button>
-
-      <div class="menu-heading">ACCOUNTING MANAGEMENT</div>
-
-      <button data-page="workers">👷 Worker Management</button>
-      <button data-page="workEntry">💎 Work Entry</button>
-      <button data-page="workerPayments">💰 Worker Payments</button>
-      <button data-page="finance">📊 Income & Expenses</button>
-      <button data-page="accountReports">📑 Accounting Reports</button>
-
-    </nav>
-
-    <p id="userEmail"></p>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="main">
-
-    <header class="topbar">
-      <button class="hamburger" id="menuToggle">☰</button>
-
-      <div>
-        <h3 id="pageTitle">Dashboard</h3>
-        <small id="todayText"></small>
+      <!-- Daily and Date Range A4 Print -->
+      <div class="panel daily-print-panel no-print">
+       <div class="panel-head"><h3>📄 Daily / Date Range A4 Print</h3></div>
+       <div class="panel-body">
+        <div class="print-grid">
+         <div class="print-box">
+          <h4>📅 Daily Print</h4>
+          <div class="field"><label for="dailyPrintDate">Select Date</label><input type="date" id="dailyPrintDate"></div>
+          <button type="button" class="btn btn-gold" onclick="printDailyEntry()">🖨️ Daily Print A4</button>
+         </div>
+         <div class="print-box">
+          <h4>📆 Date Range Print</h4>
+          <div class="field"><label for="printFromDate">From Date</label><input type="date" id="printFromDate"></div>
+          <div class="field"><label for="printToDate">To Date</label><input type="date" id="printToDate"></div>
+          <button type="button" class="btn btn-gold" onclick="printDateRange()">🖨️ Date Range Print A4</button>
+         </div>
+        </div>
+       </div>
       </div>
 
-      <button class="btn light" id="logoutBtn">Logout</button>
-    </header>
-
-    <div class="content">
-
-      <!-- PRODUCTION DASHBOARD -->
-      <section id="dashboard" class="page active">
-
-        <div class="home-menu">
-
-          <button data-open="dashboard"><span>🏠</span>Dashboard</button>
-          <button data-open="entry"><span>📝</span>Daily Entry</button>
-          <button data-open="records"><span>📋</span>Records</button>
-          <button data-open="reports"><span>📊</span>Monthly Reports</button>
-          <button data-open="outside"><span>🏭</span>Outside Company</button>
-          <button data-open="ledger"><span>📒</span>Company Account Book</button>
-          <button data-open="rawMaterial"><span>💎</span>Raw Material</button>
-          <button data-open="manager"><span>👨‍💼</span>Manager</button>
-
-          <button data-open="workers"><span>👷</span>Worker Management</button>
-          <button data-open="workEntry"><span>💎</span>Work Entry</button>
-          <button data-open="workerPayments"><span>💰</span>Worker Payments</button>
-          <button data-open="finance"><span>📊</span>Income & Expenses</button>
-          <button data-open="accountReports"><span>📑</span>Accounting Reports</button>
-
-        </div>
-
-        <div class="hero">
-          <h2>Welcome to HEER GEMS</h2>
-          <p>Production & Accounting Management System</p>
-        </div>
-
-        <div class="cards">
-          <div class="card">
-            <small>Today's Karigar</small>
-            <strong id="todayKarigar">0</strong>
-          </div>
-
-          <div class="card">
-            <small>Today's Production</small>
-            <strong id="todayProduction">0</strong>
-          </div>
-
-          <div class="card">
-            <small>Today's Repairing</small>
-            <strong id="todayRepairing">0</strong>
-          </div>
-
-          <div class="card">
-            <small>Today's Cancel</small>
-            <strong id="todayCancel">0</strong>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>Today's Department Summary</h3>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Department</th>
-                  <th>Karigar</th>
-                  <th>Production</th>
-                  <th>Repairing</th>
-                  <th>Cancel</th>
-                </tr>
-              </thead>
-              <tbody id="todayTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- DAILY PRODUCTION ENTRY -->
-      <section id="entry" class="page">
-        <div class="panel">
-          <h3>Daily Production Entry</h3>
-
-          <form id="entryForm">
-            <input type="hidden" id="editId">
-
-            <label>Date</label>
-            <input id="entryDate" placeholder="DD/MM/YYYY" required>
-
-            <label>Department</label>
-            <select id="department" required>
-              <option value="">Select</option>
-              <option>Talia 1</option>
-              <option>Talia 2</option>
-              <option>Pel 1</option>
-              <option>Mathala 1</option>
-              <option>Mathala 2</option>
-              <option>Table</option>
-              <option>Russian</option>
-            </select>
-
-            <label>Total Karigar</label>
-            <input id="karigar" type="number" min="0" value="0">
-
-            <label>Total Production</label>
-            <input id="production" type="number" min="0" value="0">
-
-            <label>Total Repairing</label>
-            <input id="ripening" type="number" min="0" value="0">
-
-            <label>Total Cancel</label>
-            <input id="cancel" type="number" min="0" value="0">
-
-            <label>Remarks</label>
-            <input id="remarks">
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save Entry</button>
-              <button class="btn light" type="button" id="clearEntryBtn">Clear</button>
-              <button class="btn" type="button" onclick="printEntry()">Print A4</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- PRODUCTION RECORDS -->
-      <section id="records" class="page">
-        <div class="panel">
-          <h3>Daily Production Records</h3>
-
-          <input id="recordSearch" placeholder="Search Date / Department">
-          <input id="recordMonth" type="month">
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Department</th>
-                  <th>Karigar</th>
-                  <th>Production</th>
-                  <th>Repairing</th>
-                  <th>Cancel</th>
-                  <th>Remarks</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="recordsTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- MONTHLY PRODUCTION REPORT -->
-      <section id="reports" class="page">
-        <div class="panel">
-          <h3>Monthly Production Report</h3>
-
-          <input id="reportMonth" type="month">
-          <button class="btn gold" id="refreshReportBtn">Show Report</button>
-
-          <h3 id="reportTitle">Monthly Summary</h3>
-
-          <div class="cards">
-            <div class="card">Karigar<strong id="monthKarigar">0</strong></div>
-            <div class="card">Production<strong id="monthProduction">0</strong></div>
-            <div class="card">Repairing<strong id="monthRepairing">0</strong></div>
-            <div class="card">Cancel<strong id="monthCancel">0</strong></div>
-          </div>
-
-          <h3>Department Wise Report</h3>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Department</th>
-                  <th>Karigar</th>
-                  <th>Production</th>
-                  <th>Repairing</th>
-                  <th>Cancel</th>
-                </tr>
-              </thead>
-              <tbody id="monthlyDeptTable"></tbody>
-            </table>
-          </div>
-
-          <h3>Daily Totals</h3>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Karigar</th>
-                  <th>Production</th>
-                  <th>Repairing</th>
-                  <th>Cancel</th>
-                </tr>
-              </thead>
-              <tbody id="monthlyDailyTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- OUTSIDE COMPANY -->
-      <section id="outside" class="page">
-
-        <div class="hero">
-          <h2>Outside Company</h2>
-          <p>Work Out / Work In</p>
-        </div>
-
-        <div class="panel">
-          <h3>Outside Company Entry</h3>
-
-          <form id="outsideForm">
-            <input type="hidden" id="outsideEditId">
-
-            <label>Work Type</label>
-            <select id="outsideType">
-              <option value="OUT">Work Out</option>
-              <option value="IN">Work In</option>
-            </select>
-
-            <label>Date</label>
-            <input id="outsideDate" type="date" required>
-
-            <label>Department</label>
-            <select id="outsideDepartment">
-              <option value="">Select</option>
-              <option value="Talia">Talia</option>
-              <option value="Pel">Pel</option>
-              <option value="Mathal">Mathal</option>
-              <option value="Table">Table</option>
-              <option value="Russian">Russian</option>
-            </select>
-
-            <label>Company Name</label>
-            <input id="outsideCompany" list="companyList" required>
-            <datalist id="companyList"></datalist>
-
-            <label>Total Piece</label>
-            <input id="outsideTotal" type="number" min="0" value="0">
-
-            <label>Repairing Piece</label>
-            <input id="outsideRepair" type="number" min="0" value="0">
-
-            <label>Cancel Piece</label>
-            <input id="outsideCancel" type="number" min="0" value="0">
-
-            <label>Rate Per Piece</label>
-            <input id="outsideRate" type="number" min="0" step="0.01" value="0">
-
-            <label>Paid Amount</label>
-            <input id="outsidePaid" type="number" min="0" step="0.01" value="0">
-
-            <label>Remarks</label>
-            <input id="outsideRemarks">
-
-            <div class="stats">
-              <div class="stat">Net Piece<strong id="outsideNet">0</strong></div>
-              <div class="stat">Amount<strong id="outsideAmount">₹0</strong></div>
-              <div class="stat">Paid<strong id="outsidePaidView">₹0</strong></div>
-              <div class="stat">Balance<strong id="outsideBalance">₹0</strong></div>
-            </div>
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save</button>
-              <button class="btn light" type="button" id="outsideClearBtn">Clear</button>
-              <button class="btn wa" type="button" onclick="shareOutsideWhatsApp()">WhatsApp</button>
-              <button class="btn" type="button" onclick="printOutsideEntry()">Print A4</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Outside Company Records</h3>
-          <input id="outsideSearch" placeholder="Search Company">
-          <input id="outsideMonth" type="month">
-          <div id="outsideRecords"></div>
-        </div>
-      </section>
-
-      <!-- COMPANY LEDGER -->
-      <section id="ledger" class="page">
-        <div class="panel">
-          <h3>Company Account Book</h3>
-
-          <select id="ledgerType">
-            <option value="OUT">Work Out</option>
-            <option value="IN">Work In</option>
-          </select>
-
-          <select id="ledgerCompany">
-            <option value="">Select Company</option>
-          </select>
-
-          <input id="ledgerMonth" type="month">
-
-          <button class="btn gold" id="showLedgerBtn">Show Ledger</button>
-          <button class="btn" onclick="printLedger()">Print Ledger</button>
-
-          <h3 id="ledgerSubtitle">Company Ledger</h3>
-
-          <div class="stats">
-            <div class="stat">Total Piece<strong id="ledgerTotalPiece">0</strong></div>
-            <div class="stat">Cancel<strong id="ledgerCancel">0</strong></div>
-            <div class="stat">Net<strong id="ledgerNet">0</strong></div>
-            <div class="stat">Amount<strong id="ledgerAmount">₹0</strong></div>
-            <div class="stat">Paid<strong id="ledgerPaid">₹0</strong></div>
-            <div class="stat">Balance<strong id="ledgerBalance">₹0</strong></div>
-          </div>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Department</th>
-                  <th>Total</th>
-                  <th>Repairing</th>
-                  <th>Cancel</th>
-                  <th>Net</th>
-                  <th>Rate</th>
-                  <th>Amount</th>
-                  <th>Paid</th>
-                  <th>Balance</th>
-                </tr>
-              </thead>
-              <tbody id="ledgerTable"></tbody>
-              <tfoot id="ledgerFoot"></tfoot>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- RAW MATERIAL -->
-      <section id="rawMaterial" class="page">
-        <div class="panel">
-          <h3>💎 Raw Material Daily Entry</h3>
-
-          <form id="rawForm">
-            <input type="hidden" id="rawEditId">
-
-            <label>Date</label>
-            <input id="rawDate" type="date" required>
-
-            <label>Manager Name</label>
-            <input id="rawManager" required placeholder="Manager Name">
-
-            <label>Department</label>
-            <select id="rawDepartment" required>
-              <option value="">Select Department</option>
-              <option>Talia 1</option>
-              <option>Talia 2</option>
-              <option>Pel 1</option>
-              <option>Mathala 1</option>
-              <option>Mathala 2</option>
-              <option>Table</option>
-              <option>Russian</option>
-            </select>
-
-            <label>ଆସିଥିବା Piece</label>
-            <input id="rawReceived" type="number" min="0" value="0" required>
-
-            <label>ଆସିଥିବା Carat</label>
-            <input id="rawReceivedCarat" type="number" min="0" step="0.01" value="0" required>
-
-            <label>ତିଆରି Piece</label>
-            <input id="rawFinished" type="number" min="0" value="0" required>
-
-            <label>ତିଆରି Carat</label>
-            <input id="rawFinishedCarat" type="number" min="0" step="0.01" value="0" required>
-
-            <label>ଅତିରିକ୍ତ Piece</label>
-            <input id="rawExtra" type="number" min="0" value="0">
-
-            <label>Remarks</label>
-            <input id="rawRemarks">
-
-            <div class="stats">
-              <div class="stat">ବାକି Piece<strong id="rawBalance">0</strong></div>
-              <div class="stat">ବାକି Carat<strong id="rawCaratBalance">0.00</strong></div>
-            </div>
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save Raw Entry</button>
-              <button class="btn light" type="button" id="rawClearBtn">Clear</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Raw Material Records</h3>
-          <input id="rawMonth" type="month">
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Manager</th>
-                  <th>Department</th>
-                  <th>Received</th>
-                  <th>Received Carat</th>
-                  <th>Finished</th>
-                  <th>Finished Carat</th>
-                  <th>Extra Piece</th>
-                  <th>Balance</th>
-                  <th>Balance Carat</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="rawTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- MANAGER -->
-      <section id="manager" class="page">
-        <div class="panel">
-          <h3>👨‍💼 Manager Management</h3>
-
-          <form id="managerForm">
-            <input type="hidden" id="managerEditId">
-
-            <label>Manager Name</label>
-            <input id="managerName" required>
-
-            <label>Department</label>
-            <select id="managerDepartment" required>
-              <option value="">Select Department</option>
-              <option>Talia 1</option>
-              <option>Talia 2</option>
-              <option>Pel 1</option>
-              <option>Mathala 1</option>
-              <option>Mathala 2</option>
-              <option>Table</option>
-              <option>Russian</option>
-            </select>
-
-            <label>Manager Photo</label>
-            <input id="managerPhoto" type="file" accept="image/*">
-
-            <div id="managerPhotoPreview"></div>
-
-            <button class="btn gold" type="submit">Save Manager</button>
-            <button class="btn light" type="button" id="managerClearBtn">Clear</button>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Manager List</h3>
-          <div id="managerList"></div>
-        </div>
-      </section>
-
-      <!-- ACCOUNTING: WORKERS -->
-      <section id="workers" class="page">
-        <div class="panel">
-          <h3>👷 Worker Management</h3>
-
-          <form id="workerForm">
-            <input type="hidden" id="workerEditId">
-
-            <label>Worker Name</label>
-            <input id="workerName" required>
-
-            <label>Mobile Number</label>
-            <input id="workerPhone" type="tel">
-
-            <label>Worker Code</label>
-            <input id="workerCode">
-
-            <label>Default Rate</label>
-            <input id="workerRate" type="number" min="0" step="0.01" value="0">
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save Worker</button>
-              <button class="btn light" type="button" id="workerClearBtn">Clear</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Worker List</h3>
-          <input id="workerSearch" placeholder="Search Worker">
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Mobile</th>
-                  <th>Code</th>
-                  <th>Rate</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="workerTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ACCOUNTING: WORK ENTRY -->
-      <section id="workEntry" class="page">
-        <div class="panel">
-          <h3>💎 Worker Work Entry</h3>
-
-          <form id="workForm">
-            <input type="hidden" id="workEditId">
-
-            <label>Date</label>
-            <input type="date" id="workDate" required>
-
-            <label>Worker</label>
-            <select id="workWorker" required>
-              <option value="">Select Worker</option>
-            </select>
-
-            <label>Work Type</label>
-            <input id="workType" required>
-
-            <label>Quantity</label>
-            <input type="number" id="workQuantity" min="0" step="0.01" required>
-
-            <label>Rate</label>
-            <input type="number" id="workRate" min="0" step="0.01" required>
-
-            <label>Total Amount</label>
-            <input type="number" id="workAmount" readonly>
-
-            <label>Note</label>
-            <input id="workNote">
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save Work</button>
-              <button class="btn light" type="button" id="workClearBtn">Clear</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Work Records</h3>
-          <input type="month" id="workMonth">
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Worker</th>
-                  <th>Work Type</th>
-                  <th>Quantity</th>
-                  <th>Rate</th>
-                  <th>Amount</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="workTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ACCOUNTING: WORKER PAYMENTS -->
-      <section id="workerPayments" class="page">
-        <div class="panel">
-          <h3>💰 Worker Payments</h3>
-
-          <form id="paymentForm">
-            <input type="hidden" id="paymentEditId">
-
-            <label>Date</label>
-            <input type="date" id="paymentDate" required>
-
-            <label>Worker</label>
-            <select id="paymentWorker" required>
-              <option value="">Select Worker</option>
-            </select>
-
-            <label>Payment Amount</label>
-            <input type="number" id="paymentAmount" min="0.01" step="0.01" required>
-
-            <label>Payment Method</label>
-            <select id="paymentMethod">
-              <option value="Cash">Cash</option>
-              <option value="Bank">Bank</option>
-              <option value="UPI">UPI</option>
-            </select>
-
-            <label>Note</label>
-            <input id="paymentNote">
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save Payment</button>
-              <button class="btn light" type="button" id="paymentClearBtn">Clear</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Payment Records</h3>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Worker</th>
-                  <th>Amount</th>
-                  <th>Method</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="paymentTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ACCOUNTING: INCOME & EXPENSES -->
-      <section id="finance" class="page">
-        <div class="panel">
-          <h3>📊 Income & Expenses</h3>
-
-          <form id="financeForm">
-            <input type="hidden" id="financeEditId">
-
-            <label>Date</label>
-            <input type="date" id="financeDate" required>
-
-            <label>Transaction Type</label>
-            <select id="financeType">
-              <option value="income">Income</option>
-              <option value="expense">Expense</option>
-            </select>
-
-            <label>Category</label>
-            <input id="financeCategory" required>
-
-            <label>Amount</label>
-            <input type="number" id="financeAmount" min="0.01" step="0.01" required>
-
-            <label>Note</label>
-            <input id="financeNote">
-
-            <div class="actions">
-              <button class="btn gold" type="submit">Save Transaction</button>
-              <button class="btn light" type="button" id="financeClearBtn">Clear</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Income & Expense Records</h3>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Type</th>
-                  <th>Category</th>
-                  <th>Amount</th>
-                  <th>Note</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="financeTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ACCOUNTING REPORTS -->
-      <section id="accountReports" class="page">
-        <div class="panel">
-          <h3>📑 Accounting Reports</h3>
-
-          <label>Select Month</label>
-          <input type="month" id="accountReportMonth">
-
-          <div class="cards">
-            <div class="card">
-              <small>Total Work Amount</small>
-              <strong id="reportWorkTotal">₹0.00</strong>
-            </div>
-
-            <div class="card">
-              <small>Worker Payments</small>
-              <strong id="reportPaidTotal">₹0.00</strong>
-            </div>
-
-            <div class="card">
-              <small>Worker Due</small>
-              <strong id="reportDueTotal">₹0.00</strong>
-            </div>
-
-            <div class="card">
-              <small>Other Income</small>
-              <strong id="reportIncomeTotal">₹0.00</strong>
-            </div>
-
-            <div class="card">
-              <small>Company Expenses</small>
-              <strong id="reportExpenseTotal">₹0.00</strong>
-            </div>
-
-            <div class="card">
-              <small>Cash Balance</small>
-              <strong id="reportCashBalance">₹0.00</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>Worker-wise Report</h3>
-
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Worker</th>
-                  <th>Total Work</th>
-                  <th>Paid</th>
-                  <th>Due</th>
-                </tr>
-              </thead>
-              <tbody id="workerReportTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th><th>Remarks</th><th class="no-print">Action</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
+     </div>
     </div>
+   </section>
 
-    <footer class="footer">
-      HEER GEMS Production & Accounting Management
-    </footer>
+   <section class="page" id="reports">
+    <div class="panel">
+     <div class="panel-head"><h3>Monthly Production Report</h3><button class="btn no-print" onclick="window.print()">Print / Save PDF</button></div>
+     <div class="panel-body">
+      <div class="month-tools no-print"><div class="field"><label for="reportMonth">Select Month</label><input type="month" id="reportMonth"></div><button class="btn btn-gold" id="refreshReportBtn">Show Report</button></div>
+      <h3 id="reportTitle" style="margin:18px 0 12px">Monthly Summary</h3>
+      <div class="cards">
+       <div class="card"><div class="card-label">Total Karigar</div><div class="card-value" id="monthKarigar">0</div></div>
+       <div class="card"><div class="card-label">Total Production</div><div class="card-value gold" id="monthProduction">0</div></div>
+       <div class="card"><div class="card-label">Total Repairing</div><div class="card-value green" id="monthRepairing">0</div></div>
+       <div class="card"><div class="card-label">Total Cancel</div><div class="card-value red" id="monthCancel">0</div></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+       <div class="panel-head"><h3>Department-wise Monthly Total</h3></div>
+       <div class="table-wrap"><table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDeptTable"></tbody></table></div>
+      </div>
+      <div class="panel">
+       <div class="panel-head"><h3>Daily Totals</h3></div>
+       <div class="table-wrap"><table><thead><tr><th>Date</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead><tbody id="monthlyDailyTable"></tbody></table></div>
+      </div>
+     </div>
+    </div>
+   </section>
 
-  </main>
+  </div>
+  <div class="footer">Heer Gems Production Management System</div>
+ </main>
 </div>
 
-<script type="module" src="production.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* Firebase project: heer-gems-accounting
+   If your Firebase Console shows a different apiKey/appId, replace only those values below. */
+const firebaseConfig = {
+ apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+ authDomain: "heer-gems-accounting.firebaseapp.com",
+ projectId: "heer-gems-accounting",
+ storageBucket: "heer-gems-accounting.firebasestorage.app",
+ messagingSenderId: "402585164284",
+ appId: "1:402585164284:web:f84b1f138f2a15ef2f7a79"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const COLLECTION = "heer_gems_production_daily";
+const DEPARTMENTS = ["Talia 1","Talia 2","Pel 1","Mathala 1","Mathala 2"];
+let allRecords = [];
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+const todayISO = () => {
+ const d = new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+};
+const num = v => Math.max(0, Number(v)||0);
+const fmt = v => num(v).toLocaleString("en-IN");
+const monthNow = () => todayISO().slice(0,7);
+
+$("entryDate").value = todayISO();
+$("reportMonth").value = monthNow();
+$("recordMonth").value = monthNow();
+$("todayText").textContent = new Date().toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+
+window.showPage = function(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+ document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={dashboard:"Dashboard",entry:"Daily Production Entry",records:"Production Records",reports:"Monthly Reports"};
+ $("pageTitle").textContent=titles[page]||"Heer Gems";
+ if(page==="reports") renderMonthlyReport();
+ if(page==="records") renderRecords();
+};
+
+document.querySelectorAll(".menu button").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
+ $("loginMsg").textContent="";
+ if(!email||!password){$("loginMsg").textContent="Email ଓ Password ଲେଖନ୍ତୁ।";return;}
+ $("loginBtn").disabled=true;$("loginBtn").textContent="Logging in...";
+ try{await signInWithEmailAndPassword(auth,email,password);}
+ catch(e){$("loginMsg").textContent=authMessage(e);}
+ finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Login";}
+});
+$("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+
+function authMessage(e){
+ const code=e?.code||"";
+ if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Email କିମ୍ବା Password ଠିକ୍ ନୁହେଁ।";
+ if(code.includes("too-many-requests"))return "ଅଧିକ ଚେଷ୍ଟା ହୋଇଛି। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
+ return "Login ହେଲା ନାହିଁ: "+(e?.message||code);
+}
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(user){
+  $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
+  $("userEmail").textContent=user.email||"Signed in";
+  await loadRecords();
+ }else{
+  $("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+ }
+});
+
+async function loadRecords(){
+ $("syncStatus").textContent="Loading...";
+ try{
+  const q=query(collection(db,COLLECTION),orderBy("date","desc"));
+  const snap=await getDocs(q);
+  allRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("syncStatus").textContent="Firebase Connected";
+  renderAll();
+ }catch(e){
+  console.error(e);$("syncStatus").textContent="Load error";
+  alert("ଡାଟା ଲୋଡ୍ ହେଲା ନାହିଁ। Firebase Rules ଓ Internet ଯାଞ୍ଚ କରନ୍ତୁ।\n"+e.message);
+ }
+}
+function sumRows(rows,key){return rows.reduce((s,r)=>s+num(r[key]),0);}
+function emptyRow(cols,msg="No records found"){return `<tr><td class="empty" colspan="${cols}">${msg}</td></tr>`;}
+
+function renderDashboard(){
+ const today=allRecords.filter(r=>r.date===todayISO());
+ $("todayKarigar").textContent=fmt(sumRows(today,"karigar"));
+ $("todayProduction").textContent=fmt(sumRows(today,"production"));
+ $("todayRepairing").textContent=fmt(sumRows(today,"ripening"));
+ $("todayCancel").textContent=fmt(sumRows(today,"cancel"));
+ $("todayTable").innerHTML=DEPARTMENTS.map(dep=>{
+  const rows=today.filter(r=>r.department===dep);
+  return `<tr><td>${dep}</td><td>${fmt(sumRows(rows,"karigar"))}</td><td>${fmt(sumRows(rows,"production"))}</td><td>${fmt(sumRows(rows,"ripening"))}</td><td>${fmt(sumRows(rows,"cancel"))}</td></tr>`;
+ }).join("")||emptyRow(5);
+}
+function renderRecords(){
+ const search=$("recordSearch").value.trim().toLowerCase();
+ const month=$("recordMonth").value;
+ const rows=allRecords.filter(r=>(!month||String(r.date||"").startsWith(month))&&(!search||`${r.date} ${r.department} ${r.remarks||""}`.toLowerCase().includes(search)));
+ $("recordsTable").innerHTML=rows.length?rows.map(r=>`<tr>
+ <td>${r.date||""}</td><td>${r.department||""}</td><td>${fmt(r.karigar)}</td><td>${fmt(r.production)}</td><td>${fmt(r.ripening)}</td><td>${fmt(r.cancel)}</td><td>${escapeHTML(r.remarks||"")}</td>
+ <td class="no-print"><button class="btn btn-light" onclick="editRecord('${r.id}')">Edit</button> <button class="btn btn-red" onclick="removeRecord('${r.id}')">Delete</button></td></tr>`).join(""):emptyRow(8);
+}
+function renderMonthlyReport(){
+ const month=$("reportMonth").value||monthNow();
+ const rows=allRecords.filter(r=>String(r.date||"").startsWith(month));
+ $("reportTitle").textContent="Monthly Summary — "+month;
+ $("monthKarigar").textContent=fmt(sumRows(rows,"karigar"));
+ $("monthProduction").textContent=fmt(sumRows(rows,"production"));
+ $("monthRepairing").textContent=fmt(sumRows(rows,"ripening"));
+ $("monthCancel").textContent=fmt(sumRows(rows,"cancel"));
+ $("monthlyDeptTable").innerHTML=DEPARTMENTS.map(dep=>{
+  const list=rows.filter(r=>r.department===dep);
+  return `<tr><td>${dep}</td><td>${fmt(sumRows(list,"karigar"))}</td><td>${fmt(sumRows(list,"production"))}</td><td>${fmt(sumRows(list,"ripening"))}</td><td>${fmt(sumRows(list,"cancel"))}</td></tr>`;
+ }).join("")+`<tr><th>Grand Total</th><th>${fmt(sumRows(rows,"karigar"))}</th><th>${fmt(sumRows(rows,"production"))}</th><th>${fmt(sumRows(rows,"ripening"))}</th><th>${fmt(sumRows(rows,"cancel"))}</th></tr>`;
+ const byDate={};
+ rows.forEach(r=>{const d=r.date||"Unknown";if(!byDate[d])byDate[d]=[];byDate[d].push(r);});
+ const dates=Object.keys(byDate).sort();
+ $("monthlyDailyTable").innerHTML=dates.length?dates.map(d=>`<tr><td>${d}</td><td>${fmt(sumRows(byDate[d],"karigar"))}</td><td>${fmt(sumRows(byDate[d],"production"))}</td><td>${fmt(sumRows(byDate[d],"ripening"))}</td><td>${fmt(sumRows(byDate[d],"cancel"))}</td></tr>`).join(""):emptyRow(5);
+}
+function renderAll(){renderDashboard();renderRecords();renderMonthlyReport();}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+$("entryForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser){alert("ପ୍ରଥମେ Login କରନ୍ତୁ।");return;}
+ const id=$("editId").value;
+ const record={
+  date:$("entryDate").value,
+  department:$("department").value,
+  karigar:num($("karigar").value),
+  production:num($("production").value),
+  ripening:num($("ripening").value),
+  cancel:num($("cancel").value),
+  remarks:$("remarks").value.trim(),
+  updatedAt:serverTimestamp(),
+  updatedBy:currentUser.uid
+ };
+ if(!record.date||!record.department){alert("Date ଓ Department ଚୟନ କରନ୍ତୁ।");return;}
+ $("saveEntryBtn").disabled=true;$("saveEntryBtn").textContent="Saving...";
+ try{
+  if(id){await updateDoc(doc(db,COLLECTION,id),record);}
+  else{record.createdAt=serverTimestamp();record.createdBy=currentUser.uid;await addDoc(collection(db,COLLECTION),record);}
+  clearEntry();await loadRecords();showPage("records");
+  alert(id?"ରେକର୍ଡ Update ହୋଇଛି।":"ରେକର୍ଡ Save ହୋଇଛି।");
+ }catch(err){console.error(err);alert("Save ହେଲା ନାହିଁ। "+err.message);}
+ finally{$("saveEntryBtn").disabled=false;$("saveEntryBtn").textContent="Save Entry";}
+});
+function clearEntry(){
+ $("entryForm").reset();$("editId").value="";$("entryDate").value=todayISO();
+ $("karigar").value=0;$("production").value=0;$("ripening").value=0;$("cancel").value=0;
+ $("entryHeading").textContent="Daily Production Entry";$("saveEntryBtn").textContent="Save Entry";
+}
+$("clearEntryBtn").addEventListener("click",clearEntry);
+
+window.editRecord=function(id){
+ const r=allRecords.find(x=>x.id===id);if(!r)return;
+ $("editId").value=r.id;$("entryDate").value=r.date||todayISO();$("department").value=r.department||"";
+ $("karigar").value=num(r.karigar);$("production").value=num(r.production);$("ripening").value=num(r.ripening);$("cancel").value=num(r.cancel);$("remarks").value=r.remarks||"";
+ $("entryHeading").textContent="Edit Production Entry";$("saveEntryBtn").textContent="Update Entry";showPage("entry");window.scrollTo(0,0);
+};
+window.removeRecord=async function(id){
+ if(!confirm("ଏହି ରେକର୍ଡ Delete କରିବେ କି? ଏହା ପୁଣି ଫେରାଇ ଆଣିବା କଷ୍ଟକର।"))return;
+ try{await deleteDoc(doc(db,COLLECTION,id));await loadRecords();alert("ରେକର୍ଡ Delete ହୋଇଛି।");}
+ catch(e){alert("Delete ହେଲା ନାହିଁ। "+e.message);}
+};
+$("recordSearch").addEventListener("input",renderRecords);
+$("recordMonth").addEventListener("change",renderRecords);
+$("refreshReportBtn").addEventListener("click",renderMonthlyReport);
+$("reportMonth").addEventListener("change",renderMonthlyReport);
+
+/* =========================================
+   DAILY & DATE RANGE A4 PRINT
+   Uses existing allRecords and existing field names.
+========================================= */
+function initProductionPrintDates(){
+ const today=todayISO();
+ const daily=$("dailyPrintDate");
+ const from=$("printFromDate");
+ const to=$("printToDate");
+ if(daily) daily.value=today;
+ if(from) from.value=monthNow()+"-01";
+ if(to) to.value=today;
+}
+function printDateLabel(iso){
+ const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ return m?`${m[3]}/${m[2]}/${m[1]}`:String(iso||"");
+}
+function productionPrintHTML(rows,heading,period){
+ const total=key=>sumRows(rows,key);
+ const departments=[...new Set([...DEPARTMENTS,...rows.map(r=>r.department).filter(Boolean)])];
+ const deptRows=departments.map(dep=>{
+  const list=rows.filter(r=>r.department===dep);
+  return `<tr><td>${escapeHTML(dep)}</td><td>${fmt(sumRows(list,"karigar"))}</td><td>${fmt(sumRows(list,"production"))}</td><td>${fmt(sumRows(list,"ripening"))}</td><td>${fmt(sumRows(list,"cancel"))}</td></tr>`;
+ }).join("");
+ const sorted=[...rows].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.department||"").localeCompare(String(b.department||"")));
+ const recordRows=sorted.map((r,i)=>`<tr><td>${i+1}</td><td>${printDateLabel(r.date)}</td><td>${escapeHTML(r.department||"")}</td><td>${fmt(r.karigar)}</td><td>${fmt(r.production)}</td><td>${fmt(r.ripening)}</td><td>${fmt(r.cancel)}</td><td>${escapeHTML(r.remarks||"")}</td></tr>`).join("");
+ return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHTML(heading)}</title>
+ <style>
+ @page{size:A4 portrait;margin:12mm}
+ *{box-sizing:border-box}body{font-family:Arial,"Noto Sans Odia",sans-serif;color:#111;margin:0;font-size:11px}
+ h1{font-size:20px;text-align:center;margin:0 0 4px;color:#111}h2{font-size:15px;text-align:center;margin:5px 0 4px}
+ .sub{text-align:center;color:#444;margin-bottom:12px;font-size:11px}.period{text-align:center;font-weight:bold;margin:5px 0 12px}
+ .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 14px}
+ .metric{border:1px solid #bbb;padding:8px;text-align:center}.metric b{display:block;font-size:15px;margin-top:4px}
+ h3{font-size:13px;margin:12px 0 6px}table{width:100%;border-collapse:collapse;margin-bottom:10px;table-layout:auto}
+ th,td{border:1px solid #999;padding:5px 6px;text-align:left;vertical-align:top}th{background:#eee;font-weight:bold}
+ .num{text-align:right}.grand{font-weight:bold;background:#f1f1f1}.footer{margin-top:14px;text-align:right;font-size:10px;color:#555}
+ tr{break-inside:avoid}thead{display:table-header-group}
+ </style></head><body>
+ <h1>💎 HEER GEMS</h1><div class="sub">Production Management System</div>
+ <h2>${escapeHTML(heading)}</h2><div class="period">${escapeHTML(period)}</div>
+ <div class="summary">
+  <div class="metric">Total Karigar<b>${fmt(total("karigar"))}</b></div>
+  <div class="metric">Total Production<b>${fmt(total("production"))}</b></div>
+  <div class="metric">Total Repairing<b>${fmt(total("ripening"))}</b></div>
+  <div class="metric">Total Cancel<b>${fmt(total("cancel"))}</b></div>
+ </div>
+ <h3>Department-wise Total</h3>
+ <table><thead><tr><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th></tr></thead>
+ <tbody>${deptRows}<tr class="grand"><td>Grand Total</td><td>${fmt(total("karigar"))}</td><td>${fmt(total("production"))}</td><td>${fmt(total("ripening"))}</td><td>${fmt(total("cancel"))}</td></tr></tbody></table>
+ <h3>All Production Records</h3>
+ <table><thead><tr><th>Sl.</th><th>Date</th><th>Department</th><th>Karigar</th><th>Production</th><th>Repairing</th><th>Cancel</th><th>Remarks</th></tr></thead>
+ <tbody>${recordRows||'<tr><td colspan="8">No records</td></tr>'}</tbody></table>
+ <div class="footer">Printed on: ${printDateLabel(todayISO())}</div>
+ <script>window.addEventListener('load',function(){window.focus();window.print();});<\/script>
+ </body></html>`;
+}
+function openProductionPrint(rows,heading,period){
+ if(!rows.length){alert("ଏହି ତାରିଖ / ସମୟ ମଧ୍ୟରେ କୌଣସି ରେକର୍ଡ ମିଳିଲା ନାହିଁ।");return;}
+ const win=window.open("","_blank");
+ if(!win){alert("Print window ଖୋଲିଲା ନାହିଁ। Browser popup allow କରନ୍ତୁ।");return;}
+ win.document.open();win.document.write(productionPrintHTML(rows,heading,period));win.document.close();
+}
+window.printDailyEntry=function(){
+ const date=$("dailyPrintDate").value;
+ if(!date){alert("ଦୟାକରି ତାରିଖ ଚୟନ କରନ୍ତୁ।");return;}
+ const rows=allRecords.filter(r=>String(r.date||"")===date);
+ openProductionPrint(rows,"Daily Production Report",`Date: ${printDateLabel(date)}`);
+};
+window.printDateRange=function(){
+ const from=$("printFromDate").value,to=$("printToDate").value;
+ if(!from||!to){alert("From Date ଓ To Date ଦୁଇଟି ଚୟନ କରନ୍ତୁ।");return;}
+ if(from>to){alert("From Date, To Date ଠାରୁ ପରେ ହୋଇପାରିବ ନାହିଁ।");return;}
+ const rows=allRecords.filter(r=>{const d=String(r.date||"");return d>=from&&d<=to;});
+ openProductionPrint(rows,"Date Range Production Report",`${printDateLabel(from)} to ${printDateLabel(to)}`);
+};
+initProductionPrintDates();
+
+</script>
 </body>
 </html>
