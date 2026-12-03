@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEER GEMS - Admin Login</title>
+<meta name="theme-color" content="#101827">
+<title>HEER GEMS | Admin Login</title>
 
 <style>
 * {
@@ -15,7 +16,7 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#17212f,#34465e);
+  background: linear-gradient(135deg,#101827,#34465e);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -24,69 +25,94 @@ body {
 }
 
 .login-box {
-  background: white;
+  background: #fff;
   width: 100%;
-  max-width: 390px;
-  padding: 32px 25px;
-  border-radius: 15px;
-  box-shadow: 0 10px 35px #0005;
+  max-width: 430px;
+  padding: 35px 28px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px #0005;
   text-align: center;
 }
 
 .logo {
-  font-size: 30px;
+  font-size: 75px;
   margin-bottom: 10px;
 }
 
-h2 {
+h1 {
+  font-size: 35px;
   color: #17212f;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .subtitle {
   color: #777;
-  font-size: 14px;
-  margin-bottom: 25px;
+  font-size: 20px;
+  margin-bottom: 32px;
 }
 
 input {
+  display: block;
   width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 15px;
+  padding: 17px 15px;
+  margin-bottom: 16px;
+  border: 1px solid #d9deea;
+  border-radius: 10px;
+  background: #f3f6fc;
+  color: #17212f;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #d6a43d;
+  box-shadow: 0 0 0 3px #e9c46a30;
 }
 
 button {
   width: 100%;
-  padding: 14px;
-  margin-top: 15px;
+  padding: 17px;
   border: none;
-  border-radius: 8px;
-  background: #e9c46a;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#f3d98e,#c49a43);
   color: #17212f;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:disabled {
-  opacity: 0.6;
+  opacity: .6;
+  cursor: wait;
 }
 
 #message {
-  margin-top: 15px;
-  font-size: 14px;
+  min-height: 25px;
+  margin-top: 18px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .back {
   display: inline-block;
-  margin-top: 22px;
+  margin-top: 28px;
   color: #34465e;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.back:hover {
+  color: #b58a32;
+}
+
+@media(max-width:380px) {
+  .login-box {
+    padding: 28px 20px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
 }
 </style>
 </head>
@@ -94,11 +120,15 @@ button:disabled {
 <body>
 
 <div class="login-box">
+
   <div class="logo">💎</div>
-  <h2>HEER GEMS</h2>
+
+  <h1>HEER GEMS</h1>
+
   <p class="subtitle">Admin Login</p>
 
   <form id="loginForm">
+
     <input
       type="email"
       id="email"
@@ -118,24 +148,29 @@ button:disabled {
     <button type="submit" id="loginBtn">
       Login
     </button>
+
   </form>
 
-  <p id="message" role="status"></p>
+  <p id="message" role="status" aria-live="polite"></p>
 
   <a href="index.html" class="back">
     ← Back to Home
   </a>
+
 </div>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
   signInWithEmailAndPassword,
+  onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
@@ -155,17 +190,41 @@ const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const loginBtn = document.getElementById("loginBtn");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+
+// Check existing login session
+onAuthStateChanged(auth, async (user) => {
+
+  if (!user) return;
+
+  if (user.uid === ADMIN_UID) {
+    window.location.replace("dashboard.html");
+    return;
+  }
+
+  await signOut(auth);
+
+  message.style.color = "red";
+  message.textContent = "Access denied. Admin only.";
+
+});
+
+
+// Admin Login
+form.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
   message.style.color = "#555";
   message.textContent = "Please wait...";
+
   loginBtn.disabled = true;
+  loginBtn.textContent = "Logging in...";
 
   try {
+
     const result = await signInWithEmailAndPassword(
       auth,
       email,
@@ -173,29 +232,46 @@ form.addEventListener("submit", async (e) => {
     );
 
     if (result.user.uid !== ADMIN_UID) {
+
       await signOut(auth);
-      throw new Error("This account is not authorized as Admin.");
+
+      throw new Error(
+        "Access denied. Only authorized Admin can login."
+      );
+
     }
 
     message.style.color = "green";
-    message.textContent = "Admin login successful!";
+    message.textContent = "Admin login successful! Opening Dashboard...";
 
-    // Admin Dashboard will be connected in the next step.
+    window.location.replace("dashboard.html");
 
   } catch (error) {
+
     message.style.color = "red";
 
     if (error.code === "auth/invalid-credential") {
       message.textContent = "Incorrect email or password.";
-    } else if (error.code === "auth/too-many-requests") {
+    }
+    else if (error.code === "auth/too-many-requests") {
       message.textContent = "Too many attempts. Please try later.";
-    } else {
+    }
+    else if (error.code === "auth/network-request-failed") {
+      message.textContent = "Network error. Please check internet.";
+    }
+    else {
       message.textContent = error.message || "Login failed.";
     }
+
   } finally {
+
     loginBtn.disabled = false;
+    loginBtn.textContent = "Login";
+
   }
+
 });
+
 </script>
 
 </body>
