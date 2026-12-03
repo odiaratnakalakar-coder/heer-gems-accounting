@@ -586,3 +586,229 @@ td .btn {
     margin: 8mm;
   }
 }
+
+/* =========================================
+   HEER GEMS - ACCOUNTING DESIGN
+========================================= */
+
+/* LANGUAGE */
+
+.language-box {
+  padding: 10px 5px 15px;
+  border-bottom: 1px solid #344054;
+  margin-bottom: 12px;
+}
+
+.language-box label {
+  color: #d0d5dd;
+  margin-top: 0;
+}
+
+.language-box select {
+  background: #ffffff;
+  color: #101828;
+  margin-top: 5px;
+}
+
+/* MENU HEADING */
+
+.menu-heading {
+  color: #d6ad60;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 15px 9px 7px;
+  border-top: 1px solid #344054;
+  margin-top: 9px;
+}
+
+/* ACCOUNTING FORMS */
+
+#workers form,
+#workEntry form,
+#workerPayments form,
+#finance form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+#workers form label,
+#workEntry form label,
+#workerPayments form label,
+#finance form label {
+  min-width: 0;
+}
+
+#workers form .actions,
+#workEntry form .actions,
+#workerPayments form .actions,
+#finance form .actions {
+  grid-column: 1 / -1;
+}
+
+/* ACCOUNTING HEADINGS */
+
+#workers h3,
+#workEntry h3,
+#workerPayments h3,
+#finance h3,
+#accountReports h3 {
+  color: #101828;
+  font-size: 17px;
+}
+
+/* ACCOUNTING REPORT CARDS */
+
+#accountReports .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+#accountReports .card {
+  border-left: 4px solid #d6ad60;
+  box-shadow: 0 3px 10px #1018280a;
+}
+
+#accountReports .card small {
+  display: block;
+  font-size: 12px;
+}
+
+#accountReports .card strong {
+  color: #101828;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+/* ACCOUNTING TABLES */
+
+#workers table,
+#workEntry table,
+#workerPayments table,
+#finance table,
+#accountReports table {
+  min-width: 650px;
+}
+
+#workers th,
+#workEntry th,
+#workerPayments th,
+#finance th,
+#accountReports th {
+  background: #f9fafb;
+  color: #344054;
+  font-weight: bold;
+}
+
+#workers tbody tr:hover,
+#workEntry tbody tr:hover,
+#workerPayments tbody tr:hover,
+#finance tbody tr:hover,
+#accountReports tbody tr:hover {
+  background: #fffaf0;
+}
+
+/* REPORT BALANCE */
+
+#reportDueTotal {
+  color: #b91c1c;
+}
+
+#reportCashBalance {
+  color: #15803d;
+}
+
+/* HOME MENU ACCOUNTING */
+
+.home-menu button {
+  transition: .2s ease;
+}
+
+.home-menu button:hover {
+  border-color: #d6ad60;
+  box-shadow: 0 5px 15px #10182818;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE TABLES */
+
+#workers .tablewrap,
+#workEntry .tablewrap,
+#workerPayments .tablewrap,
+#finance .tablewrap,
+#accountReports .tablewrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .menu-heading {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  #accountReports .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:560px) {
+  #workers form,
+  #workEntry form,
+  #workerPayments form,
+  #finance form {
+    grid-template-columns: 1fr;
+  }
+
+  #workers form .actions,
+  #workEntry form .actions,
+  #workerPayments form .actions,
+  #finance form .actions {
+    grid-column: 1;
+  }
+
+  #accountReports .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #accountReports .card {
+    padding: 10px;
+  }
+
+  #accountReports .card strong {
+    font-size: 17px;
+  }
+
+  .language-box {
+    max-width: 100%;
+  }
+}
+
+/* PRINT ACCOUNTING */
+
+@media print {
+  #accountReports .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #workers .panel,
+  #workEntry .panel,
+  #workerPayments .panel,
+  #finance .panel,
+  #accountReports .panel {
+    page-break-inside: avoid;
+  }
+
+  #workers table,
+  #workEntry table,
+  #workerPayments table,
+  #finance table,
+  #accountReports table {
+    min-width: 0;
+    width: 100%;
+  }
+}
