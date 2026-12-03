@@ -1079,3 +1079,727 @@ $("todayText").textContent = new Date().toLocaleDateString("en-IN", {
 
 $("ledgerMonth").value = monthNow();
 
+/* =====================================================
+   HEER GEMS - ACCOUNTING MANAGEMENT
+   Uses existing Firebase: app, auth, db
+   Do NOT initialize Firebase again.
+===================================================== */
+
+const WORKER_COLLECTION = "heer_gems_accounting_workers";
+const WORK_COLLECTION = "heer_gems_accounting_work";
+const PAYMENT_COLLECTION = "heer_gems_accounting_payments";
+const FINANCE_COLLECTION = "heer_gems_accounting_finance";
+
+let accountingWorkers = [];
+let accountingWork = [];
+let accountingPayments = [];
+let accountingFinance = [];
+
+
+/* ACCOUNTING PAGE NAVIGATION */
+
+const accountingPageTitles = {
+  workers: "Worker Management",
+  workEntry: "Work Entry",
+  workerPayments: "Worker Payments",
+  finance: "Income & Expenses",
+  accountReports: "Accounting Reports"
+};
+
+const originalShowPage = window.showPage;
+
+window.showPage = function(page) {
+  originalShowPage(page);
+
+  if (accountingPageTitles[page]) {
+    $("pageTitle").textContent = accountingPageTitles[page];
+  }
+
+  if (page === "workers") renderWorkers();
+  if (page === "workEntry") renderWorkRecords();
+  if (page === "workerPayments") renderPaymentRecords();
+  if (page === "finance") renderFinanceRecords();
+  if (page === "accountReports") renderAccountingReports();
+};
+
+
+/* LOAD ACCOUNTING DATA */
+
+async function loadAccounting() {
+  const [
+    workerSnap,
+    workSnap,
+    paymentSnap,
+    financeSnap
+  ] = await Promise.all([
+    getDocs(collection(db, WORKER_COLLECTION)),
+    getDocs(collection(db, WORK_COLLECTION)),
+    getDocs(collection(db, PAYMENT_COLLECTION)),
+    getDocs(collection(db, FINANCE_COLLECTION))
+  ]);
+
+  accountingWorkers = workerSnap.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  }));
+
+  accountingWork = workSnap.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  }));
+
+  accountingPayments = paymentSnap.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  }));
+
+  accountingFinance = financeSnap.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  }));
+
+  accountingWorkers.sort((a,b) =>
+    String(a.name || "").localeCompare(String(b.name || ""))
+  );
+
+  accountingWork.sort((a,b) =>
+    String(b.date || "").localeCompare(String(a.date || ""))
+  );
+
+  accountingPayments.sort((a,b) =>
+    String(b.date || "").localeCompare(String(a.date || ""))
+  );
+
+  accountingFinance.sort((a,b) =>
+    String(b.date || "").localeCompare(String(a.date || ""))
+  );
+
+  populateAccountingWorkers();
+  renderWorkers();
+  renderWorkRecords();
+  renderPaymentRecords();
+  renderFinanceRecords();
+  renderAccountingReports();
+}
+
+
+/* LOAD ACCOUNTING AFTER LOGIN */
+
+onAuthStateChanged(auth, async user => {
+  if (!user) return;
+
+  try {
+    await loadAccounting();
+  } catch (error) {
+    console.error("Accounting loading error:", error);
+    alert("Accounting Data Loading Error: " + error.message);
+  }
+});
+
+
+/* WORKER DROPDOWNS */
+
+function populateAccountingWorkers() {
+  const options =
+    '<option value="">Select Worker</option>' +
+    accountingWorkers.map(w => `
+      <option value="${esc(w.id)}">${esc(w.name)}</option>
+    `).join("");
+
+  $("workWorker").innerHTML = options;
+  $("paymentWorker").innerHTML = options;
+}
+
+function getWorker(id) {
+  return accountingWorkers.find(w => w.id === id);
+}
+
+
+/* WORKER TOTALS */
+
+function workerTotalWork(workerId) {
+  return accountingWork
+    .filter(w => w.workerId === workerId)
+    .reduce((s,w) => s + num(w.amount), 0);
+}
+
+function workerTotalPaid(workerId) {
+  return accountingPayments
+    .filter(p => p.workerId === workerId)
+    .reduce((s,p) => s + num(p.amount), 0);
+}
+
+function workerDue(workerId) {
+  return workerTotalWork(workerId) - workerTotalPaid(workerId);
+}
+
+
+/* WORKER MANAGEMENT */
+
+$("workerForm").onsubmit = async e => {
+  e.preventDefault();
+
+  if (!currentUser) return;
+
+  const id = $("workerEditId").value;
+
+  const data = {
+    name: $("workerName").value.trim(),
+    phone: $("workerPhone").value.trim(),
+    code: $("workerCode").value.trim(),
+    defaultRate: num($("workerRate").value),
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  };
+
+  if (!data.name) {
+    return alert("Worker Name ଦିଅନ୍ତୁ।");
+  }
+
+  try {
+    if (id) {
+      await updateDoc(doc(db, WORKER_COLLECTION, id), data);
+    } else {
+      data.createdAt = serverTimestamp();
+      data.createdBy = currentUser.uid;
+
+      await addDoc(collection(db, WORKER_COLLECTION), data);
+    }
+
+    clearWorker();
+    await loadAccounting();
+
+    alert("Worker Saved Successfully.");
+  } catch (error) {
+    alert("Worker Save Error: " + error.message);
+  }
+};
+
+function clearWorker() {
+  $("workerForm").reset();
+  $("workerEditId").value = "";
+  $("workerRate").value = 0;
+}
+
+$("workerClearBtn").onclick = clearWorker;
+
+function renderWorkers() {
+  if (!$("workerTable")) return;
+
+  const search = ($("workerSearch").value || "").toLowerCase();
+
+  const rows = accountingWorkers.filter(w =>
+    `${w.name || ""} ${w.phone || ""} ${w.code || ""}`
+      .toLowerCase().includes(search)
+  );
+
+  $("workerTable").innerHTML = rows.length
+    ? rows.map(w => `
+      <tr>
+        <td>${esc(w.name)}</td>
+        <td>${esc(w.phone || "")}</td>
+        <td>${esc(w.code || "")}</td>
+        <td>${money(w.defaultRate)}</td>
+        <td>
+          <button class="btn light"
+            onclick="editWorker('${w.id}')">Edit</button>
+          <button class="btn red"
+            onclick="deleteWorker('${w.id}')">Delete</button>
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="5" class="empty">No Workers Found</td></tr>`;
+
+  populateAccountingWorkers();
+}
+
+$("workerSearch").oninput = renderWorkers;
+
+window.editWorker = id => {
+  const w = getWorker(id);
+  if (!w) return;
+
+  $("workerEditId").value = id;
+  $("workerName").value = w.name || "";
+  $("workerPhone").value = w.phone || "";
+  $("workerCode").value = w.code || "";
+  $("workerRate").value = w.defaultRate || 0;
+
+  showPage("workers");
+};
+
+window.deleteWorker = async id => {
+  const hasWork = accountingWork.some(w => w.workerId === id);
+  const hasPayment = accountingPayments.some(p => p.workerId === id);
+
+  if (hasWork || hasPayment) {
+    return alert(
+      "ଏହି Worker ଙ୍କର Work କିମ୍ବା Payment Records ଅଛି। ପ୍ରଥମେ ସେହି Records ଯାଞ୍ଚ କରନ୍ତୁ।"
+    );
+  }
+
+  if (!confirm("Delete this Worker?")) return;
+
+  try {
+    await deleteDoc(doc(db, WORKER_COLLECTION, id));
+    await loadAccounting();
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+
+/* WORK ENTRY CALCULATION */
+
+function calcWorkAmount() {
+  const quantity = num($("workQuantity").value);
+  const rate = num($("workRate").value);
+
+  $("workAmount").value = (quantity * rate).toFixed(2);
+}
+
+$("workQuantity").oninput = calcWorkAmount;
+$("workRate").oninput = calcWorkAmount;
+
+$("workWorker").onchange = () => {
+  const worker = getWorker($("workWorker").value);
+
+  if (worker && !$("workEditId").value) {
+    $("workRate").value = worker.defaultRate || 0;
+    calcWorkAmount();
+  }
+};
+
+$("workDate").value = today();
+
+$("workForm").onsubmit = async e => {
+  e.preventDefault();
+
+  if (!currentUser) return;
+
+  const id = $("workEditId").value;
+  const workerId = $("workWorker").value;
+  const worker = getWorker(workerId);
+
+  if (!worker) return alert("Worker Select କରନ୍ତୁ।");
+
+  const quantity = num($("workQuantity").value);
+  const rate = num($("workRate").value);
+  const amount = quantity * rate;
+
+  if (!$("workDate").value || !$("workType").value.trim()) {
+    return alert("Date ଓ Work Type ଦିଅନ୍ତୁ।");
+  }
+
+  const data = {
+    date: $("workDate").value,
+    workerId,
+    workerName: worker.name,
+    workType: $("workType").value.trim(),
+    quantity,
+    rate,
+    amount,
+    note: $("workNote").value.trim(),
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  };
+
+  try {
+    if (id) {
+      await updateDoc(doc(db, WORK_COLLECTION, id), data);
+    } else {
+      data.createdAt = serverTimestamp();
+      data.createdBy = currentUser.uid;
+
+      await addDoc(collection(db, WORK_COLLECTION), data);
+    }
+
+    clearWork();
+    await loadAccounting();
+
+    alert("Work Entry Saved.");
+  } catch (error) {
+    alert("Work Save Error: " + error.message);
+  }
+};
+
+function clearWork() {
+  $("workForm").reset();
+  $("workEditId").value = "";
+  $("workDate").value = today();
+  $("workAmount").value = "";
+}
+
+$("workClearBtn").onclick = clearWork;
+
+function renderWorkRecords() {
+  if (!$("workTable")) return;
+
+  const month = $("workMonth").value;
+
+  const rows = accountingWork.filter(w =>
+    !month || String(w.date).startsWith(month)
+  );
+
+  $("workTable").innerHTML = rows.length
+    ? rows.map(w => `
+      <tr>
+        <td>${dateDisplay(w.date)}</td>
+        <td>${esc(w.workerName)}</td>
+        <td>${esc(w.workType)}</td>
+        <td>${fmt(w.quantity)}</td>
+        <td>${money(w.rate)}</td>
+        <td>${money(w.amount)}</td>
+        <td>
+          <button class="btn light"
+            onclick="editWork('${w.id}')">Edit</button>
+          <button class="btn red"
+            onclick="deleteWork('${w.id}')">Delete</button>
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="7" class="empty">No Work Records</td></tr>`;
+}
+
+$("workMonth").value = monthNow();
+$("workMonth").onchange = renderWorkRecords;
+
+window.editWork = id => {
+  const w = accountingWork.find(x => x.id === id);
+  if (!w) return;
+
+  $("workEditId").value = id;
+  $("workDate").value = w.date || today();
+  $("workWorker").value = w.workerId;
+  $("workType").value = w.workType || "";
+  $("workQuantity").value = w.quantity || 0;
+  $("workRate").value = w.rate || 0;
+  $("workAmount").value = num(w.amount).toFixed(2);
+  $("workNote").value = w.note || "";
+
+  showPage("workEntry");
+};
+
+window.deleteWork = async id => {
+  if (!confirm("Delete this Work Entry?")) return;
+
+  try {
+    await deleteDoc(doc(db, WORK_COLLECTION, id));
+    await loadAccounting();
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+
+/* WORKER PAYMENTS */
+
+$("paymentDate").value = today();
+
+$("paymentForm").onsubmit = async e => {
+  e.preventDefault();
+
+  if (!currentUser) return;
+
+  const id = $("paymentEditId").value;
+  const workerId = $("paymentWorker").value;
+  const worker = getWorker(workerId);
+  const amount = num($("paymentAmount").value);
+
+  if (!worker) return alert("Worker Select କରନ୍ତୁ।");
+  if (amount <= 0) return alert("ଠିକ୍ Payment Amount ଦିଅନ୍ତୁ।");
+
+  // Existing payment is added back while editing.
+  const oldPayment = id
+    ? accountingPayments.find(p => p.id === id)
+    : null;
+
+  const dueBeforePayment =
+    workerDue(workerId) +
+    (oldPayment && oldPayment.workerId === workerId
+      ? num(oldPayment.amount)
+      : 0);
+
+  if (amount > dueBeforePayment) {
+    return alert(
+      "Worker Due ଠାରୁ ଅଧିକ Payment ଦେଇପାରିବେ ନାହିଁ। Current Due: " +
+      money(dueBeforePayment)
+    );
+  }
+
+  const data = {
+    date: $("paymentDate").value,
+    workerId,
+    workerName: worker.name,
+    amount,
+    method: $("paymentMethod").value,
+    note: $("paymentNote").value.trim(),
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  };
+
+  try {
+    if (id) {
+      await updateDoc(doc(db, PAYMENT_COLLECTION, id), data);
+    } else {
+      data.createdAt = serverTimestamp();
+      data.createdBy = currentUser.uid;
+
+      await addDoc(collection(db, PAYMENT_COLLECTION), data);
+    }
+
+    clearPayment();
+    await loadAccounting();
+
+    alert("Payment Saved Successfully.");
+  } catch (error) {
+    alert("Payment Error: " + error.message);
+  }
+};
+
+function clearPayment() {
+  $("paymentForm").reset();
+  $("paymentEditId").value = "";
+  $("paymentDate").value = today();
+}
+
+$("paymentClearBtn").onclick = clearPayment;
+
+function renderPaymentRecords() {
+  if (!$("paymentTable")) return;
+
+  $("paymentTable").innerHTML = accountingPayments.length
+    ? accountingPayments.map(p => `
+      <tr>
+        <td>${dateDisplay(p.date)}</td>
+        <td>${esc(p.workerName)}</td>
+        <td>${money(p.amount)}</td>
+        <td>${esc(p.method || "")}</td>
+        <td>
+          <button class="btn light"
+            onclick="editPayment('${p.id}')">Edit</button>
+          <button class="btn red"
+            onclick="deletePayment('${p.id}')">Delete</button>
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="5" class="empty">No Payment Records</td></tr>`;
+}
+
+window.editPayment = id => {
+  const p = accountingPayments.find(x => x.id === id);
+  if (!p) return;
+
+  $("paymentEditId").value = id;
+  $("paymentDate").value = p.date || today();
+  $("paymentWorker").value = p.workerId;
+  $("paymentAmount").value = p.amount || 0;
+  $("paymentMethod").value = p.method || "Cash";
+  $("paymentNote").value = p.note || "";
+
+  showPage("workerPayments");
+};
+
+window.deletePayment = async id => {
+  if (!confirm("Delete this Payment Record?")) return;
+
+  try {
+    await deleteDoc(doc(db, PAYMENT_COLLECTION, id));
+    await loadAccounting();
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+
+/* INCOME & EXPENSES */
+
+$("financeDate").value = today();
+
+$("financeForm").onsubmit = async e => {
+  e.preventDefault();
+
+  if (!currentUser) return;
+
+  const id = $("financeEditId").value;
+  const amount = num($("financeAmount").value);
+
+  if (amount <= 0) return alert("ଠିକ୍ Amount ଦିଅନ୍ତୁ।");
+
+  const data = {
+    date: $("financeDate").value,
+    type: $("financeType").value,
+    category: $("financeCategory").value.trim(),
+    amount,
+    note: $("financeNote").value.trim(),
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  };
+
+  if (!data.date || !data.category) {
+    return alert("Date ଓ Category ଦିଅନ୍ତୁ।");
+  }
+
+  try {
+    if (id) {
+      await updateDoc(doc(db, FINANCE_COLLECTION, id), data);
+    } else {
+      data.createdAt = serverTimestamp();
+      data.createdBy = currentUser.uid;
+
+      await addDoc(collection(db, FINANCE_COLLECTION), data);
+    }
+
+    clearFinance();
+    await loadAccounting();
+
+    alert("Transaction Saved.");
+  } catch (error) {
+    alert("Transaction Error: " + error.message);
+  }
+};
+
+function clearFinance() {
+  $("financeForm").reset();
+  $("financeEditId").value = "";
+  $("financeDate").value = today();
+  $("financeType").value = "income";
+}
+
+$("financeClearBtn").onclick = clearFinance;
+
+function renderFinanceRecords() {
+  if (!$("financeTable")) return;
+
+  $("financeTable").innerHTML = accountingFinance.length
+    ? accountingFinance.map(f => `
+      <tr>
+        <td>${dateDisplay(f.date)}</td>
+        <td>${f.type === "income" ? "Income" : "Expense"}</td>
+        <td>${esc(f.category)}</td>
+        <td>${money(f.amount)}</td>
+        <td>${esc(f.note || "")}</td>
+        <td>
+          <button class="btn light"
+            onclick="editFinance('${f.id}')">Edit</button>
+          <button class="btn red"
+            onclick="deleteFinance('${f.id}')">Delete</button>
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="6" class="empty">No Transactions</td></tr>`;
+}
+
+window.editFinance = id => {
+  const f = accountingFinance.find(x => x.id === id);
+  if (!f) return;
+
+  $("financeEditId").value = id;
+  $("financeDate").value = f.date || today();
+  $("financeType").value = f.type || "income";
+  $("financeCategory").value = f.category || "";
+  $("financeAmount").value = f.amount || 0;
+  $("financeNote").value = f.note || "";
+
+  showPage("finance");
+};
+
+window.deleteFinance = async id => {
+  if (!confirm("Delete this Transaction?")) return;
+
+  try {
+    await deleteDoc(doc(db, FINANCE_COLLECTION, id));
+    await loadAccounting();
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+
+/* ACCOUNTING REPORTS */
+
+$("accountReportMonth").value = monthNow();
+$("accountReportMonth").onchange = renderAccountingReports;
+
+function renderAccountingReports() {
+  if (!$("accountReportMonth")) return;
+
+  const month = $("accountReportMonth").value || monthNow();
+
+  const workRows = accountingWork.filter(w =>
+    String(w.date).startsWith(month)
+  );
+
+  const paymentRows = accountingPayments.filter(p =>
+    String(p.date).startsWith(month)
+  );
+
+  const financeRows = accountingFinance.filter(f =>
+    String(f.date).startsWith(month)
+  );
+
+  const totalWork = sum(workRows, "amount");
+  const totalPaid = sum(paymentRows, "amount");
+
+  const income = financeRows
+    .filter(f => f.type === "income")
+    .reduce((s,f) => s + num(f.amount), 0);
+
+  const expense = financeRows
+    .filter(f => f.type === "expense")
+    .reduce((s,f) => s + num(f.amount), 0);
+
+  const cashBalance = income - expense - totalPaid;
+
+  $("reportWorkTotal").textContent = money(totalWork);
+  $("reportPaidTotal").textContent = money(totalPaid);
+  $("reportDueTotal").textContent = money(totalWork - totalPaid);
+  $("reportIncomeTotal").textContent = money(income);
+  $("reportExpenseTotal").textContent = money(expense);
+  $("reportCashBalance").textContent = money(cashBalance);
+
+  const workerIds = [
+    ...new Set([
+      ...workRows.map(w => w.workerId),
+      ...paymentRows.map(p => p.workerId)
+    ])
+  ];
+
+  $("workerReportTable").innerHTML = workerIds.length
+    ? workerIds.map(id => {
+        const worker = getWorker(id);
+
+        const w = workRows.filter(x => x.workerId === id);
+        const p = paymentRows.filter(x => x.workerId === id);
+
+        const total = sum(w, "amount");
+        const paid = sum(p, "amount");
+
+        const workerName =
+          worker?.name ||
+          w[0]?.workerName ||
+          p[0]?.workerName ||
+          "Unknown";
+
+        return `
+          <tr>
+            <td>${esc(workerName)}</td>
+            <td>${money(total)}</td>
+            <td>${money(paid)}</td>
+            <td>${money(total - paid)}</td>
+          </tr>
+        `;
+      }).join("")
+    : `<tr><td colspan="4" class="empty">No Report Data</td></tr>`;
+}
+
+
+/* INITIAL ACCOUNTING DATE SETTINGS */
+
+$("workDate").value = today();
+$("paymentDate").value = today();
+$("financeDate").value = today();
+$("accountReportMonth").value = monthNow();
+
+/* END ACCOUNTING MANAGEMENT */
+
