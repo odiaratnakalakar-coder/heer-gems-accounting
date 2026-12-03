@@ -1809,3 +1809,579 @@ document.querySelectorAll("[data-page]").forEach(btn => {
 document.querySelectorAll("[data-open]").forEach(btn => {
   btn.onclick = () => window.showPage(btn.dataset.open);
 });
+
+/* =========================================
+   HEER GEMS - FOUR LANGUAGE SYSTEM
+   Odia / Hindi / English / Gujarati
+========================================= */
+
+const LANGUAGE_TEXT = {
+  "Dashboard": {
+    or: "ଡ୍ୟାସବୋର୍ଡ", hi: "डैशबोर्ड", en: "Dashboard", gu: "ડેશબોર્ડ"
+  },
+  "PRODUCTION MANAGEMENT": {
+    or: "ଉତ୍ପାଦନ ପରିଚାଳନା", hi: "उत्पादन प्रबंधन",
+    en: "PRODUCTION MANAGEMENT", gu: "ઉત્પાદન વ્યવસ્થાપન"
+  },
+  "ACCOUNTING MANAGEMENT": {
+    or: "ହିସାବ ପରିଚାଳନା", hi: "लेखा प्रबंधन",
+    en: "ACCOUNTING MANAGEMENT", gu: "હિસાબ વ્યવસ્થાપન"
+  },
+  "Daily Entry": {
+    or: "ଦୈନିକ ଏଣ୍ଟ୍ରି", hi: "दैनिक प्रविष्टि",
+    en: "Daily Entry", gu: "દૈનિક એન્ટ્રી"
+  },
+  "Records": {
+    or: "ରେକର୍ଡ", hi: "रिकॉर्ड", en: "Records", gu: "રેકોર્ડ"
+  },
+  "Production Records": {
+    or: "ଉତ୍ପାଦନ ରେକର୍ଡ", hi: "उत्पादन रिकॉर्ड",
+    en: "Production Records", gu: "ઉત્પાદન રેકોર્ડ"
+  },
+  "Monthly Reports": {
+    or: "ମାସିକ ରିପୋର୍ଟ", hi: "मासिक रिपोर्ट",
+    en: "Monthly Reports", gu: "માસિક રિપોર્ટ"
+  },
+  "Outside Company": {
+    or: "ବାହାର କମ୍ପାନୀ", hi: "बाहरी कंपनी",
+    en: "Outside Company", gu: "બાહ્ય કંપની"
+  },
+  "Company Account Book": {
+    or: "କମ୍ପାନୀ ହିସାବ ବହି", hi: "कंपनी खाता बही",
+    en: "Company Account Book", gu: "કંપની ખાતાવહી"
+  },
+  "Raw Material": {
+    or: "କଞ୍ଚାମାଲ", hi: "कच्चा माल",
+    en: "Raw Material", gu: "કાચો માલ"
+  },
+  "Manager": {
+    or: "ମ୍ୟାନେଜର", hi: "मैनेजर", en: "Manager", gu: "મેનેજર"
+  },
+  "Manager Management": {
+    or: "ମ୍ୟାନେଜର ପରିଚାଳନା", hi: "मैनेजर प्रबंधन",
+    en: "Manager Management", gu: "મેનેજર વ્યવસ્થાપન"
+  },
+  "Manager Name": {
+    or: "ମ୍ୟାନେଜରଙ୍କ ନାମ", hi: "मैनेजर का नाम",
+    en: "Manager Name", gu: "મેનેજરનું નામ"
+  },
+  "Manager Photo": {
+    or: "ମ୍ୟାନେଜର ଫଟୋ", hi: "मैनेजर की फोटो",
+    en: "Manager Photo", gu: "મેનેજરનો ફોટો"
+  },
+  "Department": {
+    or: "ବିଭାଗ", hi: "विभाग", en: "Department", gu: "વિભાગ"
+  },
+  "Select Department": {
+    or: "ବିଭାଗ ବାଛନ୍ତୁ", hi: "विभाग चुनें",
+    en: "Select Department", gu: "વિભાગ પસંદ કરો"
+  },
+  "Select": {
+    or: "ବାଛନ୍ତୁ", hi: "चुनें", en: "Select", gu: "પસંદ કરો"
+  },
+  "Save Manager": {
+    or: "ମ୍ୟାନେଜର ସେଭ୍ କରନ୍ତୁ", hi: "मैनेजर सेव करें",
+    en: "Save Manager", gu: "મેનેજર સેવ કરો"
+  },
+  "Manager List": {
+    or: "ମ୍ୟାନେଜର ତାଲିକା", hi: "मैनेजर सूची",
+    en: "Manager List", gu: "મેનેજર યાદી"
+  },
+  "Worker Management": {
+    or: "ଶ୍ରମିକ ପରିଚାଳନା", hi: "कर्मचारी प्रबंधन",
+    en: "Worker Management", gu: "કામદાર વ્યવસ્થાપન"
+  },
+  "Worker Name": {
+    or: "ଶ୍ରମିକଙ୍କ ନାମ", hi: "कर्मचारी का नाम",
+    en: "Worker Name", gu: "કામદારનું નામ"
+  },
+  "Mobile Number": {
+    or: "ମୋବାଇଲ୍ ନମ୍ବର", hi: "मोबाइल नंबर",
+    en: "Mobile Number", gu: "મોબાઇલ નંબર"
+  },
+  "Worker Code": {
+    or: "ଶ୍ରମିକ କୋଡ୍", hi: "कर्मचारी कोड",
+    en: "Worker Code", gu: "કામદાર કોડ"
+  },
+  "Default Rate": {
+    or: "ନିର୍ଦ୍ଧାରିତ ଦର", hi: "डिफ़ॉल्ट दर",
+    en: "Default Rate", gu: "નક્કી કરેલો દર"
+  },
+  "Save Worker": {
+    or: "ଶ୍ରମିକ ସେଭ୍ କରନ୍ତୁ", hi: "कर्मचारी सेव करें",
+    en: "Save Worker", gu: "કામદાર સેવ કરો"
+  },
+  "Worker List": {
+    or: "ଶ୍ରମିକ ତାଲିକା", hi: "कर्मचारी सूची",
+    en: "Worker List", gu: "કામદારોની યાદી"
+  },
+  "Work Entry": {
+    or: "କାମ ଏଣ୍ଟ୍ରି", hi: "काम की प्रविष्टि",
+    en: "Work Entry", gu: "કામની એન્ટ્રી"
+  },
+  "Worker Work Entry": {
+    or: "ଶ୍ରମିକ କାମ ଏଣ୍ଟ୍ରି", hi: "कर्मचारी काम प्रविष्टि",
+    en: "Worker Work Entry", gu: "કામદાર કામ એન્ટ્રી"
+  },
+  "Work Type": {
+    or: "କାମର ପ୍ରକାର", hi: "काम का प्रकार",
+    en: "Work Type", gu: "કામનો પ્રકાર"
+  },
+  "Quantity": {
+    or: "ପରିମାଣ", hi: "मात्रा", en: "Quantity", gu: "જથ્થો"
+  },
+  "Rate": {
+    or: "ଦର", hi: "दर", en: "Rate", gu: "દર"
+  },
+  "Total Amount": {
+    or: "ମୋଟ ଟଙ୍କା", hi: "कुल राशि",
+    en: "Total Amount", gu: "કુલ રકમ"
+  },
+  "Work Records": {
+    or: "କାମ ରେକର୍ଡ", hi: "काम रिकॉर्ड",
+    en: "Work Records", gu: "કામના રેકોર્ડ"
+  },
+  "Worker Payments": {
+    or: "ଶ୍ରମିକ ପେମେଣ୍ଟ", hi: "कर्मचारी भुगतान",
+    en: "Worker Payments", gu: "કામદાર ચુકવણી"
+  },
+  "Payment Amount": {
+    or: "ପେମେଣ୍ଟ ଟଙ୍କା", hi: "भुगतान राशि",
+    en: "Payment Amount", gu: "ચુકવણીની રકમ"
+  },
+  "Payment Method": {
+    or: "ପେମେଣ୍ଟ ପ୍ରକାର", hi: "भुगतान का तरीका",
+    en: "Payment Method", gu: "ચુકવણીની રીત"
+  },
+  "Payment Records": {
+    or: "ପେମେଣ୍ଟ ରେକର୍ଡ", hi: "भुगतान रिकॉर्ड",
+    en: "Payment Records", gu: "ચુકવણી રેકોર્ડ"
+  },
+  "Income & Expenses": {
+    or: "ଆୟ ଓ ଖର୍ଚ୍ଚ", hi: "आय और खर्च",
+    en: "Income & Expenses", gu: "આવક અને ખર્ચ"
+  },
+  "Transaction Type": {
+    or: "କାରବାର ପ୍ରକାର", hi: "लेनदेन का प्रकार",
+    en: "Transaction Type", gu: "વ્યવહારનો પ્રકાર"
+  },
+  "Category": {
+    or: "ବର୍ଗ", hi: "श्रेणी", en: "Category", gu: "શ્રેણી"
+  },
+  "Amount": {
+    or: "ଟଙ୍କା", hi: "राशि", en: "Amount", gu: "રકમ"
+  },
+  "Income": {
+    or: "ଆୟ", hi: "आय", en: "Income", gu: "આવક"
+  },
+  "Expense": {
+    or: "ଖର୍ଚ୍ଚ", hi: "खर्च", en: "Expense", gu: "ખર્ચ"
+  },
+  "Income & Expense Records": {
+    or: "ଆୟ ଓ ଖର୍ଚ୍ଚ ରେକର୍ଡ", hi: "आय और खर्च रिकॉर्ड",
+    en: "Income & Expense Records", gu: "આવક અને ખર્ચના રેકોર્ડ"
+  },
+  "Accounting Reports": {
+    or: "ହିସାବ ରିପୋର୍ଟ", hi: "लेखा रिपोर्ट",
+    en: "Accounting Reports", gu: "હિસાબ રિપોર્ટ"
+  },
+  "Select Month": {
+    or: "ମାସ ବାଛନ୍ତୁ", hi: "महीना चुनें",
+    en: "Select Month", gu: "મહિનો પસંદ કરો"
+  },
+  "Total Work Amount": {
+    or: "ମୋଟ କାମ ଟଙ୍କା", hi: "कुल काम राशि",
+    en: "Total Work Amount", gu: "કામની કુલ રકમ"
+  },
+  "Worker Due": {
+    or: "ଶ୍ରମିକଙ୍କ ବାକି", hi: "कर्मचारी बकाया",
+    en: "Worker Due", gu: "કામદારનું બાકી"
+  },
+  "Other Income": {
+    or: "ଅନ୍ୟ ଆୟ", hi: "अन्य आय",
+    en: "Other Income", gu: "અન્ય આવક"
+  },
+  "Company Expenses": {
+    or: "କମ୍ପାନୀ ଖର୍ଚ୍ଚ", hi: "कंपनी खर्च",
+    en: "Company Expenses", gu: "કંપની ખર્ચ"
+  },
+  "Cash Balance": {
+    or: "ନଗଦ ବାଲାନ୍ସ", hi: "नकद शेष",
+    en: "Cash Balance", gu: "રોકડ બેલેન્સ"
+  },
+  "Worker-wise Report": {
+    or: "ଶ୍ରମିକ ଅନୁସାରେ ରିପୋର୍ଟ", hi: "कर्मचारी-वार रिपोर्ट",
+    en: "Worker-wise Report", gu: "કામદાર મુજબ રિપોર્ટ"
+  },
+  "Total Work": {
+    or: "ମୋଟ କାମ", hi: "कुल काम",
+    en: "Total Work", gu: "કુલ કામ"
+  },
+  "Paid": {
+    or: "ଦିଆଯାଇଛି", hi: "भुगतान किया",
+    en: "Paid", gu: "ચૂકવેલ"
+  },
+  "Due": {
+    or: "ବାକି", hi: "बकाया", en: "Due", gu: "બાકી"
+  },
+  "Name": {
+    or: "ନାମ", hi: "नाम", en: "Name", gu: "નામ"
+  },
+  "Date": {
+    or: "ତାରିଖ", hi: "तारीख", en: "Date", gu: "તારીખ"
+  },
+  "Worker": {
+    or: "ଶ୍ରମିକ", hi: "कर्मचारी", en: "Worker", gu: "કામદાર"
+  },
+  "Note": {
+    or: "ଟିପ୍ପଣୀ", hi: "टिप्पणी", en: "Note", gu: "નોંધ"
+  },
+  "Remarks": {
+    or: "ବିବରଣୀ", hi: "विवरण", en: "Remarks", gu: "વિગત"
+  },
+  "Action": {
+    or: "କାର୍ଯ୍ୟ", hi: "कार्य", en: "Action", gu: "કાર્ય"
+  },
+  "Save": {
+    or: "ସେଭ୍ କରନ୍ତୁ", hi: "सेव करें", en: "Save", gu: "સેવ કરો"
+  },
+  "Clear": {
+    or: "ସଫା କରନ୍ତୁ", hi: "साफ करें", en: "Clear", gu: "સાફ કરો"
+  },
+  "Edit": {
+    or: "ସଂଶୋଧନ", hi: "संपादित करें", en: "Edit", gu: "ફેરફાર"
+  },
+  "Delete": {
+    or: "ଡିଲିଟ୍", hi: "हटाएं", en: "Delete", gu: "ડિલીટ"
+  },
+  "Print A4": {
+    or: "A4 ପ୍ରିଣ୍ଟ", hi: "A4 प्रिंट",
+    en: "Print A4", gu: "A4 પ્રિન્ટ"
+  },
+  "Login": {
+    or: "ଲଗଇନ୍", hi: "लॉगिन", en: "Login", gu: "લોગિન"
+  },
+  "Logout": {
+    or: "ଲଗଆଉଟ୍", hi: "लॉगआउट", en: "Logout", gu: "લોગઆઉટ"
+  },
+  "Language": {
+    or: "ଭାଷା", hi: "भाषा", en: "Language", gu: "ભાષા"
+  },
+  "Search Worker": {
+    or: "ଶ୍ରମିକ ଖୋଜନ୍ତୁ", hi: "कर्मचारी खोजें",
+    en: "Search Worker", gu: "કામદાર શોધો"
+  },
+  "No Workers Found": {
+    or: "କୌଣସି ଶ୍ରମିକ ମିଳିଲେ ନାହିଁ",
+    hi: "कोई कर्मचारी नहीं मिला",
+    en: "No Workers Found",
+    gu: "કોઈ કામદાર મળ્યો નથી"
+  },
+  "No Records": {
+    or: "କୌଣସି ରେକର୍ଡ ନାହିଁ",
+    hi: "कोई रिकॉर्ड नहीं",
+    en: "No Records",
+    gu: "કોઈ રેકોર્ડ નથી"
+  },
+  "No Work Records": {
+    or: "କାମ ରେକର୍ଡ ନାହିଁ",
+    hi: "काम का रिकॉर्ड नहीं",
+    en: "No Work Records",
+    gu: "કામના રેકોર્ડ નથી"
+  },
+  "No Payment Records": {
+    or: "ପେମେଣ୍ଟ ରେକର୍ଡ ନାହିଁ",
+    hi: "भुगतान रिकॉर्ड नहीं",
+    en: "No Payment Records",
+    gu: "ચુકવણીના રેકોર્ડ નથી"
+  },
+  "No Transactions": {
+    or: "କୌଣସି କାରବାର ନାହିଁ",
+    hi: "कोई लेनदेन नहीं",
+    en: "No Transactions",
+    gu: "કોઈ વ્યવહાર નથી"
+  },
+  "No Report Data": {
+    or: "ରିପୋର୍ଟ ତଥ୍ୟ ନାହିଁ",
+    hi: "रिपोर्ट डेटा नहीं",
+    en: "No Report Data",
+    gu: "રિપોર્ટ ડેટા નથી"
+  },
+  "Search Date / Department": {
+    or: "ତାରିଖ / ବିଭାଗ ଖୋଜନ୍ତୁ",
+    hi: "तारीख / विभाग खोजें",
+    en: "Search Date / Department",
+    gu: "તારીખ / વિભાગ શોધો"
+  },
+  "Search Company": {
+    or: "କମ୍ପାନୀ ଖୋଜନ୍ତୁ",
+    hi: "कंपनी खोजें",
+    en: "Search Company",
+    gu: "કંપની શોધો"
+  },
+  "Select Company": {
+    or: "କମ୍ପାନୀ ବାଛନ୍ତୁ",
+    hi: "कंपनी चुनें",
+    en: "Select Company",
+    gu: "કંપની પસંદ કરો"
+  },
+  "Show Report": {
+    or: "ରିପୋର୍ଟ ଦେଖନ୍ତୁ",
+    hi: "रिपोर्ट दिखाएं",
+    en: "Show Report",
+    gu: "રિપોર્ટ બતાવો"
+  },
+  "Show Ledger": {
+    or: "ହିସାବ ଦେଖନ୍ତୁ",
+    hi: "खाता दिखाएं",
+    en: "Show Ledger",
+    gu: "ખાતું બતાવો"
+  },
+  "Work Out": {
+    or: "କାମ ଦେବା", hi: "काम देना",
+    en: "Work Out", gu: "કામ આપવું"
+  },
+  "Work In": {
+    or: "କାମ ଆସିବା", hi: "काम आना",
+    en: "Work In", gu: "કામ આવવું"
+  },
+  "Total Karigar": {
+    or: "ମୋଟ କାରିଗର", hi: "कुल कारीगर",
+    en: "Total Karigar", gu: "કુલ કારીગર"
+  },
+  "Total Production": {
+    or: "ମୋଟ ଉତ୍ପାଦନ", hi: "कुल उत्पादन",
+    en: "Total Production", gu: "કુલ ઉત્પાદન"
+  },
+  "Total Repairing": {
+    or: "ମୋଟ ମରାମତି", hi: "कुल मरम्मत",
+    en: "Total Repairing", gu: "કુલ રિપેરિંગ"
+  },
+  "Total Cancel": {
+    or: "ମୋଟ ବାତିଲ୍", hi: "कुल रद्द",
+    en: "Total Cancel", gu: "કુલ રદ"
+  },
+  "Today's Department Summary": {
+    or: "ଆଜିର ବିଭାଗ ହିସାବ",
+    hi: "आज का विभाग सारांश",
+    en: "Today's Department Summary",
+    gu: "આજના વિભાગનો સારાંશ"
+  },
+  "Daily Production Entry": {
+    or: "ଦୈନିକ ଉତ୍ପାଦନ ଏଣ୍ଟ୍ରି",
+    hi: "दैनिक उत्पादन प्रविष्टि",
+    en: "Daily Production Entry",
+    gu: "દૈનિક ઉત્પાદન એન્ટ્રી"
+  },
+  "Monthly Production Report": {
+    or: "ମାସିକ ଉତ୍ପାଦନ ରିପୋର୍ଟ",
+    hi: "मासिक उत्पादन रिपोर्ट",
+    en: "Monthly Production Report",
+    gu: "માસિક ઉત્પાદન રિપોર્ટ"
+  },
+  "HEER GEMS Production & Accounting Management": {
+    or: "HEER GEMS ଉତ୍ପାଦନ ଓ ହିସାବ ପରିଚାଳନା",
+    hi: "HEER GEMS उत्पादन और लेखा प्रबंधन",
+    en: "HEER GEMS Production & Accounting Management",
+    gu: "HEER GEMS ઉત્પાદન અને હિસાબ વ્યવસ્થાપન"
+  },
+  "Welcome to HEER GEMS": {
+    or: "HEER GEMS କୁ ସ୍ୱାଗତ",
+    hi: "HEER GEMS में आपका स्वागत है",
+    en: "Welcome to HEER GEMS",
+    gu: "HEER GEMS માં આપનું સ્વાગત છે"
+  },
+  "Production & Accounting Management System": {
+    or: "ଉତ୍ପାଦନ ଓ ହିସାବ ପରିଚାଳନା ସିଷ୍ଟମ୍",
+    hi: "उत्पादन और लेखा प्रबंधन प्रणाली",
+    en: "Production & Accounting Management System",
+    gu: "ઉત્પાદન અને હિસાબ વ્યવસ્થાપન સિસ્ટમ"
+  },
+  "Today's Karigar": {
+    or: "ଆଜିର କାରିଗର", hi: "आज के कारीगर",
+    en: "Today's Karigar", gu: "આજના કારીગર"
+  },
+  "Today's Production": {
+    or: "ଆଜିର ଉତ୍ପାଦନ", hi: "आज का उत्पादन",
+    en: "Today's Production", gu: "આજનું ઉત્પાદન"
+  },
+  "Today's Repairing": {
+    or: "ଆଜିର ମରାମତି", hi: "आज की मरम्मत",
+    en: "Today's Repairing", gu: "આજનું રિપેરિંગ"
+  },
+  "Today's Cancel": {
+    or: "ଆଜିର ବାତିଲ୍", hi: "आज का रद्द",
+    en: "Today's Cancel", gu: "આજનું રદ"
+  },
+  "Department Wise Report": {
+    or: "ବିଭାଗ ଅନୁସାରେ ରିପୋର୍ଟ",
+    hi: "विभाग के अनुसार रिपोर्ट",
+    en: "Department Wise Report",
+    gu: "વિભાગ મુજબ રિપોર્ટ"
+  },
+  "Daily Totals": {
+    or: "ଦୈନିକ ମୋଟ", hi: "दैनिक कुल",
+    en: "Daily Totals", gu: "દૈનિક કુલ"
+  },
+  "Total Piece": {
+    or: "ମୋଟ ପିସ୍", hi: "कुल पीस",
+    en: "Total Piece", gu: "કુલ પીસ"
+  },
+  "Cancel": {
+    or: "ବାତିଲ୍", hi: "रद्द", en: "Cancel", gu: "રદ"
+  },
+  "Net Piece": {
+    or: "ନେଟ୍ ପିସ୍", hi: "नेट पीस",
+    en: "Net Piece", gu: "નેટ પીસ"
+  },
+  "Balance": {
+    or: "ବାକି", hi: "शेष", en: "Balance", gu: "બેલેન્સ"
+  },
+  "Total": {
+    or: "ମୋଟ", hi: "कुल", en: "Total", gu: "કુલ"
+  },
+  "Cash": {
+    or: "ନଗଦ", hi: "नकद", en: "Cash", gu: "રોકડ"
+  },
+  "Bank": {
+    or: "ବ୍ୟାଙ୍କ", hi: "बैंक", en: "Bank", gu: "બેંક"
+  },
+  "UPI": {
+    or: "UPI", hi: "UPI", en: "UPI", gu: "UPI"
+  }
+};
+
+let currentLanguage = "or";
+
+function getLanguageText(original, language) {
+  const key = String(original || "").trim();
+
+  if (LANGUAGE_TEXT[key]) {
+    return LANGUAGE_TEXT[key][language] || key;
+  }
+
+  // Find the original English text if the node is already translated.
+  for (const [english, translations] of Object.entries(LANGUAGE_TEXT)) {
+    if (Object.values(translations).includes(key)) {
+      return translations[language] || english;
+    }
+  }
+
+  return key;
+}
+
+function translatePage(language) {
+  currentLanguage = language || "or";
+
+  // Translate visible text without changing input values or user records.
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+
+    if (!parent) continue;
+
+    if (
+      ["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA"].includes(parent.tagName)
+    ) continue;
+
+    const original = node.nodeValue;
+    const trimmed = original.trim();
+
+    if (!trimmed) continue;
+
+    const translated = getLanguageText(trimmed, currentLanguage);
+
+    if (translated !== trimmed) {
+      const start = original.match(/^\s*/)?.[0] || "";
+      const end = original.match(/\s*$/)?.[0] || "";
+      node.nodeValue = start + translated + end;
+    }
+  }
+
+  // Translate placeholders.
+  document.querySelectorAll("[placeholder]").forEach(el => {
+    const value = el.getAttribute("placeholder");
+    const translated = getLanguageText(value, currentLanguage);
+    el.setAttribute("placeholder", translated);
+  });
+
+  // Translate select option labels.
+  document.querySelectorAll("option").forEach(el => {
+    const translated = getLanguageText(el.textContent, currentLanguage);
+    if (translated !== el.textContent.trim()) {
+      el.textContent = translated;
+    }
+  });
+
+  // Translate page title from its current English or translated value.
+  const title = $("pageTitle");
+  if (title) {
+    const pageNames = {
+      dashboard: "Dashboard",
+      entry: "Daily Entry",
+      records: "Production Records",
+      reports: "Monthly Reports",
+      outside: "Outside Company",
+      ledger: "Company Account Book",
+      rawMaterial: "Raw Material",
+      manager: "Manager",
+      workers: "Worker Management",
+      workEntry: "Work Entry",
+      workerPayments: "Worker Payments",
+      finance: "Income & Expenses",
+      accountReports: "Accounting Reports"
+    };
+
+    const activePage = document.querySelector(".page.active");
+    if (activePage && pageNames[activePage.id]) {
+      title.textContent = getLanguageText(
+        pageNames[activePage.id],
+        currentLanguage
+      );
+    }
+  }
+
+  // Set document language.
+  document.documentElement.lang = currentLanguage;
+}
+
+// Language dropdown.
+const languageSelect = $("languageSelect");
+
+if (languageSelect) {
+  const savedLanguage = localStorage.getItem("heerGemsLanguage") || "or";
+
+  languageSelect.value = savedLanguage;
+  translatePage(savedLanguage);
+
+  languageSelect.addEventListener("change", () => {
+    const selected = languageSelect.value || "or";
+
+    localStorage.setItem("heerGemsLanguage", selected);
+    translatePage(selected);
+  });
+}
+
+// Translate content added later by render functions.
+let languageObserverTimer;
+
+const languageObserver = new MutationObserver(() => {
+  clearTimeout(languageObserverTimer);
+
+  languageObserverTimer = setTimeout(() => {
+    translatePage(currentLanguage);
+  }, 100);
+});
+
+languageObserver.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+/* END FOUR LANGUAGE SYSTEM */
