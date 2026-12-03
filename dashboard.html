@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HEER GEMS - Admin Dashboard</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #17212f;
+}
+
+header {
+  background: #101827;
+  color: white;
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  color: #e8c56c;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logout {
+  background: #c94b4b;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.welcome {
+  background: linear-gradient(120deg,#172438,#344b69);
+  color: white;
+  padding: 25px;
+  border-radius: 13px;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  color: #e8c56c;
+  margin-bottom: 9px;
+}
+
+.welcome p {
+  color: #dce3ec;
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 19px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px 14px;
+  border-radius: 12px;
+  box-shadow: 0 3px 13px #17212f0d;
+  border: 1px solid #e8ebf1;
+  min-height: 115px;
+}
+
+.card .icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: #818b99;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status {
+  margin-top: 25px;
+  background: #e7f6ed;
+  color: #187342;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #8a929f;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💎 HEER GEMS</div>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>Welcome, Admin!</h2>
+    <p>HEER GEMS Business Management Dashboard</p>
+  </section>
+
+  <h2 class="section-title">Dashboard Overview</h2>
+
+  <section class="grid">
+
+    <div class="card">
+      <div class="icon">🏭</div>
+      <h3>Production</h3>
+      <p>Manage production records</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📦</div>
+      <h3>Stock Management</h3>
+      <p>Manage raw and finished stock</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>Employees</h3>
+      <p>Employee details and records</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>Income</h3>
+      <p>Manage business income</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💸</div>
+      <h3>Expenses</h3>
+      <p>Manage business expenses</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Reports</h3>
+      <p>View business reports</p>
+    </div>
+
+  </section>
+
+  <div class="status">
+    ✓ Admin access verified
+  </div>
+
+</main>
+
+<footer>
+  © 2026 HEER GEMS. All Rights Reserved.
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+  authDomain: "heer-gems-accounting.firebaseapp.com",
+  projectId: "heer-gems-accounting",
+  storageBucket: "heer-gems-accounting.firebasestorage.app",
+  messagingSenderId: "402585164284",
+  appId: "1:402585164284:web:f84b1f138f2a15ef2f7a79"
+};
+
+const ADMIN_UID = "3IGaI1478fMUZS6pjEk54voJI5u2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  if (user.uid !== ADMIN_UID) {
+    await signOut(auth);
+    window.location.replace("login.html");
+    return;
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.replace("login.html");
+  } catch (error) {
+    alert("Logout failed. Please try again.");
+  }
+});
+</script>
+
+</body>
+</html>
