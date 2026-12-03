@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEER GEMS</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #20242c;
+}
+
+header {
+  background: #17212f;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e9c46a;
+}
+
+select {
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.hero {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 20px;
+  background: linear-gradient(135deg, #17212f, #34465e);
+  color: white;
+}
+
+.gem {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #e9c46a;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.login-btn {
+  margin-top: 28px;
+  padding: 14px 35px;
+  border: none;
+  border-radius: 8px;
+  background: #e9c46a;
+  color: #17212f;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💎 HEER GEMS</div>
+
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="gu">ગુજરાતી</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div class="gem">💎</div>
+
+  <h1 id="heading">WELCOME TO HEER GEMS</h1>
+
+  <p id="description">
+    Smart Business Management System
+    <br>
+    Manage your business with simplicity and accuracy.
+  </p>
+
+  <button class="login-btn" id="loginButton">
+    Admin Login
+  </button>
+</section>
+
+<footer>
+  © 2026 HEER GEMS. All Rights Reserved.
+</footer>
+
+<script>
+const translations = {
+  en: {
+    heading: "WELCOME TO HEER GEMS",
+    description: "Smart Business Management System. Manage your business with simplicity and accuracy.",
+    login: "Admin Login"
+  },
+  hi: {
+    heading: "हीर जेम्स में आपका स्वागत है",
+    description: "स्मार्ट बिजनेस मैनेजमेंट सिस्टम। अपने व्यवसाय को सरलता और सटीकता से संभालें।",
+    login: "एडमिन लॉगिन"
+  },
+  gu: {
+    heading: "હીર જેમ્સમાં આપનું સ્વાગત છે",
+    description: "સ્માર્ટ બિઝનેસ મેનેજમેન્ટ સિસ્ટમ. તમારા વ્યવસાયનું સરળતાથી સંચાલન કરો.",
+    login: "એડમિન લોગિન"
+  }
+};
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+  document.getElementById("heading").textContent = translations[lang].heading;
+  document.getElementById("description").textContent = translations[lang].description;
+  document.getElementById("loginButton").textContent = translations[lang].login;
+}
+</script>
+
+</body>
+</html>
