@@ -1802,4 +1802,10 @@ $("financeDate").value = today();
 $("accountReportMonth").value = monthNow();
 
 /* END ACCOUNTING MANAGEMENT */
+document.querySelectorAll("[data-page]").forEach(btn => {
+  btn.onclick = () => window.showPage(btn.dataset.page);
+});
 
+document.querySelectorAll("[data-open]").forEach(btn => {
+  btn.onclick = () => window.showPage(btn.dataset.open);
+});
