@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEER GEMS</title>
+<meta name="theme-color" content="#101827">
+<title>HEER GEMS | Business Management</title>
 
 <style>
 * {
@@ -15,85 +16,127 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #20242c;
+  background: #101827;
+  color: #fff;
+  min-height: 100vh;
 }
 
 header {
-  background: #17212f;
-  color: white;
-  padding: 18px 5%;
+  width: 100%;
+  padding: 18px 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff20;
+  background: #101827;
 }
 
 .logo {
+  color: #e8c56c;
   font-size: 25px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: #e9c46a;
 }
 
-select {
-  padding: 10px;
+.logo span {
+  color: white;
+}
+
+.language {
+  padding: 10px 14px;
+  background: #1d293b;
+  color: white;
+  border: 1px solid #c5a34f;
   border-radius: 7px;
-  border: 1px solid #ddd;
-  font-size: 15px;
+  font-size: 14px;
+  outline: none;
 }
 
 .hero {
-  min-height: 65vh;
+  min-height: 78vh;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 35px 20px;
-  background: linear-gradient(135deg, #17212f, #34465e);
-  color: white;
+  background:
+    radial-gradient(circle at center, #34445c 0%, #182437 48%, #101827 100%);
+}
+
+.hero-content {
+  max-width: 650px;
 }
 
 .gem {
-  font-size: 65px;
-  margin-bottom: 15px;
+  font-size: 76px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 18px #50c9ff55);
 }
 
 .hero h1 {
-  font-size: 36px;
-  color: #e9c46a;
-  margin-bottom: 15px;
+  font-size: clamp(28px, 6vw, 43px);
+  color: #e8c56c;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
 }
 
 .hero p {
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 500px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d5dce7;
+}
+
+.line {
+  width: 75px;
+  height: 3px;
+  background: #e8c56c;
+  margin: 24px auto;
+  border-radius: 10px;
 }
 
 .login-btn {
-  margin-top: 28px;
-  padding: 14px 35px;
-  border: none;
+  display: inline-block;
+  margin-top: 15px;
+  padding: 15px 38px;
+  background: linear-gradient(135deg, #f3d98e, #c49a43);
+  color: #101827;
   border-radius: 8px;
-  background: #e9c46a;
-  color: #17212f;
-  font-size: 17px;
+  text-decoration: none;
+  font-size: 16px;
   font-weight: bold;
-  cursor: pointer;
+  transition: .3s;
 }
 
-.login-btn:active {
-  transform: scale(0.97);
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #e8c56c44;
 }
 
 footer {
   text-align: center;
-  padding: 20px;
-  color: #777;
+  padding: 22px 12px;
+  color: #8993a3;
   font-size: 13px;
+  border-top: 1px solid #ffffff15;
+}
+
+@media(max-width:480px) {
+  header {
+    padding: 16px 4%;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .language {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
 }
 </style>
 </head>
@@ -101,32 +144,38 @@ footer {
 <body>
 
 <header>
-  <div class="logo">💎 HEER GEMS</div>
+  <div class="logo">💎 HEER <span>GEMS</span></div>
 
-  <select id="language" onchange="changeLanguage()">
+  <select class="language" id="language" onchange="changeLanguage()">
     <option value="en">English</option>
     <option value="hi">हिन्दी</option>
     <option value="gu">ગુજરાતી</option>
   </select>
 </header>
 
-<section class="hero">
-  <div class="gem">💎</div>
+<main class="hero">
+  <div class="hero-content">
 
-  <h1 id="heading">WELCOME TO HEER GEMS</h1>
+    <div class="gem">💎</div>
 
-  <p id="description">
-    Smart Business Management System
-    <br>
-    Manage your business with simplicity and accuracy.
-  </p>
+    <h1 id="heading">WELCOME TO HEER GEMS</h1>
 
-  <button class="login-btn" id="loginButton">
-    Admin Login
-  </button>
-</section>
+    <div class="line"></div>
 
-<footer>
+    <p id="description">
+      Smart Business Management System.
+      <br>
+      Manage your business with simplicity, accuracy and confidence.
+    </p>
+
+    <a href="login.html" class="login-btn" id="loginButton">
+      ADMIN LOGIN
+    </a>
+
+  </div>
+</main>
+
+<footer id="footer">
   © 2026 HEER GEMS. All Rights Reserved.
 </footer>
 
@@ -134,26 +183,35 @@ footer {
 const translations = {
   en: {
     heading: "WELCOME TO HEER GEMS",
-    description: "Smart Business Management System. Manage your business with simplicity and accuracy.",
-    login: "Admin Login"
+    description: "Smart Business Management System. Manage your business with simplicity, accuracy and confidence.",
+    login: "ADMIN LOGIN",
+    footer: "© 2026 HEER GEMS. All Rights Reserved."
   },
+
   hi: {
     heading: "हीर जेम्स में आपका स्वागत है",
-    description: "स्मार्ट बिजनेस मैनेजमेंट सिस्टम। अपने व्यवसाय को सरलता और सटीकता से संभालें।",
-    login: "एडमिन लॉगिन"
+    description: "स्मार्ट बिजनेस मैनेजमेंट सिस्टम। अपने व्यवसाय को सरलता, सटीकता और विश्वास के साथ संभालें।",
+    login: "एडमिन लॉगिन",
+    footer: "© 2026 HEER GEMS. सर्वाधिकार सुरक्षित।"
   },
+
   gu: {
     heading: "હીર જેમ્સમાં આપનું સ્વાગત છે",
-    description: "સ્માર્ટ બિઝનેસ મેનેજમેન્ટ સિસ્ટમ. તમારા વ્યવસાયનું સરળતાથી સંચાલન કરો.",
-    login: "એડમિન લોગિન"
+    description: "સ્માર્ટ બિઝનેસ મેનેજમેન્ટ સિસ્ટમ. તમારા વ્યવસાયનું સરળતા, ચોકસાઈ અને વિશ્વાસ સાથે સંચાલન કરો.",
+    login: "એડમિન લોગિન",
+    footer: "© 2026 HEER GEMS. સર્વાધિકાર સુરક્ષિત."
   }
 };
 
 function changeLanguage() {
   const lang = document.getElementById("language").value;
-  document.getElementById("heading").textContent = translations[lang].heading;
-  document.getElementById("description").textContent = translations[lang].description;
-  document.getElementById("loginButton").textContent = translations[lang].login;
+  const data = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.getElementById("heading").textContent = data.heading;
+  document.getElementById("description").textContent = data.description;
+  document.getElementById("loginButton").textContent = data.login;
+  document.getElementById("footer").textContent = data.footer;
 }
 </script>
 
