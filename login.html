@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEER GEMS - Admin Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#17212f,#34465e);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-box {
+  background: white;
+  width: 100%;
+  max-width: 390px;
+  padding: 32px 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px #0005;
+  text-align: center;
+}
+
+.logo {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #17212f;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #e9c46a;
+  color: #17212f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 22px;
+  color: #34465e;
+  text-decoration: none;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <div class="logo">💎</div>
+  <h2>HEER GEMS</h2>
+  <p class="subtitle">Admin Login</p>
+
+  <form id="loginForm">
+    <input
+      type="email"
+      id="email"
+      placeholder="Admin Email"
+      autocomplete="username"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button type="submit" id="loginBtn">
+      Login
+    </button>
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <a href="index.html" class="back">
+    ← Back to Home
+  </a>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+  authDomain: "heer-gems-accounting.firebaseapp.com",
+  projectId: "heer-gems-accounting",
+  storageBucket: "heer-gems-accounting.firebasestorage.app",
+  messagingSenderId: "402585164284",
+  appId: "1:402585164284:web:f84b1f138f2a15ef2f7a79"
+};
+
+const ADMIN_UID = "3IGaI1478fMUZS6pjEk54voJI5u2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.style.color = "#555";
+  message.textContent = "Please wait...";
+  loginBtn.disabled = true;
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      throw new Error("This account is not authorized as Admin.");
+    }
+
+    message.style.color = "green";
+    message.textContent = "Admin login successful!";
+
+    // Admin Dashboard will be connected in the next step.
+
+  } catch (error) {
+    message.style.color = "red";
+
+    if (error.code === "auth/invalid-credential") {
+      message.textContent = "Incorrect email or password.";
+    } else if (error.code === "auth/too-many-requests") {
+      message.textContent = "Too many attempts. Please try later.";
+    } else {
+      message.textContent = error.message || "Login failed.";
+    }
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
