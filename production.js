@@ -2385,3 +2385,71 @@ languageObserver.observe(document.body, {
 });
 
 /* END FOUR LANGUAGE SYSTEM */
+
+/* ===== DAILY PRODUCTION PRINT & WHATSAPP ===== */
+
+window.printProductionRecord = function(id) {
+  const r = allRecords.find(x => x.id === id);
+  if (!r) return alert("Record not found");
+
+  const html = `
+    <html>
+    <head>
+      <title>HEER GEMS Production Report</title>
+      <style>
+        body{font-family:Arial;padding:25px;color:#222}
+        h2{text-align:center;color:#9b752d}
+        p{text-align:center}
+        table{width:100%;border-collapse:collapse;margin-top:25px}
+        td,th{border:1px solid #999;padding:12px;text-align:left}
+        th{background:#f1f1f1}
+        .footer{text-align:center;margin-top:35px}
+        @page{size:A4 portrait;margin:15mm}
+      </style>
+    </head>
+    <body>
+      <h2>💎 HEER GEMS</h2>
+      <p>Daily Production Report</p>
+      <table>
+        <tr><th>Date</th><td>${esc(r.date)}</td></tr>
+        <tr><th>Department</th><td>${esc(r.department)}</td></tr>
+        <tr><th>Karigar</th><td>${num(r.karigar)}</td></tr>
+        <tr><th>Production</th><td>${num(r.production)}</td></tr>
+        <tr><th>Repairing</th><td>${num(r.ripening)}</td></tr>
+        <tr><th>Cancel</th><td>${num(r.cancel)}</td></tr>
+        <tr><th>Remarks</th><td>${esc(r.remarks || "")}</td></tr>
+      </table>
+      <div class="footer">HEER GEMS Production Management</div>
+      <script>
+        window.onload=function(){window.print();}
+      <\/script>
+    </body>
+    </html>`;
+
+  const w = window.open("", "_blank");
+  if (!w) return alert("Please allow pop-ups to print");
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+};
+
+window.shareProductionRecordWhatsApp = function(id) {
+  const r = allRecords.find(x => x.id === id);
+  if (!r) return alert("Record not found");
+
+  const message =
+`💎 HEER GEMS - Daily Production Report
+
+📅 Date: ${r.date}
+🏭 Department: ${r.department}
+👷 Karigar: ${num(r.karigar)}
+💎 Production: ${num(r.production)}
+🔧 Repairing: ${num(r.ripening)}
+❌ Cancel: ${num(r.cancel)}
+📝 Remarks: ${r.remarks || "-"}
+
+HEER GEMS Production Management`;
+
+  const url = "https://wa.me/?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+};
