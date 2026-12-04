@@ -43,18 +43,68 @@ tr:nth-child(even){background:#f8f9fb}
 .muted{color:#7a8493;font-size:13px}
 footer{text-align:center;color:#8993a3;padding:25px;font-size:12px}
 .hidden{display:none!important}
+
+/* OFFICE REPORT */
+.report-heading{text-align:center;margin-bottom:14px}
+.report-heading h1{font-size:25px;color:#172b45;margin-bottom:5px}
+.report-heading h2{font-size:19px;margin-bottom:5px}
+.report-meta{display:flex;justify-content:space-between;margin:15px 0;font-weight:bold}
+.report-table{min-width:0;width:100%;border-collapse:collapse}
+.report-table th,.report-table td{
+ border:1px solid #555;
+ padding:12px 9px;
+ text-align:center;
+ font-size:13px;
+}
+.report-table th{background:#172b45!important;color:white!important}
+.report-table .dept{text-align:left;font-weight:bold}
+.report-table .total-row{font-weight:bold;background:#e9edf4!important}
+.report-signatures{
+ display:grid;grid-template-columns:1fr 1fr;gap:60px;
+ margin-top:55px;text-align:center;
+}
+.report-signatures div{border-top:1px solid #333;padding-top:8px}
+
 @media(max-width:550px){
  .grid{grid-template-columns:1fr}
  .cards{grid-template-columns:1fr 1fr}
  header{padding:13px}
  .container{width:95%}
+ .tabs button{flex:1}
 }
+
+/* PRINT SETTINGS */
+@page{
+ size:A4 landscape;
+ margin:10mm;
+}
+
 @media print{
- header,.no-print,.actions,.tabs,footer{display:none!important}
- body{background:white}
- .container{width:100%;margin:0}
- .panel{box-shadow:none;border:0}
- table{min-width:0;font-size:11px}
+ body{background:white!important;color:black!important}
+ header,.no-print,footer,#message{display:none!important}
+ body.print-report .container>*:not(#officeReport){display:none!important}
+ body.print-report #officeReport{display:block!important}
+ body.print-book .container>*:not(#bookSection){display:none!important}
+ body.print-book #bookSection{display:block!important}
+ .container{width:100%;max-width:none;margin:0;padding:0}
+ .panel{box-shadow:none;border:0;padding:0;margin:0}
+ .report-heading h1{font-size:23px}
+ .report-heading h2{font-size:18px}
+ .report-table{width:100%;min-width:0}
+ .report-table th,.report-table td{
+  padding:10px 8px;font-size:12px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+ }
+ .report-table th{
+  background:#172b45!important;color:white!important;
+ }
+ .report-table .total-row{
+  background:#e9edf4!important;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+ }
+ .report-signatures{margin-top:45px}
+ #bookSection table{min-width:0;width:100%}
+ #bookSection th,#bookSection td{font-size:11px;padding:8px}
 }
 </style>
 </head>
@@ -62,355 +112,488 @@ footer{text-align:center;color:#8993a3;padding:25px;font-size:12px}
 <body>
 
 <header>
-  <div class="logo">💎 HEER GEMS</div>
-  <select id="language" class="no-print">
-    <option value="en">English</option>
-    <option value="hi">हिन्दी</option>
-    <option value="gu">ગુજરાતી</option>
-  </select>
+ <div class="logo">💎 HEER GEMS</div>
+ <select id="language" class="no-print">
+  <option value="en">English</option>
+  <option value="hi">हिन्दी</option>
+  <option value="gu">ગુજરાતી</option>
+ </select>
 </header>
 
 <main class="container">
 
-  <div class="topbar">
-    <div>
-      <h2 id="pageTitle">Production Management</h2>
-      <p class="muted" id="adminLabel">Admin Office Panel</p>
-    </div>
-    <button class="secondary no-print" id="backBtn">← Dashboard</button>
+ <div class="topbar">
+  <div>
+   <h2 id="pageTitle">Production Management</h2>
+   <p class="muted" id="adminLabel">Admin Office Panel</p>
+  </div>
+  <button class="secondary no-print" id="backBtn">← Dashboard</button>
+ </div>
+
+ <div class="tabs no-print">
+  <button class="active" id="entryTab">Daily Entry</button>
+  <button class="secondary" id="bookTab">Monthly Notebook</button>
+  <button class="secondary" id="reportTab">Office Report</button>
+  <button class="secondary" id="trashTab">Recycle Bin</button>
+ </div>
+
+ <p id="message"></p>
+
+ <!-- DAILY ENTRY -->
+ <section id="entrySection" class="panel">
+  <h2 id="entryHeading">Daily Production Entry</h2>
+
+  <label id="departmentLabel">Department</label>
+  <select id="department"></select>
+
+  <div class="grid">
+   <div>
+    <label id="dateLabel">Date</label>
+    <input type="date" id="entryDate">
+   </div>
+   <div>
+    <label id="workerLabel">Number of Artisans</label>
+    <input type="number" id="workers" min="0" step="1" placeholder="0">
+   </div>
+   <div>
+    <label id="productionLabel">Total Production (Pieces)</label>
+    <input type="number" id="production" min="0" step="1" placeholder="0">
+   </div>
+   <div>
+    <label id="repairLabel">Repair Pieces</label>
+    <input type="number" id="repair" min="0" step="1" placeholder="0">
+   </div>
   </div>
 
-  <div class="tabs no-print">
-    <button class="active" id="entryTab">Daily Entry</button>
-    <button class="secondary" id="bookTab">Monthly Notebook</button>
-    <button class="secondary" id="trashTab">Recycle Bin</button>
+  <div class="actions">
+   <button class="gold" id="saveBtn">Save Entry</button>
+   <button class="secondary" id="clearBtn">Clear</button>
+  </div>
+  <p class="muted" id="entryNote">
+   One entry per department per date. Repair is recorded separately.
+  </p>
+ </section>
+
+ <!-- MONTHLY NOTEBOOK -->
+ <section id="bookSection" class="panel hidden">
+  <h2 id="bookHeading">Monthly Notebook</h2>
+
+  <label id="bookDepartmentLabel">Select Department</label>
+  <select id="bookDepartment"></select>
+
+  <p id="monthName" style="margin-top:15px;font-weight:bold"></p>
+
+  <div class="cards">
+   <div class="stat">
+    <small id="totalProductionLabel">Total Production</small>
+    <strong id="totalProduction">0</strong>
+   </div>
+   <div class="stat">
+    <small id="totalRepairLabel">Total Repair</small>
+    <strong id="totalRepair">0</strong>
+   </div>
+   <div class="stat">
+    <small id="totalWorkersLabel">Artisan Count Total</small>
+    <strong id="totalWorkers">0</strong>
+   </div>
   </div>
 
-  <p id="message"></p>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th id="thDate">Date</th>
+      <th id="thProduction">Production</th>
+      <th id="thRepair">Repair</th>
+      <th id="thWorkers">Artisans</th>
+      <th class="no-print" id="thAction">Action</th>
+     </tr>
+    </thead>
+    <tbody id="bookRows"></tbody>
+   </table>
+  </div>
 
-  <!-- DAILY ENTRY -->
-  <section id="entrySection" class="panel">
+  <div class="actions no-print">
+   <button class="primary" id="printBtn">Print Notebook</button>
+   <button class="gold" id="whatsappBtn">WhatsApp Share</button>
+  </div>
+ </section>
 
-    <h2 id="entryHeading">Daily Production Entry</h2>
+ <!-- DAILY OFFICE REPORT -->
+ <section id="officeReport" class="panel hidden">
 
-    <label id="departmentLabel">Department</label>
-    <select id="department">
-      <option value="talia1">Talia-1</option>
-      <option value="talia2">Talia-2</option>
-      <option value="pel1">Pel-1</option>
-      <option value="pel2">Pel-2</option>
-      <option value="mathal1">Mathal-1</option>
-      <option value="mathal2">Mathal-2</option>
-      <option value="russian2">Russian-2</option>
-      <option value="table1">Table-1</option>
-    </select>
+  <div class="no-print">
+   <h2 id="reportSettingsHeading">Daily Office Report</h2>
+   <label id="reportDateLabel">Select Report Date</label>
+   <input type="date" id="reportDate">
 
-    <div class="grid">
-      <div>
-        <label id="dateLabel">Date</label>
-        <input type="date" id="entryDate">
-      </div>
-      <div>
-        <label id="workerLabel">Number of Artisans</label>
-        <input type="number" id="workers" min="0" step="1" placeholder="0">
-      </div>
-      <div>
-        <label id="productionLabel">Total Production (Pieces)</label>
-        <input type="number" id="production" min="0" step="1" placeholder="0">
-      </div>
-      <div>
-        <label id="repairLabel">Repair Pieces</label>
-        <input type="number" id="repair" min="0" step="1" placeholder="0">
-      </div>
-    </div>
+   <div class="actions">
+    <button class="primary" id="showReportBtn">Show Report</button>
+    <button class="gold" id="printReportBtn">Print A4 Report</button>
+    <button class="secondary" id="reportWhatsAppBtn">WhatsApp Share</button>
+   </div>
+  </div>
 
-    <div class="actions">
-      <button class="gold" id="saveBtn">Save Entry</button>
-      <button class="secondary" id="clearBtn">Clear</button>
-    </div>
+  <div id="reportContent" style="margin-top:20px">
+   <div class="report-heading">
+    <h1>💎 HEER GEMS</h1>
+    <h2 id="reportMainTitle">DAILY PRODUCTION REPORT</h2>
+    <p id="reportOfficeCopy">OFFICE COPY</p>
+   </div>
 
-    <p class="muted" id="entryNote">
-      One entry per department per date. Repair is recorded separately.
-    </p>
-  </section>
+   <div class="report-meta">
+    <span><span id="reportDateText">Date:</span> <span id="printedDate"></span></span>
+    <span id="reportShift">Full Day</span>
+   </div>
 
-  <!-- MONTHLY NOTEBOOK -->
-  <section id="bookSection" class="panel hidden">
+   <table class="report-table">
+    <thead>
+     <tr>
+      <th id="reportDeptHead">Department</th>
+      <th id="reportWorkersHead">Artisans</th>
+      <th id="reportProductionHead">Production (Pieces)</th>
+      <th id="reportRepairHead">Repair Pieces</th>
+     </tr>
+    </thead>
+    <tbody id="reportRows"></tbody>
+    <tfoot>
+     <tr class="total-row">
+      <td id="reportTotalText">TOTAL</td>
+      <td id="reportTotalWorkers">0</td>
+      <td id="reportTotalProduction">0</td>
+      <td id="reportTotalRepair">0</td>
+     </tr>
+    </tfoot>
+   </table>
 
-    <h2 id="bookHeading">Monthly Notebook</h2>
+   <div class="report-signatures">
+    <div id="preparedText">Prepared By / Signature</div>
+    <div id="checkedText">Checked By / Signature</div>
+   </div>
 
-    <label id="bookDepartmentLabel">Select Department</label>
-    <select id="bookDepartment">
-      <option value="talia1">Talia-1</option>
-      <option value="talia2">Talia-2</option>
-      <option value="pel1">Pel-1</option>
-      <option value="pel2">Pel-2</option>
-      <option value="mathal1">Mathal-1</option>
-      <option value="mathal2">Mathal-2</option>
-      <option value="russian2">Russian-2</option>
-      <option value="table1">Table-1</option>
-    </select>
+   <p style="text-align:center;font-size:10px;margin-top:35px" id="reportFooter">
+    HEER GEMS - OFFICE RECORD
+   </p>
+  </div>
+ </section>
 
-    <p id="monthName" style="margin-top:15px;font-weight:bold"></p>
-
-    <div class="cards">
-      <div class="stat">
-        <small id="totalProductionLabel">Total Production</small>
-        <strong id="totalProduction">0</strong>
-      </div>
-      <div class="stat">
-        <small id="totalRepairLabel">Total Repair</small>
-        <strong id="totalRepair">0</strong>
-      </div>
-      <div class="stat">
-        <small id="totalWorkersLabel">Artisan Count Total</small>
-        <strong id="totalWorkers">0</strong>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th id="thDate">Date</th>
-            <th id="thProduction">Production</th>
-            <th id="thRepair">Repair</th>
-            <th id="thWorkers">Artisans</th>
-            <th class="no-print" id="thAction">Action</th>
-          </tr>
-        </thead>
-        <tbody id="bookRows"></tbody>
-      </table>
-    </div>
-
-    <div class="actions no-print">
-      <button class="primary" id="printBtn">Print Notebook</button>
-      <button class="gold" id="whatsappBtn">WhatsApp Share</button>
-    </div>
-  </section>
-
-  <!-- RECYCLE BIN -->
-  <section id="trashSection" class="panel hidden">
-    <h2 id="trashHeading">Recycle Bin</h2>
-    <p class="muted" id="trashNote">Deleted entries can be restored by Admin.</p>
-    <div class="table-wrap" style="margin-top:15px">
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Department</th>
-            <th>Production</th>
-            <th>Repair</th>
-            <th>Workers</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="trashRows"></tbody>
-      </table>
-    </div>
-  </section>
+ <!-- RECYCLE BIN -->
+ <section id="trashSection" class="panel hidden">
+  <h2 id="trashHeading">Recycle Bin</h2>
+  <p class="muted" id="trashNote">Deleted entries can be restored by Admin.</p>
+  <div class="table-wrap" style="margin-top:15px">
+   <table>
+    <thead>
+     <tr>
+      <th>Date</th><th>Department</th><th>Production</th>
+      <th>Repair</th><th>Workers</th><th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="trashRows"></tbody>
+   </table>
+  </div>
+ </section>
 
 </main>
 
 <footer>© 2026 HEER GEMS. All Rights Reserved.</footer>
 
 <script type="module">
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-  getAuth,
-  onAuthStateChanged,
-  signOut
+ getAuth,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-  getFirestore,
-  collection,
-  getDocs,
-  doc,
-  setDoc,
-  updateDoc,
-  deleteDoc
+ getFirestore,collection,getDocs,doc,setDoc,
+ updateDoc,deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
-  authDomain: "heer-gems-accounting.firebaseapp.com",
-  projectId: "heer-gems-accounting",
-  storageBucket: "heer-gems-accounting.firebasestorage.app",
-  messagingSenderId: "402585164284",
-  appId: "1:402585164284:web:f84b1f138f2a15ef2f7a79"
+const firebaseConfig={
+ apiKey:"AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+ authDomain:"heer-gems-accounting.firebaseapp.com",
+ projectId:"heer-gems-accounting",
+ storageBucket:"heer-gems-accounting.firebasestorage.app",
+ messagingSenderId:"402585164284",
+ appId:"1:402585164284:web:f84b1f138f2a15ef2f7a79"
 };
 
-const ADMIN_UID = "3IGaI1478fMUZS6pjEk54voJI5u2";
+const ADMIN_UID="3IGaI1478fMUZS6pjEk54voJI5u2";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const departments = {
-  talia1:"Talia-1",
-  talia2:"Talia-2",
-  pel1:"Pel-1",
-  pel2:"Pel-2",
-  mathal1:"Mathal-1",
-  mathal2:"Mathal-2",
-  russian2:"Russian-2",
-  table1:"Table-1"
+const $=id=>document.getElementById(id);
+
+/* Department names remain fixed in Odia */
+const departments={
+ talia1:"ତଳିଆ-1",
+ talia2:"ତଳିଆ-2",
+ pel1:"ପେଲ-1",
+ pel2:"ପେଲ-2",
+ mathal1:"ମଥାଳ-1",
+ mathal2:"ମଥାଳ-2",
+ russian2:"Russian-2",
+ table1:"ଟେବୁଲ-1"
 };
 
-let allEntries = [];
-let editingId = null;
-let currentLanguage = "en";
-let authorized = false;
+const departmentKeys=Object.keys(departments);
 
-const $ = id => document.getElementById(id);
+let allEntries=[];
+let editingId=null;
+let currentLanguage="en";
+let authorized=false;
 
 function todayISO(){
-  const now = new Date();
-  const local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
-  return local.toISOString().slice(0,10);
+ const now=new Date();
+ const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+ return local.toISOString().slice(0,10);
 }
 
 function currentMonth(){
-  return todayISO().slice(0,7);
-}
-
-function showMessage(text, color="green"){
-  $("message").style.color = color;
-  $("message").textContent = text;
+ return todayISO().slice(0,7);
 }
 
 function entryId(department,date){
-  return department + "_" + date;
+ return department+"_"+date;
 }
 
-const translations = {
+function showMessage(message,color="green"){
+ $("message").style.color=color;
+ $("message").textContent=message;
+}
+
+function number(value){
+ return Number(value||0).toLocaleString(
+  currentLanguage==="en"?"en-IN":
+  currentLanguage==="hi"?"hi-IN":"gu-IN"
+ );
+}
+
+function displayDate(date){
+ if(!date)return "";
+ return date.split("-").reverse().join("/");
+}
+
+/* Language text */
+const translations={
  en:{
   title:"Production Management",admin:"Admin Office Panel",
-  entry:"Daily Entry",book:"Monthly Notebook",trash:"Recycle Bin",
-  entryHeading:"Daily Production Entry",department:"Department",
-  date:"Date",workers:"Number of Artisans",production:"Total Production (Pieces)",
-  repair:"Repair Pieces",save:"Save Entry",update:"Update Entry",
-  clear:"Clear",note:"One entry per department per date. Repair is recorded separately.",
+  entry:"Daily Entry",book:"Monthly Notebook",report:"Office Report",
+  trash:"Recycle Bin",entryHeading:"Daily Production Entry",
+  department:"Department",date:"Date",workers:"Number of Artisans",
+  production:"Total Production (Pieces)",repair:"Repair Pieces",
+  save:"Save Entry",update:"Update Entry",clear:"Clear",
+  note:"One entry per department per date. Repair is recorded separately.",
   bookHeading:"Monthly Notebook",bookDepartment:"Select Department",
   totalProduction:"Total Production",totalRepair:"Total Repair",
-  totalWorkers:"Artisan Count Total",action:"Action",print:"Print Notebook",
-  whatsapp:"WhatsApp Share",restore:"Restore",permanent:"Permanent Delete",
+  totalWorkers:"Artisan Count Total",action:"Action",
+  print:"Print Notebook",whatsapp:"WhatsApp Share",
+  restore:"Restore",permanent:"Permanent Delete",
   edit:"Edit",delete:"Delete",saved:"Entry saved successfully.",
   updated:"Entry updated successfully.",deleted:"Entry moved to Recycle Bin.",
   restored:"Entry restored.",confirmDelete:"Move this entry to Recycle Bin?",
   confirmPermanent:"Permanently delete this entry? This cannot be undone.",
   duplicate:"An entry already exists for this department and date. Please edit it instead.",
   error:"Something went wrong. Please try again.",
-  noEntries:"No entries found for this month.",back:"← Dashboard",
-  trashNote:"Deleted entries can be restored by Admin.",
-  access:"Admin access required."
+  noEntries:"No entries found for this month.",
+  back:"← Dashboard",trashNote:"Deleted entries can be restored by Admin.",
+  access:"Admin access required.",
+  reportHeading:"Daily Office Report",reportDate:"Select Report Date",
+  showReport:"Show Report",printReport:"Print A4 Report",
+  reportTitle:"DAILY PRODUCTION REPORT",officeCopy:"OFFICE COPY",
+  shift:"Full Day",reportDateText:"Date:",
+  reportDept:"Department",reportWorkers:"Artisans",
+  reportProduction:"Production (Pieces)",reportRepair:"Repair Pieces",
+  reportTotal:"TOTAL",prepared:"Prepared By / Signature",
+  checked:"Checked By / Signature",reportFooter:"HEER GEMS - OFFICE RECORD",
+  noReport:"No entries for this date. Zero values are shown.",
+  dashboard:"← Dashboard"
  },
  hi:{
   title:"उत्पादन प्रबंधन",admin:"एडमिन ऑफिस पैनल",
-  entry:"दैनिक एंट्री",book:"मासिक रजिस्टर",trash:"रीसायकल बिन",
-  entryHeading:"दैनिक उत्पादन एंट्री",department:"विभाग",
-  date:"तारीख",workers:"कारीगरों की संख्या",production:"कुल उत्पादन (पीस)",
-  repair:"रिपेयर पीस",save:"एंट्री सेव करें",update:"अपडेट करें",
-  clear:"साफ करें",note:"प्रति विभाग और तारीख केवल एक एंट्री। रिपेयर अलग दर्ज होगा।",
+  entry:"दैनिक एंट्री",book:"मासिक रजिस्टर",report:"ऑफिस रिपोर्ट",
+  trash:"रीसायकल बिन",entryHeading:"दैनिक उत्पादन एंट्री",
+  department:"विभाग",date:"तारीख",workers:"कारीगरों की संख्या",
+  production:"कुल उत्पादन (पीस)",repair:"रिपेयर पीस",
+  save:"एंट्री सेव करें",update:"अपडेट करें",clear:"साफ करें",
+  note:"प्रति विभाग और तारीख केवल एक एंट्री। रिपेयर अलग दर्ज होगा।",
   bookHeading:"मासिक रजिस्टर",bookDepartment:"विभाग चुनें",
   totalProduction:"कुल उत्पादन",totalRepair:"कुल रिपेयर",
-  totalWorkers:"कारीगर संख्या का योग",action:"कार्य",print:"रजिस्टर प्रिंट करें",
-  whatsapp:"WhatsApp शेयर",restore:"वापस लाएं",permanent:"हमेशा के लिए हटाएं",
+  totalWorkers:"कारीगर संख्या का योग",action:"कार्य",
+  print:"रजिस्टर प्रिंट करें",whatsapp:"WhatsApp शेयर",
+  restore:"वापस लाएं",permanent:"हमेशा के लिए हटाएं",
   edit:"एडिट",delete:"डिलीट",saved:"एंट्री सेव हो गई।",
   updated:"एंट्री अपडेट हो गई।",deleted:"एंट्री रीसायकल बिन में भेजी गई।",
   restored:"एंट्री वापस आ गई।",confirmDelete:"इस एंट्री को रीसायकल बिन में भेजें?",
   confirmPermanent:"क्या इसे हमेशा के लिए हटाना चाहते हैं?",
   duplicate:"इस विभाग और तारीख की एंट्री पहले से मौजूद है।",
-  error:"कुछ गलत हुआ। फिर कोशिश करें।",noEntries:"इस महीने कोई एंट्री नहीं है।",
+  error:"कुछ गलत हुआ। फिर कोशिश करें।",
+  noEntries:"इस महीने कोई एंट्री नहीं है।",
   back:"← डैशबोर्ड",trashNote:"एडमिन डिलीट एंट्री वापस ला सकता है।",
-  access:"केवल एडमिन को अनुमति है।"
+  access:"केवल एडमिन को अनुमति है।",
+  reportHeading:"दैनिक ऑफिस रिपोर्ट",reportDate:"रिपोर्ट की तारीख चुनें",
+  showReport:"रिपोर्ट दिखाएं",printReport:"A4 रिपोर्ट प्रिंट करें",
+  reportTitle:"दैनिक उत्पादन रिपोर्ट",officeCopy:"ऑफिस कॉपी",
+  shift:"पूरा दिन",reportDateText:"तारीख:",
+  reportDept:"विभाग",reportWorkers:"कारीगर",
+  reportProduction:"उत्पादन (पीस)",reportRepair:"रिपेयर पीस",
+  reportTotal:"कुल",prepared:"तैयार करने वाले / हस्ताक्षर",
+  checked:"जांच करने वाले / हस्ताक्षर",
+  reportFooter:"HEER GEMS - ऑफिस रिकॉर्ड",
+  noReport:"इस तारीख की कोई एंट्री नहीं है। शून्य दिखाया गया है।",
+  dashboard:"← डैशबोर्ड"
  },
  gu:{
   title:"પ્રોડક્શન મેનેજમેન્ટ",admin:"એડમિન ઓફિસ પેનલ",
-  entry:"દૈનિક એન્ટ્રી",book:"માસિક નોટબુક",trash:"રીસાયકલ બિન",
-  entryHeading:"દૈનિક પ્રોડક્શન એન્ટ્રી",department:"વિભાગ",
-  date:"તારીખ",workers:"કારીગરોની સંખ્યા",production:"કુલ પ્રોડક્શન (પીસ)",
-  repair:"રિપેર પીસ",save:"એન્ટ્રી સેવ કરો",update:"અપડેટ કરો",
-  clear:"સાફ કરો",note:"દરેક વિભાગ અને તારીખ માટે એક જ એન્ટ્રી. રિપેર અલગ રહેશે.",
+  entry:"દૈનિક એન્ટ્રી",book:"માસિક નોટબુક",report:"ઓફિસ રિપોર્ટ",
+  trash:"રીસાયકલ બિન",entryHeading:"દૈનિક પ્રોડક્શન એન્ટ્રી",
+  department:"વિભાગ",date:"તારીખ",workers:"કારીગરોની સંખ્યા",
+  production:"કુલ પ્રોડક્શન (પીસ)",repair:"રિપેર પીસ",
+  save:"એન્ટ્રી સેવ કરો",update:"અપડેટ કરો",clear:"સાફ કરો",
+  note:"દરેક વિભાગ અને તારીખ માટે એક જ એન્ટ્રી. રિપેર અલગ રહેશે.",
   bookHeading:"માસિક નોટબુક",bookDepartment:"વિભાગ પસંદ કરો",
   totalProduction:"કુલ પ્રોડક્શન",totalRepair:"કુલ રિપેર",
-  totalWorkers:"કારીગરોની સંખ્યાનો સરવાળો",action:"કાર્ય",print:"નોટબુક પ્રિન્ટ કરો",
-  whatsapp:"WhatsApp શેર",restore:"રીસ્ટોર",permanent:"કાયમ માટે ડિલીટ",
+  totalWorkers:"કારીગરોની સંખ્યાનો સરવાળો",action:"કાર્ય",
+  print:"નોટબુક પ્રિન્ટ કરો",whatsapp:"WhatsApp શેર",
+  restore:"રીસ્ટોર",permanent:"કાયમ માટે ડિલીટ",
   edit:"એડિટ",delete:"ડિલીટ",saved:"એન્ટ્રી સેવ થઈ ગઈ.",
   updated:"એન્ટ્રી અપડેટ થઈ ગઈ.",deleted:"એન્ટ્રી રીસાયકલ બિનમાં ગઈ.",
   restored:"એન્ટ્રી રીસ્ટોર થઈ ગઈ.",confirmDelete:"આ એન્ટ્રી રીસાયકલ બિનમાં મોકલવી?",
   confirmPermanent:"આ એન્ટ્રી કાયમ માટે ડિલીટ કરવી?",
   duplicate:"આ વિભાગ અને તારીખની એન્ટ્રી પહેલેથી છે.",
   error:"કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.",
-  noEntries:"આ મહિને કોઈ એન્ટ્રી નથી.",back:"← ડેશબોર્ડ",
-  trashNote:"એડમિન ડિલીટ થયેલી એન્ટ્રી રીસ્ટોર કરી શકે છે.",
-  access:"ફક્ત એડમિનને મંજૂરી છે."
+  noEntries:"આ મહિને કોઈ એન્ટ્રી નથી.",
+  back:"← ડેશબોર્ડ",trashNote:"એડમિન ડિલીટ થયેલી એન્ટ્રી રીસ્ટોર કરી શકે છે.",
+  access:"ફક્ત એડમિનને મંજૂરી છે.",
+  reportHeading:"દૈનિક ઓફિસ રિપોર્ટ",reportDate:"રિપોર્ટની તારીખ પસંદ કરો",
+  showReport:"રિપોર્ટ બતાવો",printReport:"A4 રિપોર્ટ પ્રિન્ટ કરો",
+  reportTitle:"દૈનિક પ્રોડક્શન રિપોર્ટ",officeCopy:"ઓફિસ કોપી",
+  shift:"આખો દિવસ",reportDateText:"તારીખ:",
+  reportDept:"વિભાગ",reportWorkers:"કારીગરો",
+  reportProduction:"પ્રોડક્શન (પીસ)",reportRepair:"રિપેર પીસ",
+  reportTotal:"કુલ",prepared:"તૈયાર કરનાર / સહી",
+  checked:"ચકાસનાર / સહી",
+  reportFooter:"HEER GEMS - ઓફિસ રેકોર્ડ",
+  noReport:"આ તારીખે કોઈ એન્ટ્રી નથી. શૂન્ય બતાવ્યું છે.",
+  dashboard:"← ડેશબોર્ડ"
  }
 };
 
 function t(key){
- return translations[currentLanguage][key] || translations.en[key] || key;
+ return translations[currentLanguage][key]||
+        translations.en[key]||key;
 }
 
-function setLanguage(lang){
- currentLanguage = lang;
- document.documentElement.lang = lang;
+/* Fixed department list in both forms */
+function fillDepartmentSelect(id){
+ $(id).innerHTML=departmentKeys.map(key=>
+  `<option value="${key}">${departments[key]}</option>`
+ ).join("");
+}
 
- const map = {
-  pageTitle:"title",adminLabel:"adminLabel",
-  entryTab:"entry",bookTab:"book",trashTab:"trash",
-  entryHeading:"entryHeading",departmentLabel:"department",
-  dateLabel:"date",workerLabel:"workers",productionLabel:"production",
+fillDepartmentSelect("department");
+fillDepartmentSelect("bookDepartment");
+
+function setLanguage(lang){
+ currentLanguage=lang;
+ document.documentElement.lang=lang;
+
+ const map={
+  pageTitle:"title",adminLabel:"admin",
+  entryTab:"entry",bookTab:"book",reportTab:"report",
+  trashTab:"trash",entryHeading:"entryHeading",
+  departmentLabel:"department",dateLabel:"date",
+  workerLabel:"workers",productionLabel:"production",
   repairLabel:"repair",bookHeading:"bookHeading",
-  bookDepartmentLabel:"bookDepartment",totalProductionLabel:"totalProduction",
+  bookDepartmentLabel:"bookDepartment",
+  totalProductionLabel:"totalProduction",
   totalRepairLabel:"totalRepair",totalWorkersLabel:"totalWorkers",
   thDate:"date",thProduction:"production",thRepair:"repair",
-  thWorkers:"workers",thAction:"action",saveBtn:"save",
-  clearBtn:"clear",entryNote:"note",printBtn:"print",
-  whatsappBtn:"whatsapp",backBtn:"back",trashHeading:"trash",
-  trashNote:"trashNote"
+  thWorkers:"workers",thAction:"action",
+  clearBtn:"clear",entryNote:"note",
+  printBtn:"print",whatsappBtn:"whatsapp",
+  backBtn:"back",trashHeading:"trash",
+  trashNote:"trashNote",
+  reportSettingsHeading:"reportHeading",
+  reportDateLabel:"reportDate",
+  showReportBtn:"showReport",
+  printReportBtn:"printReport",
+  reportWhatsAppBtn:"whatsapp",
+  reportMainTitle:"reportTitle",
+  reportOfficeCopy:"officeCopy",
+  reportDateText:"reportDateText",
+  reportDeptHead:"reportDept",
+  reportWorkersHead:"reportWorkers",
+  reportProductionHead:"reportProduction",
+  reportRepairHead:"reportRepair",
+  reportTotalText:"reportTotal",
+  preparedText:"prepared",
+  checkedText:"checked",
+  reportFooter:"reportFooter"
  };
 
  for(const [id,key] of Object.entries(map)){
-  if($(id)) $(id).textContent = t(key);
+  if($(id))$(id).textContent=t(key);
  }
- $("saveBtn").textContent = editingId ? t("update") : t("save");
+
+ $("reportShift").textContent=t("shift");
+ $("saveBtn").textContent=editingId?t("update"):t("save");
+
  renderBook();
  renderTrash();
+ renderDailyReport();
 }
 
 $("language").addEventListener("change",e=>setLanguage(e.target.value));
 
 function showSection(name){
- $("entrySection").classList.toggle("hidden",name!=="entry");
- $("bookSection").classList.toggle("hidden",name!=="book");
- $("trashSection").classList.toggle("hidden",name!=="trash");
+ const sections={
+  entry:"entrySection",
+  book:"bookSection",
+  report:"officeReport",
+  trash:"trashSection"
+ };
 
- ["entryTab","bookTab","trashTab"].forEach(id=>{
-  $(id).className = "secondary";
+ Object.entries(sections).forEach(([key,id])=>{
+  $(id).classList.toggle("hidden",key!==name);
  });
- const active = name==="entry"?"entryTab":name==="book"?"bookTab":"trashTab";
- $(active).className = "active";
- if(name==="book") renderBook();
- if(name==="trash") renderTrash();
+
+ ["entryTab","bookTab","reportTab","trashTab"].forEach(id=>{
+  $(id).className="secondary";
+ });
+
+ const tab={
+  entry:"entryTab",book:"bookTab",
+  report:"reportTab",trash:"trashTab"
+ }[name];
+
+ $(tab).className="active";
+
+ if(name==="book")renderBook();
+ if(name==="report")renderDailyReport();
+ if(name==="trash")renderTrash();
 }
 
 $("entryTab").onclick=()=>showSection("entry");
 $("bookTab").onclick=()=>showSection("book");
+$("reportTab").onclick=()=>showSection("report");
 $("trashTab").onclick=()=>showSection("trash");
 $("backBtn").onclick=()=>location.href="dashboard.html";
 
 async function loadEntries(){
- const snap = await getDocs(collection(db,"productionEntries"));
- allEntries = snap.docs.map(d=>({id:d.id,...d.data()}));
+ const snap=await getDocs(collection(db,"productionEntries"));
+ allEntries=snap.docs.map(d=>({id:d.id,...d.data()}));
  renderBook();
  renderTrash();
+ renderDailyReport();
 }
 
+/* ENTRY FORM */
 function clearForm(){
  editingId=null;
  $("entryDate").value=todayISO();
@@ -423,7 +606,7 @@ function clearForm(){
 $("clearBtn").onclick=clearForm;
 
 $("saveBtn").onclick=async()=>{
- if(!authorized) return;
+ if(!authorized)return;
 
  const department=$("department").value;
  const date=$("entryDate").value;
@@ -431,15 +614,15 @@ $("saveBtn").onclick=async()=>{
  const production=Number($("production").value);
  const repair=Number($("repair").value);
 
- if(!date || $("workers").value==="" ||
-    $("production").value==="" || $("repair").value===""){
+ if(!date||$("workers").value===""||
+    $("production").value===""||$("repair").value===""){
   showMessage("Please fill all fields.","red");
   return;
  }
 
- if(workers<0 || production<0 || repair<0 ||
-    !Number.isInteger(workers) ||
-    !Number.isInteger(production) ||
+ if(workers<0||production<0||repair<0||
+    !Number.isInteger(workers)||
+    !Number.isInteger(production)||
     !Number.isInteger(repair)){
   showMessage("Enter valid whole numbers.","red");
   return;
@@ -448,13 +631,17 @@ $("saveBtn").onclick=async()=>{
  const id=entryId(department,date);
  const existing=allEntries.find(x=>x.id===id);
 
- if(!editingId && existing){
+ if(!editingId&&existing){
   showMessage(t("duplicate"),"red");
   return;
  }
 
- const oldEntry=editingId;
- const targetId=oldEntry || id;
+ if(editingId&&id!==editingId&&allEntries.some(x=>x.id===id)){
+  showMessage(t("duplicate"),"red");
+  return;
+ }
+
+ const targetId=editingId||id;
 
  const data={
   department,
@@ -470,7 +657,7 @@ $("saveBtn").onclick=async()=>{
  try{
   $("saveBtn").disabled=true;
   await setDoc(doc(db,"productionEntries",targetId),data,{merge:true});
-  showMessage(oldEntry?t("updated"):t("saved"));
+  showMessage(editingId?t("updated"):t("saved"));
   clearForm();
   await loadEntries();
  }catch(error){
@@ -481,38 +668,42 @@ $("saveBtn").onclick=async()=>{
  }
 };
 
+/* MONTHLY NOTEBOOK */
 function renderBook(){
- if(!authorized) return;
+ if(!authorized)return;
 
  const department=$("bookDepartment").value;
  const month=currentMonth();
 
  $("monthName").textContent=new Date(month+"-01").toLocaleDateString(
-  currentLanguage==="en"?"en-IN":currentLanguage==="hi"?"hi-IN":"gu-IN",
+  currentLanguage==="en"?"en-IN":
+  currentLanguage==="hi"?"hi-IN":"gu-IN",
   {month:"long",year:"numeric"}
  );
 
- const rows=allEntries
-  .filter(x=>x.department===department && x.date.startsWith(month) && !x.deleted)
-  .sort((a,b)=>a.date.localeCompare(b.date));
+ const rows=allEntries.filter(x=>
+  x.department===department&&
+  x.date.startsWith(month)&&!x.deleted
+ ).sort((a,b)=>a.date.localeCompare(b.date));
 
  const sum=key=>rows.reduce((n,x)=>n+Number(x[key]||0),0);
- $("totalProduction").textContent=sum("production").toLocaleString();
- $("totalRepair").textContent=sum("repair").toLocaleString();
- $("totalWorkers").textContent=sum("workers").toLocaleString();
+
+ $("totalProduction").textContent=number(sum("production"));
+ $("totalRepair").textContent=number(sum("repair"));
+ $("totalWorkers").textContent=number(sum("workers"));
 
  $("bookRows").innerHTML=rows.length?rows.map(x=>`
   <tr>
-   <td>${x.date.split("-").reverse().join("/")}</td>
-   <td>${Number(x.production).toLocaleString()}</td>
-   <td>${Number(x.repair).toLocaleString()}</td>
-   <td>${Number(x.workers).toLocaleString()}</td>
+   <td>${displayDate(x.date)}</td>
+   <td>${number(x.production)}</td>
+   <td>${number(x.repair)}</td>
+   <td>${number(x.workers)}</td>
    <td class="no-print">
     <button class="smallbtn secondary" data-edit="${x.id}">${t("edit")}</button>
     <button class="smallbtn danger" data-delete="${x.id}">${t("delete")}</button>
    </td>
-  </tr>`).join("") :
-  `<tr><td colspan="5">${t("noEntries")}</td></tr>`;
+  </tr>
+ `).join(""):`<tr><td colspan="5">${t("noEntries")}</td></tr>`;
 
  $("bookRows").querySelectorAll("[data-edit]").forEach(btn=>{
   btn.onclick=()=>editEntry(btn.dataset.edit);
@@ -526,7 +717,7 @@ $("bookDepartment").onchange=renderBook;
 
 function editEntry(id){
  const x=allEntries.find(e=>e.id===id);
- if(!x || x.deleted) return;
+ if(!x||x.deleted)return;
 
  editingId=id;
  $("department").value=x.department;
@@ -535,16 +726,17 @@ function editEntry(id){
  $("production").value=x.production;
  $("repair").value=x.repair;
  $("saveBtn").textContent=t("update");
+
  showSection("entry");
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function moveToTrash(id){
- if(!confirm(t("confirmDelete"))) return;
+ if(!confirm(t("confirmDelete")))return;
+
  try{
   await updateDoc(doc(db,"productionEntries",id),{
-   deleted:true,
-   deletedAt:new Date().toISOString()
+   deleted:true,deletedAt:new Date().toISOString()
   });
   showMessage(t("deleted"));
   await loadEntries();
@@ -553,27 +745,141 @@ async function moveToTrash(id){
  }
 }
 
+/* DAILY OFFICE REPORT */
+function renderDailyReport(){
+ if(!authorized)return;
+
+ const date=$("reportDate").value||todayISO();
+ $("printedDate").textContent=displayDate(date);
+
+ const rows=departmentKeys.map(key=>{
+  const record=allEntries.find(x=>
+   x.department===key&&x.date===date&&!x.deleted
+  );
+
+  return {
+   department:key,
+   workers:record?Number(record.workers||0):0,
+   production:record?Number(record.production||0):0,
+   repair:record?Number(record.repair||0):0
+  };
+ });
+
+ const total=field=>rows.reduce((sum,x)=>sum+x[field],0);
+
+ $("reportRows").innerHTML=rows.map(x=>`
+  <tr>
+   <td class="dept">${departments[x.department]}</td>
+   <td>${number(x.workers)}</td>
+   <td>${number(x.production)}</td>
+   <td>${number(x.repair)}</td>
+  </tr>
+ `).join("");
+
+ $("reportTotalWorkers").textContent=number(total("workers"));
+ $("reportTotalProduction").textContent=number(total("production"));
+ $("reportTotalRepair").textContent=number(total("repair"));
+
+ const hasEntries=allEntries.some(x=>x.date===date&&!x.deleted);
+ $("reportNotice").textContent=hasEntries?"":t("noReport");
+}
+
+$("reportDate").addEventListener("change",renderDailyReport);
+$("showReportBtn").onclick=renderDailyReport;
+
+/* PRINT */
+function printPage(type){
+ if(type==="report")renderDailyReport();
+
+ document.body.classList.remove("print-book","print-report");
+ document.body.classList.add(type==="report"?"print-report":"print-book");
+
+ window.print();
+}
+
+window.addEventListener("afterprint",()=>{
+ document.body.classList.remove("print-book","print-report");
+});
+
+$("printBtn").onclick=()=>printPage("book");
+$("printReportBtn").onclick=()=>printPage("report");
+
+/* WHATSAPP */
+$("whatsappBtn").onclick=()=>{
+ const department=$("bookDepartment").value;
+ const month=currentMonth();
+
+ const rows=allEntries.filter(x=>
+  x.department===department&&x.date.startsWith(month)&&!x.deleted
+ ).sort((a,b)=>a.date.localeCompare(b.date));
+
+ const total=key=>rows.reduce((n,x)=>n+Number(x[key]||0),0);
+
+ let message=`HEER GEMS - ${departments[department]}\n`;
+ message+=`Monthly Production Report: ${month}\n\n`;
+
+ rows.forEach(x=>{
+  message+=`${x.date}: Production ${x.production}, Repair ${x.repair}, Artisans ${x.workers}\n`;
+ });
+
+ message+=`\nTotal Production: ${total("production")}`;
+ message+=`\nTotal Repair: ${total("repair")}`;
+ message+=`\nArtisan Count Total: ${total("workers")}`;
+
+ window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+};
+
+$("reportWhatsAppBtn").onclick=()=>{
+ renderDailyReport();
+
+ const date=$("reportDate").value;
+ const rows=departmentKeys.map(key=>{
+  const x=allEntries.find(e=>
+   e.department===key&&e.date===date&&!e.deleted
+  );
+  return {
+   name:departments[key],
+   workers:x?Number(x.workers||0):0,
+   production:x?Number(x.production||0):0,
+   repair:x?Number(x.repair||0):0
+  };
+ });
+
+ let message=`HEER GEMS\n${t("reportTitle")}\n${t("reportDateText")} ${displayDate(date)}\n\n`;
+
+ rows.forEach(x=>{
+  message+=`${x.name}: ${t("workers")} ${x.workers}, ${t("production")} ${x.production}, ${t("repair")} ${x.repair}\n`;
+ });
+
+ message+=`\n${t("reportTotal")}: ${t("production")} ${rows.reduce((a,x)=>a+x.production,0)}, ${t("repair")} ${rows.reduce((a,x)=>a+x.repair,0)}, ${t("workers")} ${rows.reduce((a,x)=>a+x.workers,0)}`;
+
+ window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+};
+
+/* RECYCLE BIN */
 function renderTrash(){
- if(!authorized) return;
+ if(!authorized)return;
+
  const rows=allEntries.filter(x=>x.deleted);
 
  $("trashRows").innerHTML=rows.length?rows.map(x=>`
- <tr>
-  <td>${x.date.split("-").reverse().join("/")}</td>
-  <td>${departments[x.department]||x.department}</td>
-  <td>${x.production}</td>
-  <td>${x.repair}</td>
-  <td>${x.workers}</td>
-  <td>
-   <button class="smallbtn gold" data-restore="${x.id}">${t("restore")}</button>
-   <button class="smallbtn danger" data-permanent="${x.id}">×</button>
-  </td>
- </tr>`).join("") :
- `<tr><td colspan="6">${t("noEntries")}</td></tr>`;
+  <tr>
+   <td>${displayDate(x.date)}</td>
+   <td>${departments[x.department]||x.department}</td>
+   <td>${number(x.production)}</td>
+   <td>${number(x.repair)}</td>
+   <td>${number(x.workers)}</td>
+   <td>
+    <button class="smallbtn gold" data-restore="${x.id}">${t("restore")}</button>
+    <button class="smallbtn danger" data-permanent="${x.id}">×</button>
+   </td>
+  </tr>
+ `).join(""):`<tr><td colspan="6">${t("noEntries")}</td></tr>`;
 
  $("trashRows").querySelectorAll("[data-restore]").forEach(btn=>{
   btn.onclick=()=>restoreEntry(btn.dataset.restore);
  });
+
  $("trashRows").querySelectorAll("[data-permanent]").forEach(btn=>{
   btn.onclick=()=>permanentDelete(btn.dataset.permanent);
  });
@@ -590,7 +896,8 @@ async function restoreEntry(id){
 }
 
 async function permanentDelete(id){
- if(!confirm(t("confirmPermanent"))) return;
+ if(!confirm(t("confirmPermanent")))return;
+
  try{
   await deleteDoc(doc(db,"productionEntries",id));
   await loadEntries();
@@ -599,33 +906,13 @@ async function permanentDelete(id){
  }
 }
 
-$("printBtn").onclick=()=>window.print();
-
-$("whatsappBtn").onclick=()=>{
- const department=$("bookDepartment").value;
- const month=currentMonth();
- const rows=allEntries.filter(x=>
-  x.department===department && x.date.startsWith(month) && !x.deleted
- ).sort((a,b)=>a.date.localeCompare(b.date));
-
- const total=key=>rows.reduce((n,x)=>n+Number(x[key]||0),0);
- let message=`HEER GEMS - ${departments[department]}\n`;
- message+=`Monthly Production Report: ${month}\n\n`;
- rows.forEach(x=>{
-  message+=`${x.date}: Production ${x.production}, Repair ${x.repair}, Artisans ${x.workers}\n`;
- });
- message+=`\nTotal Production: ${total("production")}`;
- message+=`\nTotal Repair: ${total("repair")}`;
- message+=`\nArtisan Count Total: ${total("workers")}`;
-
- window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
-};
-
+/* AUTHENTICATION */
 onAuthStateChanged(auth,async user=>{
  if(!user){
   location.replace("login.html");
   return;
  }
+
  if(user.uid!==ADMIN_UID){
   await signOut(auth);
   location.replace("login.html");
@@ -633,18 +920,19 @@ onAuthStateChanged(auth,async user=>{
  }
 
  authorized=true;
+
  $("entryDate").value=todayISO();
- $("monthName").textContent=currentMonth();
+ $("reportDate").value=todayISO();
 
  try{
   await loadEntries();
   setLanguage("en");
  }catch(error){
   console.error(error);
-  showMessage("Could not load production data. Check Firebase Firestore setup and security rules.","red");
+  showMessage("Could not load production data. Check Firestore Rules. "+error.message,"red");
  }
 });
-
 </script>
+
 </body>
 </html>
