@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>HEER GEMS - Company Job Work</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#17212f;font-family:Arial,sans-serif}
+header{background:#101827;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{color:#e8c56c;font-size:22px;font-weight:bold}
+select,input{width:100%;padding:12px;border:1px solid #d8deea;border-radius:8px;background:white;font-size:15px}
+header select{width:auto}
+.container{width:95%;max-width:1100px;margin:20px auto}
+.panel{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #17212f0d}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{padding:12px 15px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.gold{background:#e9c46a;color:#17212f}
+.primary{background:#172b45;color:white}
+.secondary{background:#e9edf4;color:#17212f}
+.danger{background:#c94b4b;color:white}
+.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tabs button,.actions button{flex:1}
+.active{background:#172b45;color:white}
+.hidden{display:none!important}
+.muted{color:#7a8493;font-size:13px;line-height:1.5}
+#message{margin:12px 0;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{background:#f2f5fa;padding:13px;border-radius:9px}
+.stat small{display:block;color:#687487;margin-bottom:7px}
+.stat strong{font-size:21px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}
+th,td{padding:9px;border:1px solid #ddd;text-align:center}
+th{background:#172b45;color:white}
+.report-page{background:white;padding:18px;margin:15px 0;border:1px solid #ddd}
+.report-page h1,.report-page h2,.report-page p{text-align:center}
+.report-page h1{font-size:24px;margin:4px}
+.report-page h2{font-size:18px;margin:8px}
+.report-meta{display:flex;justify-content:space-between;margin:14px 0;font-weight:bold;font-size:13px}
+.report-page table{min-width:0;width:100%;table-layout:fixed}
+.report-page th,.report-page td{font-size:12px;padding:7px 3px;border:1px solid #555}
+.total{font-weight:bold;background:#e9edf4}
+footer{text-align:center;color:#8993a3;padding:25px}
+@media(max-width:550px){
+ .grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .report-page{padding:10px}
+ .report-page th,.report-page td{font-size:10px;padding:5px 2px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">💎 HEER GEMS</div>
+ <select id="language">
+  <option value="en">English</option>
+  <option value="hi">हिन्दी</option>
+  <option value="gu">ગુજરાતી</option>
+ </select>
+</header>
+
+<main class="container">
+ <div class="top">
+  <div>
+   <h2 id="pageTitle">Company Job Work</h2>
+   <p class="muted" id="adminLabel">Admin Office Panel</p>
+  </div>
+  <button class="secondary" onclick="location.href='dashboard.html'">← Dashboard</button>
+ </div>
+
+ <div class="tabs">
+  <button id="entryTab" class="active">New Entry</button>
+  <button id="recordsTab" class="secondary">All Records</button>
+  <button id="reportTab" class="secondary">Reports</button>
+  <button id="trashTab" class="secondary">Recycle Bin</button>
+ </div>
+
+ <p id="message"></p>
+
+ <!-- ENTRY -->
+ <section id="entryPanel" class="panel">
+  <h2 id="entryTitle">Job Work Entry</h2>
+
+  <label id="dateLabel">Date</label>
+  <input type="date" id="date">
+
+  <label id="companyLabel">Company Name</label>
+  <input type="text" id="company" placeholder="Enter company name">
+
+  <label id="typeLabel">Transaction Type</label>
+  <select id="type">
+   <option value="give">Work Given</option>
+   <option value="take">Work Received</option>
+  </select>
+
+  <label id="departmentLabel">Department</label>
+  <select id="department">
+   <option value="talia">Talia</option>
+   <option value="pel">Pel</option>
+   <option value="mathal">Mathal</option>
+   <option value="russian">Russian</option>
+   <option value="table">Table</option>
+  </select>
+
+  <div class="grid">
+   <div>
+    <label id="piecesLabel">Pieces</label>
+    <input type="number" id="pieces" min="0" step="1" placeholder="0">
+   </div>
+   <div>
+    <label id="rateLabel">Rate Per Piece (₹)</label>
+    <input type="number" id="rate" min="0" step="0.01" placeholder="0.00">
+   </div>
+  </div>
+
+  <div class="stat" style="margin-top:15px">
+   <small id="amountLabel">Total Amount</small>
+   <strong id="totalAmount">₹0.00</strong>
+  </div>
+
+  <div class="actions">
+   <button class="gold" id="saveBtn">Save Entry</button>
+   <button class="secondary" id="clearBtn">Clear</button>
+  </div>
+  <p class="muted" id="entryNote">Total amount = Pieces × Rate per piece.</p>
+ </section>
+
+ <!-- RECORDS -->
+ <section id="recordsPanel" class="panel hidden">
+  <h2 id="recordsTitle">All Job Work Records</h2>
+  <label id="filterLabel">Filter by Company Name</label>
+  <input id="searchCompany" placeholder="Search company">
+  <div class="table-wrap" style="margin-top:14px">
+   <table>
+    <thead>
+     <tr>
+      <th id="rhDate">Date</th>
+      <th id="rhCompany">Company</th>
+      <th id="rhType">Type</th>
+      <th id="rhDept">Department</th>
+      <th id="rhPieces">Pieces</th>
+      <th id="rhRate">Rate</th>
+      <th id="rhAmount">Amount</th>
+      <th id="rhAction">Action</th>
+     </tr>
+    </thead>
+    <tbody id="recordRows"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <!-- REPORT -->
+ <section id="reportPanel" class="panel hidden">
+  <div class="no-print">
+   <h2 id="reportTitle">Job Work Report</h2>
+   <div class="grid">
+    <div>
+     <label id="fromLabel">From Date</label>
+     <input type="date" id="fromDate">
+    </div>
+    <div>
+     <label id="toLabel">To Date</label>
+     <input type="date" id="toDate">
+    </div>
+   </div>
+   <div class="actions">
+    <button class="primary" id="showBtn">Show Report</button>
+    <button class="gold" id="pngBtn">Save as Image (PNG)</button>
+   </div>
+   <p class="muted" id="reportNote">All selected dates will be saved together in one PNG image.</p>
+  </div>
+  <div id="reportContent"></div>
+ </section>
+
+ <!-- RECYCLE BIN -->
+ <section id="trashPanel" class="panel hidden">
+  <h2 id="trashTitle">Recycle Bin</h2>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Date</th><th>Company</th><th>Type</th><th>Department</th>
+      <th>Pieces</th><th>Amount</th><th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="trashRows"></tbody>
+   </table>
+  </div>
+ </section>
+</main>
+
+<footer>© 2026 HEER GEMS. All Rights Reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,doc,setDoc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const config={
+ apiKey:"AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+ authDomain:"heer-gems-accounting.firebaseapp.com",
+ projectId:"heer-gems-accounting",
+ storageBucket:"heer-gems-accounting.firebasestorage.app",
+ messagingSenderId:"402585164284",
+ appId:"1:402585164284:web:f84b1f138f2a15ef2f7a79"
+};
+const ADMIN_UID="3IGaI1478fMUZS6pjEk54voJI5u2";
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+
+const departments={
+ talia:{en:"Talia",hi:"तलिया",gu:"તળિયા"},
+ pel:{en:"Pel",hi:"पेल",gu:"પેલ"},
+ mathal:{en:"Mathal",hi:"मथाल",gu:"મથાળ"},
+ russian:{en:"Russian",hi:"Russian",gu:"Russian"},
+ table:{en:"Table",hi:"टेबल",gu:"ટેબલ"}
+};
+
+const text={
+ en:{
+  title:"Company Job Work",admin:"Admin Office Panel",entryTab:"New Entry",
+  recordsTab:"All Records",reportTab:"Reports",trashTab:"Recycle Bin",
+  entryTitle:"Job Work Entry",date:"Date",company:"Company Name",
+  type:"Transaction Type",give:"Work Given",take:"Work Received",
+  department:"Department",pieces:"Pieces",rate:"Rate Per Piece (₹)",
+  amount:"Total Amount",save:"Save Entry",update:"Update Entry",clear:"Clear",
+  note:"Total amount = Pieces × Rate per piece.",recordsTitle:"All Job Work Records",
+  filter:"Filter by Company Name",reportTitle:"Job Work Report",
+  from:"From Date",to:"To Date",show:"Show Report",png:"Save as Image (PNG)",
+  reportNote:"All selected dates will be saved together in one PNG image.",
+  dateHead:"Date",companyHead:"Company",typeHead:"Type",deptHead:"Department",
+  piecesHead:"Pieces",rateHead:"Rate",amountHead:"Amount",action:"Action",
+  edit:"Edit",delete:"Delete",restore:"Restore",permanent:"Permanent Delete",
+  given:"GIVEN",received:"RECEIVED",total:"TOTAL",
+  totalGiven:"Total Work Given",totalReceived:"Total Work Received",
+  totalGivenAmount:"Given Amount",totalReceivedAmount:"Received Amount",
+  noRecords:"No records found.",saved:"Entry saved successfully.",
+  updated:"Entry updated successfully.",duplicate:"Duplicate entry not allowed.",
+  badDate:"Please select valid dates.",dateOrder:"From Date cannot be after To Date.",
+  confirm:"Move this entry to Recycle Bin?",confirmPermanent:"Permanently delete this entry?",
+  loading:"Preparing PNG image...",done:"PNG image saved.",error:"Error: "
+ },
+ hi:{
+  title:"कंपनी जॉब वर्क",admin:"एडमिन ऑफिस पैनल",entryTab:"नई एंट्री",
+  recordsTab:"सभी रिकॉर्ड",reportTab:"रिपोर्ट",trashTab:"रीसायकल बिन",
+  entryTitle:"जॉब वर्क एंट्री",date:"तारीख",company:"कंपनी का नाम",
+  type:"लेनदेन का प्रकार",give:"काम दिया",take:"काम लिया",
+  department:"विभाग",pieces:"पीस",rate:"प्रति पीस दर (₹)",
+  amount:"कुल रकम",save:"सेव करें",update:"अपडेट करें",clear:"साफ करें",
+  note:"कुल रकम = पीस × प्रति पीस दर।",recordsTitle:"सभी जॉब वर्क रिकॉर्ड",
+  filter:"कंपनी के नाम से खोजें",reportTitle:"जॉब वर्क रिपोर्ट",
+  from:"शुरुआती तारीख",to:"अंतिम तारीख",show:"रिपोर्ट दिखाएं",png:"इमेज सेव करें (PNG)",
+  reportNote:"चुनी गई सभी तारीखें एक PNG इमेज में सेव होंगी।",
+  dateHead:"तारीख",companyHead:"कंपनी",typeHead:"प्रकार",deptHead:"विभाग",
+  piecesHead:"पीस",rateHead:"दर",amountHead:"रकम",action:"कार्य",
+  edit:"एडिट",delete:"डिलीट",restore:"वापस लाएं",permanent:"हमेशा हटाएं",
+  given:"दिया",received:"लिया",total:"कुल",
+  totalGiven:"कुल काम दिया",totalReceived:"कुल काम लिया",
+  totalGivenAmount:"दिए काम की रकम",totalReceivedAmount:"लिए काम की रकम",
+  noRecords:"कोई रिकॉर्ड नहीं मिला।",saved:"एंट्री सेव हो गई।",
+  updated:"एंट्री अपडेट हो गई।",duplicate:"डुप्लीकेट एंट्री की अनुमति नहीं है।",
+  badDate:"सही तारीख चुनें।",dateOrder:"शुरुआती तारीख अंतिम तारीख के बाद नहीं हो सकती।",
+  confirm:"रीसायकल बिन में भेजें?",confirmPermanent:"हमेशा के लिए हटाएं?",
+  loading:"PNG इमेज तैयार हो रही है...",done:"PNG इमेज सेव हो गई।",error:"त्रुटि: "
+ },
+ gu:{
+  title:"કંપની જોબ વર્ક",admin:"એડમિન ઓફિસ પેનલ",entryTab:"નવી એન્ટ્રી",
+  recordsTab:"બધા રેકોર્ડ",reportTab:"રિપોર્ટ",trashTab:"રીસાયકલ બિન",
+  entryTitle:"જોબ વર્ક એન્ટ્રી",date:"તારીખ",company:"કંપનીનું નામ",
+  type:"વ્યવહારનો પ્રકાર",give:"કામ આપ્યું",take:"કામ લીધું",
+  department:"વિભાગ",pieces:"પીસ",rate:"પ્રતિ પીસ ભાવ (₹)",
+  amount:"કુલ રકમ",save:"સેવ કરો",update:"અપડેટ કરો",clear:"સાફ કરો",
+  note:"કુલ રકમ = પીસ × પ્રતિ પીસ ભાવ.",recordsTitle:"બધા જોબ વર્ક રેકોર્ડ",
+  filter:"કંપનીના નામથી શોધો",reportTitle:"જોબ વર્ક રિપોર્ટ",
+  from:"શરૂઆતની તારીખ",to:"છેલ્લી તારીખ",show:"રિપોર્ટ બતાવો",png:"ઇમેજ સેવ કરો (PNG)",
+  reportNote:"પસંદ કરેલી બધી તારીખો એક PNG ઇમેજમાં સેવ થશે.",
+  dateHead:"તારીખ",companyHead:"કંપની",typeHead:"પ્રકાર",deptHead:"વિભાગ",
+  piecesHead:"પીસ",rateHead:"ભાવ",amountHead:"રકમ",action:"કાર્ય",
+  edit:"એડિટ",delete:"ડિલીટ",restore:"રીસ્ટોર",permanent:"કાયમી ડિલીટ",
+  given:"આપ્યું",received:"લીધું",total:"કુલ",
+  totalGiven:"કુલ કામ આપ્યું",totalReceived:"કુલ કામ લીધું",
+  totalGivenAmount:"આપેલા કામની રકમ",totalReceivedAmount:"લીધેલા કામની રકમ",
+  noRecords:"કોઈ રેકોર્ડ મળ્યો નથી.",saved:"એન્ટ્રી સેવ થઈ.",
+  updated:"એન્ટ્રી અપડેટ થઈ.",duplicate:"ડુપ્લિકેટ એન્ટ્રી માન્ય નથી.",
+  badDate:"સાચી તારીખ પસંદ કરો.",dateOrder:"શરૂઆતની તારીખ છેલ્લી તારીખ પછી ન હોવી જોઈએ.",
+  confirm:"રીસાયકલ બિનમાં મોકલવી?",confirmPermanent:"કાયમ માટે ડિલીટ કરવી?",
+  loading:"PNG ઇમેજ તૈયાર થઈ રહી છે...",done:"PNG ઇમેજ સેવ થઈ ગઈ.",error:"ભૂલ: "
+ }
+};
+
+let lang="en",records=[],authorized=false,editingId=null;
+const t=k=>text[lang][k]||text.en[k]||k;
+const today=()=>{
+ const d=new Date();
+ return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const number=n=>Number(n||0).toLocaleString("en-IN");
+const dateFormat=s=>s?s.split("-").reverse().join("/"):"";
+
+function msg(s,color="green"){
+ $("message").textContent=s;
+ $("message").style.color=color;
+}
+function setLang(l){
+ lang=text[l]?l:"en";
+ document.documentElement.lang=lang;
+ Object.entries({
+  pageTitle:"title",adminLabel:"admin",entryTab:"entryTab",
+  recordsTab:"recordsTab",reportTab:"reportTab",trashTab:"trashTab",
+  entryTitle:"entryTitle",dateLabel:"date",companyLabel:"company",
+  typeLabel:"type",departmentLabel:"department",piecesLabel:"pieces",
+  rateLabel:"rate",amountLabel:"amount",saveBtn:editingId?"update":"save",
+  clearBtn:"clear",entryNote:"note",recordsTitle:"recordsTitle",
+  filterLabel:"filter",reportTitle:"reportTitle",fromLabel:"from",
+  toLabel:"to",showBtn:"show",pngBtn:"png",reportNote:"reportNote",
+  rhDate:"dateHead",rhCompany:"companyHead",rhType:"typeHead",
+  rhDept:"deptHead",rhPieces:"piecesHead",rhRate:"rateHead",
+  rhAmount:"amountHead",rhAction:"action",trashTitle:"trashTab"
+ }).forEach(([id,k])=>{if($(id))$(id).textContent=t(k)});
+ fillDepartment();
+ renderRecords();
+ renderTrash();
+ renderReport();
+}
+function fillDepartment(){
+ const old=$("department").value;
+ $("department").innerHTML=Object.keys(departments).map(k=>
+  `<option value="${k}">${departments[k][lang]}</option>`
+ ).join("");
+ if(departments[old])$("department").value=old;
+}
+$("language").onchange=e=>setLang(e.target.value);
+
+function showPanel(name){
+ ["entry","records","report","trash"].forEach(k=>{
+  $(k+"Panel").classList.toggle("hidden",k!==name);
+  $(k+"Tab").className=k===name?"active":"secondary";
+ });
+ if(name==="records")renderRecords();
+ if(name==="report")renderReport();
+ if(name==="trash")renderTrash();
+}
+$("entryTab").onclick=()=>showPanel("entry");
+$("recordsTab").onclick=()=>showPanel("records");
+$("reportTab").onclick=()=>showPanel("report");
+$("trashTab").onclick=()=>showPanel("trash");
+
+function calculate(){
+ const pieces=Number($("pieces").value||0);
+ const rate=Number($("rate").value||0);
+ $("totalAmount").textContent=money(pieces*rate);
+}
+$("pieces").oninput=calculate;
+$("rate").oninput=calculate;
+
+async function load(){
+ const snap=await getDocs(collection(db,"jobWorkEntries"));
+ records=snap.docs.map(d=>({id:d.id,...d.data()}));
+ renderRecords();renderTrash();renderReport();
+}
+
+function clearForm(){
+ editingId=null;
+ $("date").value=today();
+ $("company").value="";
+ $("type").value="give";
+ $("department").value="talia";
+ $("pieces").value="";
+ $("rate").value="";
+ $("saveBtn").textContent=t("save");
+ calculate();
+}
+$("clearBtn").onclick=clearForm;
+
+$("saveBtn").onclick=async()=>{
+ if(!authorized)return;
+ const date=$("date").value;
+ const company=$("company").value.trim();
+ const type=$("type").value;
+ const department=$("department").value;
+ const pieces=Number($("pieces").value);
+ const rate=Number($("rate").value);
+
+ if(!date||!company||$("pieces").value===""||$("rate").value===""||
+  !Number.isInteger(pieces)||pieces<=0||!Number.isFinite(rate)||rate<0){
+  msg("Please enter date, company, pieces and a valid rate.","red");
+  return;
+ }
+
+ const amount=Number((pieces*rate).toFixed(2));
+ const data={
+  date,company,type,department,pieces,rate,amount,
+  deleted:false,updatedAt:new Date().toISOString()
+ };
+
+ try{
+  $("saveBtn").disabled=true;
+  if(editingId){
+   await updateDoc(doc(db,"jobWorkEntries",editingId),data);
+   msg(t("updated"));
+  }else{
+   const id="job_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+   await setDoc(doc(db,"jobWorkEntries",id),data);
+   msg(t("saved"));
+  }
+  clearForm();
+  await load();
+ }catch(e){
+  console.error(e);msg(t("error")+e.message,"red");
+ }finally{
+  $("saveBtn").disabled=false;
+ }
+};
+
+function renderRecords(){
+ if(!authorized)return;
+ const q=$("searchCompany").value.trim().toLowerCase();
+ const list=records.filter(x=>!x.deleted&&
+  String(x.company||"").toLowerCase().includes(q)
+ ).sort((a,b)=>b.date.localeCompare(a.date));
+
+ $("recordRows").innerHTML=list.length?list.map(x=>`
+  <tr>
+   <td>${dateFormat(x.date)}</td>
+   <td>${escapeHTML(x.company)}</td>
+   <td>${x.type==="give"?t("given"):t("received")}</td>
+   <td>${departments[x.department]?.[lang]||x.department}</td>
+   <td>${number(x.pieces)}</td>
+   <td>${money(x.rate)}</td>
+   <td>${money(x.amount)}</td>
+   <td>
+    <button class="secondary" data-edit="${x.id}">${t("edit")}</button>
+    <button class="danger" data-del="${x.id}">${t("delete")}</button>
+   </td>
+  </tr>
+ `).join(""):`<tr><td colspan="8">${t("noRecords")}</td></tr>`;
+
+ $("recordRows").querySelectorAll("[data-edit]").forEach(b=>{
+  b.onclick=()=>editRecord(b.dataset.edit);
+ });
+ $("recordRows").querySelectorAll("[data-del]").forEach(b=>{
+  b.onclick=()=>moveTrash(b.dataset.del);
+ });
+}
+$("searchCompany").oninput=renderRecords;
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function editRecord(id){
+ const x=records.find(r=>r.id===id);
+ if(!x||x.deleted)return;
+ editingId=id;
+ $("date").value=x.date;
+ $("company").value=x.company;
+ $("type").value=x.type;
+ $("department").value=x.department;
+ $("pieces").value=x.pieces;
+ $("rate").value=x.rate;
+ $("saveBtn").textContent=t("update");
+ calculate();
+ showPanel("entry");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+async function moveTrash(id){
+ if(!confirm(t("confirm")))return;
+ try{
+  await updateDoc(doc(db,"jobWorkEntries",id),{
+   deleted:true,deletedAt:new Date().toISOString()
+  });
+  await load();
+ }catch(e){msg(t("error")+e.message,"red")}
+}
+function renderTrash(){
+ if(!authorized)return;
+ const list=records.filter(x=>x.deleted);
+ $("trashRows").innerHTML=list.length?list.map(x=>`
+  <tr>
+   <td>${dateFormat(x.date)}</td>
+   <td>${escapeHTML(x.company)}</td>
+   <td>${x.type==="give"?t("given"):t("received")}</td>
+   <td>${departments[x.department]?.[lang]||x.department}</td>
+   <td>${number(x.pieces)}</td>
+   <td>${money(x.amount)}</td>
+   <td>
+    <button class="gold" data-restore="${x.id}">${t("restore")}</button>
+    <button class="danger" data-hard="${x.id}">×</button>
+   </td>
+  </tr>
+ `).join(""):`<tr><td colspan="7">${t("noRecords")}</td></tr>`;
+
+ $("trashRows").querySelectorAll("[data-restore]").forEach(b=>{
+  b.onclick=async()=>{
+   try{
+    await updateDoc(doc(db,"jobWorkEntries",b.dataset.restore),{deleted:false});
+    await load();
+   }catch(e){msg(t("error")+e.message,"red")}
+  };
+ });
+ $("trashRows").querySelectorAll("[data-hard]").forEach(b=>{
+  b.onclick=async()=>{
+   if(!confirm(t("confirmPermanent")))return;
+   try{
+    await deleteDoc(doc(db,"jobWorkEntries",b.dataset.hard));
+    await load();
+   }catch(e){msg(t("error")+e.message,"red")}
+  };
+ });
+}
+
+function dateRange(from,to){
+ const out=[],d=new Date(from+"T12:00:00"),end=new Date(to+"T12:00:00");
+ while(d<=end&&out.length<366){
+  out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`);
+  d.setDate(d.getDate()+1);
+ }
+ return out;
+}
+function reportHTML(from,to){
+ const list=records.filter(x=>!x.deleted&&x.date>=from&&x.date<=to);
+ const given=list.filter(x=>x.type==="give");
+ const received=list.filter(x=>x.type==="take");
+ const sum=(arr,key)=>arr.reduce((s,x)=>s+Number(x[key]||0),0);
+ const group={};
+ list.forEach(x=>{
+  const k=x.type+"_"+x.department;
+  if(!group[k])group[k]={pieces:0,amount:0};
+  group[k].pieces+=Number(x.pieces||0);
+  group[k].amount+=Number(x.amount||0);
+ });
+ const companies=[...new Set(list.map(x=>x.company))].sort();
+
+ return `
+ <div class="report-page">
+  <h1>💎 HEER GEMS</h1>
+  <h2>${t("reportTitle")}</h2>
+  <p>${dateFormat(from)} - ${dateFormat(to)}</p>
+
+  <div class="cards">
+   <div class="stat"><small>${t("totalGiven")}</small><strong>${number(sum(given,"pieces"))} pcs</strong></div>
+   <div class="stat"><small>${t("totalReceived")}</small><strong>${number(sum(received,"pieces"))} pcs</strong></div>
+   <div class="stat"><small>${t("amount")}</small><strong>${money(sum(given,"amount")+sum(received,"amount"))}</strong></div>
+   <div class="stat"><small>${t("totalGivenAmount")}</small><strong>${money(sum(given,"amount"))}</strong></div>
+   <div class="stat"><small>${t("totalReceivedAmount")}</small><strong>${money(sum(received,"amount"))}</strong></div>
+   <div class="stat"><small>${t("total")}</small><strong>${number(sum(list,"pieces"))} pcs</strong></div>
+  </div>
+
+  <h3>${t("recordsTitle")}</h3>
+  <table>
+   <thead><tr>
+    <th>${t("dateHead")}</th><th>${t("companyHead")}</th>
+    <th>${t("typeHead")}</th><th>${t("deptHead")}</th>
+    <th>${t("piecesHead")}</th><th>${t("rateHead")}</th><th>${t("amountHead")}</th>
+   </tr></thead>
+   <tbody>
+   ${list.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`
+    <tr>
+     <td>${dateFormat(x.date)}</td>
+     <td>${escapeHTML(x.company)}</td>
+     <td>${x.type==="give"?t("given"):t("received")}</td>
+     <td>${departments[x.department]?.[lang]||x.department}</td>
+     <td>${number(x.pieces)}</td><td>${money(x.rate)}</td><td>${money(x.amount)}</td>
+    </tr>
+   `).join("")||`<tr><td colspan="7">${t("noRecords")}</td></tr>`}
+   </tbody>
+  </table>
+
+  <h3>${t("department")} - ${t("total")}</h3>
+  <table>
+   <thead><tr><th>${t("deptHead")}</th><th>${t("typeHead")}</th><th>${t("piecesHead")}</th><th>${t("amountHead")}</th></tr></thead>
+   <tbody>
+   ${Object.entries(group).map(([key,v])=>{
+    const [type,dept]=key.split("_");
+    return `<tr><td>${departments[dept]?.[lang]||dept}</td><td>${type==="give"?t("given"):t("received")}</td><td>${number(v.pieces)}</td><td>${money(v.amount)}</td></tr>`;
+   }).join("")||`<tr><td colspan="4">${t("noRecords")}</td></tr>`}
+   </tbody>
+  </table>
+  <p style="text-align:center;margin-top:18px">HEER GEMS - OFFICE RECORD</p>
+ </div>`;
+}
+function renderReport(){
+ if(!authorized)return;
+ const from=$("fromDate").value,to=$("toDate").value;
+ if(!from||!to||from>to){$("reportContent").innerHTML="";return}
+ $("reportContent").innerHTML=reportHTML(from,to);
+}
+$("showBtn").onclick=()=>{
+ const from=$("fromDate").value,to=$("toDate").value;
+ if(!from||!to){msg(t("badDate"),"red");return}
+ if(from>to){msg(t("dateOrder"),"red");return}
+ if(dateRange(from,to).length>=366){msg("Please select less than 366 days.","red");return}
+ msg("");renderReport();
+};
+$("fromDate").onchange=renderReport;
+$("toDate").onchange=renderReport;
+
+$("pngBtn").onclick=async()=>{
+ const from=$("fromDate").value,to=$("toDate").value;
+ if(!from||!to){msg(t("badDate"),"red");return}
+ if(from>to){msg(t("dateOrder"),"red");return}
+ if(dateRange(from,to).length>=366){msg("Please select less than 366 days.","red");return}
+ if(!window.html2canvas){msg("PNG library not loaded. Check internet.","red");return}
+
+ const btn=$("pngBtn");
+ btn.disabled=true;
+ try{
+  msg(t("loading"),"#172b45");
+  renderReport();
+  await new Promise(r=>setTimeout(r,300));
+  const page=$("reportContent").firstElementChild;
+  const canvas=await html2canvas(page,{
+   scale:2,backgroundColor:"#ffffff",logging:false
+  });
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("PNG conversion failed");
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=`HEER-GEMS-JOB-WORK-${from}-to-${to}.png`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+  msg(t("done"));
+ }catch(e){
+  console.error(e);msg(t("error")+e.message,"red");
+ }finally{btn.disabled=false}
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return}
+ if(user.uid!==ADMIN_UID){
+  await signOut(auth);location.replace("login.html");return;
+ }
+ authorized=true;
+ $("date").value=today();
+ $("fromDate").value=today();
+ $("toDate").value=today();
+ try{
+  await load();
+  setLang("en");
+ }catch(e){
+  console.error(e);
+  msg("Could not load Job Work data. Check Firestore Rules: "+e.message,"red");
+ }
+});
+</script>
+</body>
+</html>
