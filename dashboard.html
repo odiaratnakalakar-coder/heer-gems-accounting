@@ -63,16 +63,18 @@ header {
 .welcome h2 {
   color: #e8c56c;
   margin-bottom: 9px;
+  font-size: 27px;
 }
 
 .welcome p {
   color: #dce3ec;
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .section-title {
   margin: 25px 0 15px;
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .grid {
@@ -86,12 +88,14 @@ header {
   text-decoration: none;
   color: #17212f;
   background: white;
-  padding: 25px 20px;
+  padding: 25px 18px;
   border-radius: 12px;
   box-shadow: 0 3px 13px #17212f0d;
   border: 1px solid #e8ebf1;
   min-height: 180px;
+  cursor: pointer;
   transition: 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .card:active {
@@ -157,46 +161,52 @@ footer {
 
   <section class="grid">
 
-    <!-- PRODUCTION LINK -->
-    <a class="card" href="production.html">
+    <!-- PRODUCTION -->
+    <a class="card"
+       href="https://odiaratnakalakar-coder.github.io/heer-gems-accounting/production.html">
       <div class="icon">🏭</div>
       <h3>Production</h3>
       <p>Manage production records</p>
     </a>
 
-    <div class="card">
+    <!-- STOCK -->
+    <a class="card" href="#" onclick="return false;">
       <div class="icon">📦</div>
       <h3>Stock Management</h3>
       <p>Manage raw and finished stock</p>
-    </div>
+    </a>
 
-    <div class="card">
+    <!-- EMPLOYEES -->
+    <a class="card" href="#" onclick="return false;">
       <div class="icon">👥</div>
       <h3>Employees</h3>
       <p>Employee details and records</p>
-    </div>
+    </a>
 
-    <div class="card">
+    <!-- INCOME -->
+    <a class="card" href="#" onclick="return false;">
       <div class="icon">💰</div>
       <h3>Income</h3>
       <p>Manage business income</p>
-    </div>
+    </a>
 
-    <div class="card">
+    <!-- EXPENSES -->
+    <a class="card" href="#" onclick="return false;">
       <div class="icon">💸</div>
       <h3>Expenses</h3>
       <p>Manage business expenses</p>
-    </div>
+    </a>
 
-    <div class="card">
+    <!-- REPORTS -->
+    <a class="card" href="#" onclick="return false;">
       <div class="icon">📊</div>
       <h3>Reports</h3>
       <p>View business reports</p>
-    </div>
+    </a>
 
   </section>
 
-  <div class="status">
+  <div class="status" id="adminStatus">
     ✓ Admin access verified
   </div>
 
@@ -207,6 +217,7 @@ footer {
 </footer>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -230,7 +241,10 @@ const ADMIN_UID = "3IGaI1478fMUZS6pjEk54voJI5u2";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+const statusBox = document.getElementById("adminStatus");
+
 onAuthStateChanged(auth, async (user) => {
+
   if (!user) {
     window.location.replace("login.html");
     return;
@@ -239,7 +253,10 @@ onAuthStateChanged(auth, async (user) => {
   if (user.uid !== ADMIN_UID) {
     await signOut(auth);
     window.location.replace("login.html");
+    return;
   }
+
+  statusBox.textContent = "✓ Admin access verified";
 });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
@@ -250,6 +267,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     alert("Logout failed. Please try again.");
   }
 });
+
 </script>
 
 </body>
