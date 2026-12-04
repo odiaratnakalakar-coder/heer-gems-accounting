@@ -72,7 +72,7 @@ header {
 
 .section-title {
   margin: 25px 0 15px;
-  font-size: 19px;
+  font-size: 22px;
 }
 
 .grid {
@@ -82,27 +82,36 @@ header {
 }
 
 .card {
+  display: block;
+  text-decoration: none;
+  color: #17212f;
   background: white;
-  padding: 20px 14px;
+  padding: 25px 20px;
   border-radius: 12px;
   box-shadow: 0 3px 13px #17212f0d;
   border: 1px solid #e8ebf1;
-  min-height: 115px;
+  min-height: 180px;
+  transition: 0.2s;
+}
+
+.card:active {
+  transform: scale(0.97);
+  background: #f8f5eb;
 }
 
 .card .icon {
-  font-size: 27px;
-  margin-bottom: 12px;
+  font-size: 38px;
+  margin-bottom: 15px;
 }
 
 .card h3 {
-  font-size: 15px;
-  margin-bottom: 6px;
+  font-size: 20px;
+  margin-bottom: 10px;
 }
 
 .card p {
   color: #818b99;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -148,11 +157,12 @@ footer {
 
   <section class="grid">
 
-    <div class="card">
+    <!-- PRODUCTION LINK -->
+    <a class="card" href="production.html">
       <div class="icon">🏭</div>
       <h3>Production</h3>
       <p>Manage production records</p>
-    </div>
+    </a>
 
     <div class="card">
       <div class="icon">📦</div>
@@ -229,7 +239,6 @@ onAuthStateChanged(auth, async (user) => {
   if (user.uid !== ADMIN_UID) {
     await signOut(auth);
     window.location.replace("login.html");
-    return;
   }
 });
 
