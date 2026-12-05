@@ -46,6 +46,98 @@ th{background:#172b45;color:white}
 footer{text-align:center;color:#8993a3;padding:25px}
 .hint{background:#fff8e5;border:1px solid #f0d78e;padding:10px;border-radius:8px;font-size:13px;line-height:1.5}
 @media(max-width:550px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.report-page{padding:8px}.report-page th,.report-page td{font-size:9px;padding:4px 1px}.logo{font-size:19px}}
+
+/* REPORT LAYOUT FIX: wide landscape report for PNG and printing */
+#reportContent{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.report-page{
+  width:1120px;
+  max-width:none;
+  margin:15px auto;
+  padding:24px;
+  overflow:visible;
+}
+.report-page .cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.report-page .stat{
+  min-width:0;
+  min-height:118px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:visible;
+}
+.report-page .stat small{
+  font-size:16px;
+  line-height:1.35;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.report-page .stat strong{
+  display:block;
+  font-size:25px;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:normal;
+}
+.report-page table{
+  width:100%;
+  min-width:1060px;
+  table-layout:auto;
+  border-collapse:collapse;
+}
+.report-page th,.report-page td{
+  font-size:13px;
+  line-height:1.35;
+  padding:9px 7px;
+  vertical-align:middle;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.report-page th{white-space:normal}
+.report-page td:nth-child(1),
+.report-page td:nth-child(5),
+.report-page td:nth-child(6),
+.report-page td:nth-child(7),
+.report-page td:nth-child(8),
+.report-page td:nth-child(9),
+.report-page td:nth-child(10),
+.report-page td:nth-child(11){
+  white-space:nowrap;
+}
+.report-page h3{
+  margin:26px 0 10px;
+  font-size:22px;
+}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  #reportContent{overflow:visible}
+  .report-page{
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+  }
+  .report-page table{
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+  }
+  .report-page th,.report-page td{
+    font-size:8.5pt;
+    padding:4px 3px;
+    overflow-wrap:anywhere;
+  }
+  .report-page .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .report-page .stat{min-height:75px}
+  .report-page .stat small{font-size:9pt}
+  .report-page .stat strong{font-size:13pt}
+}
+
 @media print{header,.top,.tabs,#message,.no-print,footer{display:none!important}body{background:white}.container{width:100%;margin:0}.panel{box-shadow:none;border:0}}
 </style>
 </head>
@@ -316,7 +408,7 @@ $("pngBtn").onclick=async()=>{
  if(!window.html2canvas){msg(tr("pngMissing"),"red");return}
  const btn=$("pngBtn");btn.disabled=true;
  try{renderReport();await new Promise(r=>setTimeout(r,250));const page=$("reportContent").firstElementChild;if(!page)throw new Error(tr("noReport"));
- const canvas=await html2canvas(page,{scale:2,backgroundColor:"#fff",logging:false});const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error(tr("pngFailed"));
+ const canvas=await html2canvas(page,{scale:2,backgroundColor:"#fff",logging:false,windowWidth:1200,scrollX:0,scrollY:0});const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error(tr("pngFailed"));
  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`HEER-GEMS-JOB-WORK-${from}-to-${to}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);msg(tr("pngSaved"));
  }catch(e){console.error(e);msg(tr("error")+e.message,"red")}finally{btn.disabled=false}
 };
