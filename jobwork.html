@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>HEER GEMS - Company Job Work</title>
+<title>HEER GEMS - Job Work Management</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f5f9;color:#17212f;font-family:Arial,sans-serif}
@@ -13,7 +13,7 @@ header{background:#101827;color:white;padding:15px 5%;display:flex;justify-conte
 .logo{color:#e8c56c;font-size:22px;font-weight:bold}
 select,input{width:100%;padding:12px;border:1px solid #d8deea;border-radius:8px;background:white;font-size:15px}
 header select{width:auto}
-.container{width:95%;max-width:1100px;margin:20px auto}
+.container{width:95%;max-width:1150px;margin:20px auto}
 .panel{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #17212f0d}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 label{display:block;font-weight:bold;margin:12px 0 6px}
@@ -35,23 +35,28 @@ button:disabled{opacity:.5}
 .stat small{display:block;color:#687487;margin-bottom:7px}
 .stat strong{font-size:21px}
 .table-wrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
 th,td{padding:9px;border:1px solid #ddd;text-align:center}
 th{background:#172b45;color:white}
 .report-page{background:white;padding:18px;margin:15px 0;border:1px solid #ddd}
 .report-page h1,.report-page h2,.report-page p{text-align:center}
 .report-page h1{font-size:24px;margin:4px}
 .report-page h2{font-size:18px;margin:8px}
-.report-meta{display:flex;justify-content:space-between;margin:14px 0;font-weight:bold;font-size:13px}
 .report-page table{min-width:0;width:100%;table-layout:fixed}
-.report-page th,.report-page td{font-size:12px;padding:7px 3px;border:1px solid #555}
-.total{font-weight:bold;background:#e9edf4}
+.report-page th,.report-page td{font-size:11px;padding:6px 2px;border:1px solid #555;overflow-wrap:anywhere}
 footer{text-align:center;color:#8993a3;padding:25px}
+.hint{background:#fff8e5;border:1px solid #f0d78e;padding:10px;border-radius:8px;font-size:13px;line-height:1.5}
 @media(max-width:550px){
  .grid{grid-template-columns:1fr}
  .cards{grid-template-columns:1fr 1fr}
- .report-page{padding:10px}
- .report-page th,.report-page td{font-size:10px;padding:5px 2px}
+ .report-page{padding:8px}
+ .report-page th,.report-page td{font-size:9px;padding:4px 1px}
+}
+@media print{
+ header,.top,.tabs,#message,.no-print,footer{display:none!important}
+ body{background:white}
+ .container{width:100%;margin:0}
+ .panel{box-shadow:none;border:0}
 }
 </style>
 </head>
@@ -69,8 +74,8 @@ footer{text-align:center;color:#8993a3;padding:25px}
 <main class="container">
  <div class="top">
   <div>
-   <h2 id="pageTitle">Company Job Work</h2>
-   <p class="muted" id="adminLabel">Admin Office Panel</p>
+   <h2 id="pageTitle">Job Work Management</h2>
+   <p class="muted">Company-wise job work and wages</p>
   </div>
   <button class="secondary" onclick="location.href='dashboard.html'">← Dashboard</button>
  </div>
@@ -86,69 +91,115 @@ footer{text-align:center;color:#8993a3;padding:25px}
 
  <!-- ENTRY -->
  <section id="entryPanel" class="panel">
-  <h2 id="entryTitle">Job Work Entry</h2>
-
-  <label id="dateLabel">Date</label>
-  <input type="date" id="date">
-
-  <label id="companyLabel">Company Name</label>
-  <input type="text" id="company" placeholder="Enter company name">
-
-  <label id="typeLabel">Transaction Type</label>
-  <select id="type">
-   <option value="give">Work Given</option>
-   <option value="take">Work Received</option>
-  </select>
-
-  <label id="departmentLabel">Department</label>
-  <select id="department">
-   <option value="talia">Talia</option>
-   <option value="pel">Pel</option>
-   <option value="mathal">Mathal</option>
-   <option value="russian">Russian</option>
-   <option value="table">Table</option>
-  </select>
+  <h2>Job Work Entry</h2>
 
   <div class="grid">
    <div>
-    <label id="piecesLabel">Pieces</label>
-    <input type="number" id="pieces" min="0" step="1" placeholder="0">
+    <label>Date</label>
+    <input type="date" id="date">
    </div>
    <div>
-    <label id="rateLabel">Rate Per Piece (₹)</label>
-    <input type="number" id="rate" min="0" step="0.01" placeholder="0.00">
+    <label>Company Name</label>
+    <input type="text" id="company" placeholder="Enter company name">
    </div>
   </div>
 
-  <div class="stat" style="margin-top:15px">
-   <small id="amountLabel">Total Amount</small>
-   <strong id="totalAmount">₹0.00</strong>
+  <div class="grid">
+   <div>
+    <label>Work Type</label>
+    <select id="type">
+     <option value="take">A - Outside Work Received</option>
+     <option value="give">B - Work Given to Outside Company</option>
+    </select>
+   </div>
+   <div>
+    <label>Department</label>
+    <select id="department">
+     <option value="talia">Talia</option>
+     <option value="pel">Pel</option>
+     <option value="mathal">Mathal</option>
+     <option value="russian">Russian</option>
+     <option value="table">Table</option>
+    </select>
+   </div>
   </div>
+
+  <div class="grid">
+   <div>
+    <label>Total Pieces</label>
+    <input type="number" id="pieces" min="1" step="1" placeholder="Total pieces">
+   </div>
+   <div>
+    <label>Completed / Returned Pieces</label>
+    <input type="number" id="completedPieces" min="0" step="1" placeholder="Completed pieces">
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>Pending Raw Pieces</label>
+    <input type="number" id="pendingPieces" readonly value="0">
+   </div>
+   <div>
+    <label>Rate Per Completed Piece (₹)</label>
+    <input type="number" id="rate" min="0" step="0.01" placeholder="Rate">
+   </div>
+  </div>
+
+  <div class="cards">
+   <div class="stat">
+    <small>Wages for Completed Pieces</small>
+    <strong id="totalAmount">₹0.00</strong>
+   </div>
+   <div class="stat">
+    <small>Pending Pieces Wages (Not Counted)</small>
+    <strong id="pendingAmount">₹0.00</strong>
+   </div>
+   <div class="stat">
+    <small>Payment Due (B only)</small>
+    <strong id="dueAmount">₹0.00</strong>
+   </div>
+  </div>
+
+  <div id="paymentBox">
+   <label>Amount Paid to Outside Company (₹)</label>
+   <input type="number" id="paidAmount" min="0" step="0.01" value="0">
+  </div>
+
+  <p class="hint">
+   Wages are calculated ONLY on completed/returned pieces.
+   Pending pieces do not count until completed.
+  </p>
 
   <div class="actions">
    <button class="gold" id="saveBtn">Save Entry</button>
    <button class="secondary" id="clearBtn">Clear</button>
   </div>
-  <p class="muted" id="entryNote">Total amount = Pieces × Rate per piece.</p>
  </section>
 
  <!-- RECORDS -->
  <section id="recordsPanel" class="panel hidden">
-  <h2 id="recordsTitle">All Job Work Records</h2>
-  <label id="filterLabel">Filter by Company Name</label>
+  <h2>All Job Work Records</h2>
+
+  <label>Filter by Company Name</label>
   <input id="searchCompany" placeholder="Search company">
+
   <div class="table-wrap" style="margin-top:14px">
    <table>
     <thead>
      <tr>
-      <th id="rhDate">Date</th>
-      <th id="rhCompany">Company</th>
-      <th id="rhType">Type</th>
-      <th id="rhDept">Department</th>
-      <th id="rhPieces">Pieces</th>
-      <th id="rhRate">Rate</th>
-      <th id="rhAmount">Amount</th>
-      <th id="rhAction">Action</th>
+      <th>Date</th>
+      <th>Company</th>
+      <th>Type</th>
+      <th>Department</th>
+      <th>Total Pieces</th>
+      <th>Completed</th>
+      <th>Pending</th>
+      <th>Rate</th>
+      <th>Wages</th>
+      <th>Paid (B)</th>
+      <th>Due (B)</th>
+      <th>Action</th>
      </tr>
     </thead>
     <tbody id="recordRows"></tbody>
@@ -159,14 +210,14 @@ footer{text-align:center;color:#8993a3;padding:25px}
  <!-- REPORT -->
  <section id="reportPanel" class="panel hidden">
   <div class="no-print">
-   <h2 id="reportTitle">Job Work Report</h2>
+   <h2>Job Work Report</h2>
    <div class="grid">
     <div>
-     <label id="fromLabel">From Date</label>
+     <label>From Date</label>
      <input type="date" id="fromDate">
     </div>
     <div>
-     <label id="toLabel">To Date</label>
+     <label>To Date</label>
      <input type="date" id="toDate">
     </div>
    </div>
@@ -174,20 +225,27 @@ footer{text-align:center;color:#8993a3;padding:25px}
     <button class="primary" id="showBtn">Show Report</button>
     <button class="gold" id="pngBtn">Save as Image (PNG)</button>
    </div>
-   <p class="muted" id="reportNote">All selected dates will be saved together in one PNG image.</p>
+   <p class="muted">Reports include completed-piece wages only. Pending-piece wages are excluded.</p>
   </div>
   <div id="reportContent"></div>
  </section>
 
  <!-- RECYCLE BIN -->
  <section id="trashPanel" class="panel hidden">
-  <h2 id="trashTitle">Recycle Bin</h2>
+  <h2>Recycle Bin</h2>
   <div class="table-wrap">
    <table>
     <thead>
      <tr>
-      <th>Date</th><th>Company</th><th>Type</th><th>Department</th>
-      <th>Pieces</th><th>Amount</th><th>Action</th>
+      <th>Date</th>
+      <th>Company</th>
+      <th>Type</th>
+      <th>Department</th>
+      <th>Total</th>
+      <th>Completed</th>
+      <th>Pending</th>
+      <th>Wages</th>
+      <th>Action</th>
      </tr>
     </thead>
     <tbody id="trashRows"></tbody>
@@ -213,6 +271,7 @@ const config={
  messagingSenderId:"402585164284",
  appId:"1:402585164284:web:f84b1f138f2a15ef2f7a79"
 };
+
 const ADMIN_UID="3IGaI1478fMUZS6pjEk54voJI5u2";
 const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
@@ -225,121 +284,119 @@ const departments={
  table:{en:"Table",hi:"टेबल",gu:"ટેબલ"}
 };
 
-const text={
+const translations={
  en:{
-  title:"Company Job Work",admin:"Admin Office Panel",entryTab:"New Entry",
-  recordsTab:"All Records",reportTab:"Reports",trashTab:"Recycle Bin",
-  entryTitle:"Job Work Entry",date:"Date",company:"Company Name",
-  type:"Transaction Type",give:"Work Given",take:"Work Received",
-  department:"Department",pieces:"Pieces",rate:"Rate Per Piece (₹)",
-  amount:"Total Amount",save:"Save Entry",update:"Update Entry",clear:"Clear",
-  note:"Total amount = Pieces × Rate per piece.",recordsTitle:"All Job Work Records",
-  filter:"Filter by Company Name",reportTitle:"Job Work Report",
-  from:"From Date",to:"To Date",show:"Show Report",png:"Save as Image (PNG)",
-  reportNote:"All selected dates will be saved together in one PNG image.",
-  dateHead:"Date",companyHead:"Company",typeHead:"Type",deptHead:"Department",
-  piecesHead:"Pieces",rateHead:"Rate",amountHead:"Amount",action:"Action",
-  edit:"Edit",delete:"Delete",restore:"Restore",permanent:"Permanent Delete",
-  given:"GIVEN",received:"RECEIVED",total:"TOTAL",
-  totalGiven:"Total Work Given",totalReceived:"Total Work Received",
-  totalGivenAmount:"Given Amount",totalReceivedAmount:"Received Amount",
-  noRecords:"No records found.",saved:"Entry saved successfully.",
-  updated:"Entry updated successfully.",duplicate:"Duplicate entry not allowed.",
-  badDate:"Please select valid dates.",dateOrder:"From Date cannot be after To Date.",
-  confirm:"Move this entry to Recycle Bin?",confirmPermanent:"Permanently delete this entry?",
-  loading:"Preparing PNG image...",done:"PNG image saved.",error:"Error: "
+ take:"A - Outside Work Received",give:"B - Work Given",
+ saved:"Entry saved.",updated:"Entry updated.",
+ noRecords:"No records found.",edit:"Edit",
+ delete:"Move to Bin",restore:"Restore",
+ confirm:"Move this record to Recycle Bin?",
+ confirmPermanent:"Permanently delete this record?",
+ error:"Error: ",given:"Work Given (B)",
+ received:"Work Received (A)",total:"Total",
+ wages:"Wages on Completed Pieces",
+ paid:"Paid",due:"Due",report:"Job Work Report",
+ note:"Wages = Completed pieces × rate. Pending-piece wages are not counted."
  },
  hi:{
-  title:"कंपनी जॉब वर्क",admin:"एडमिन ऑफिस पैनल",entryTab:"नई एंट्री",
-  recordsTab:"सभी रिकॉर्ड",reportTab:"रिपोर्ट",trashTab:"रीसायकल बिन",
-  entryTitle:"जॉब वर्क एंट्री",date:"तारीख",company:"कंपनी का नाम",
-  type:"लेनदेन का प्रकार",give:"काम दिया",take:"काम लिया",
-  department:"विभाग",pieces:"पीस",rate:"प्रति पीस दर (₹)",
-  amount:"कुल रकम",save:"सेव करें",update:"अपडेट करें",clear:"साफ करें",
-  note:"कुल रकम = पीस × प्रति पीस दर।",recordsTitle:"सभी जॉब वर्क रिकॉर्ड",
-  filter:"कंपनी के नाम से खोजें",reportTitle:"जॉब वर्क रिपोर्ट",
-  from:"शुरुआती तारीख",to:"अंतिम तारीख",show:"रिपोर्ट दिखाएं",png:"इमेज सेव करें (PNG)",
-  reportNote:"चुनी गई सभी तारीखें एक PNG इमेज में सेव होंगी।",
-  dateHead:"तारीख",companyHead:"कंपनी",typeHead:"प्रकार",deptHead:"विभाग",
-  piecesHead:"पीस",rateHead:"दर",amountHead:"रकम",action:"कार्य",
-  edit:"एडिट",delete:"डिलीट",restore:"वापस लाएं",permanent:"हमेशा हटाएं",
-  given:"दिया",received:"लिया",total:"कुल",
-  totalGiven:"कुल काम दिया",totalReceived:"कुल काम लिया",
-  totalGivenAmount:"दिए काम की रकम",totalReceivedAmount:"लिए काम की रकम",
-  noRecords:"कोई रिकॉर्ड नहीं मिला।",saved:"एंट्री सेव हो गई।",
-  updated:"एंट्री अपडेट हो गई।",duplicate:"डुप्लीकेट एंट्री की अनुमति नहीं है।",
-  badDate:"सही तारीख चुनें।",dateOrder:"शुरुआती तारीख अंतिम तारीख के बाद नहीं हो सकती।",
-  confirm:"रीसायकल बिन में भेजें?",confirmPermanent:"हमेशा के लिए हटाएं?",
-  loading:"PNG इमेज तैयार हो रही है...",done:"PNG इमेज सेव हो गई।",error:"त्रुटि: "
+ take:"A - बाहर से काम मिला",give:"B - बाहर काम दिया",
+ saved:"एंट्री सेव हुई।",updated:"एंट्री अपडेट हुई。",
+ noRecords:"कोई रिकॉर्ड नहीं मिला।",edit:"एडिट",
+ delete:"बिन में भेजें",restore:"वापस लाएं",
+ confirm:"रीसायकल बिन में भेजें?",
+ confirmPermanent:"हमेशा के लिए हटाएं?",
+ error:"त्रुटि: ",given:"दिया गया काम (B)",
+ received:"मिला हुआ काम (A)",total:"कुल",
+ wages:"पूरे पीस की मजदूरी",paid:"भुगतान",
+ due:"बाकी",report:"जॉब वर्क रिपोर्ट",
+ note:"मजदूरी = पूरे पीस × दर। बाकी पीस की मजदूरी नहीं गिनी जाएगी।"
  },
  gu:{
-  title:"કંપની જોબ વર્ક",admin:"એડમિન ઓફિસ પેનલ",entryTab:"નવી એન્ટ્રી",
-  recordsTab:"બધા રેકોર્ડ",reportTab:"રિપોર્ટ",trashTab:"રીસાયકલ બિન",
-  entryTitle:"જોબ વર્ક એન્ટ્રી",date:"તારીખ",company:"કંપનીનું નામ",
-  type:"વ્યવહારનો પ્રકાર",give:"કામ આપ્યું",take:"કામ લીધું",
-  department:"વિભાગ",pieces:"પીસ",rate:"પ્રતિ પીસ ભાવ (₹)",
-  amount:"કુલ રકમ",save:"સેવ કરો",update:"અપડેટ કરો",clear:"સાફ કરો",
-  note:"કુલ રકમ = પીસ × પ્રતિ પીસ ભાવ.",recordsTitle:"બધા જોબ વર્ક રેકોર્ડ",
-  filter:"કંપનીના નામથી શોધો",reportTitle:"જોબ વર્ક રિપોર્ટ",
-  from:"શરૂઆતની તારીખ",to:"છેલ્લી તારીખ",show:"રિપોર્ટ બતાવો",png:"ઇમેજ સેવ કરો (PNG)",
-  reportNote:"પસંદ કરેલી બધી તારીખો એક PNG ઇમેજમાં સેવ થશે.",
-  dateHead:"તારીખ",companyHead:"કંપની",typeHead:"પ્રકાર",deptHead:"વિભાગ",
-  piecesHead:"પીસ",rateHead:"ભાવ",amountHead:"રકમ",action:"કાર્ય",
-  edit:"એડિટ",delete:"ડિલીટ",restore:"રીસ્ટોર",permanent:"કાયમી ડિલીટ",
-  given:"આપ્યું",received:"લીધું",total:"કુલ",
-  totalGiven:"કુલ કામ આપ્યું",totalReceived:"કુલ કામ લીધું",
-  totalGivenAmount:"આપેલા કામની રકમ",totalReceivedAmount:"લીધેલા કામની રકમ",
-  noRecords:"કોઈ રેકોર્ડ મળ્યો નથી.",saved:"એન્ટ્રી સેવ થઈ.",
-  updated:"એન્ટ્રી અપડેટ થઈ.",duplicate:"ડુપ્લિકેટ એન્ટ્રી માન્ય નથી.",
-  badDate:"સાચી તારીખ પસંદ કરો.",dateOrder:"શરૂઆતની તારીખ છેલ્લી તારીખ પછી ન હોવી જોઈએ.",
-  confirm:"રીસાયકલ બિનમાં મોકલવી?",confirmPermanent:"કાયમ માટે ડિલીટ કરવી?",
-  loading:"PNG ઇમેજ તૈયાર થઈ રહી છે...",done:"PNG ઇમેજ સેવ થઈ ગઈ.",error:"ભૂલ: "
+ take:"A - બહારથી કામ મળ્યું",give:"B - બહાર કામ આપ્યું",
+ saved:"એન્ટ્રી સેવ થઈ.",updated:"એન્ટ્રી અપડેટ થઈ.",
+ noRecords:"કોઈ રેકોર્ડ મળ્યો નથી.",edit:"એડિટ",
+ delete:"બિનમાં મોકલો",restore:"રીસ્ટોર",
+ confirm:"રીસાયકલ બિનમાં મોકલવું?",
+ confirmPermanent:"કાયમ માટે ડિલીટ કરવું?",
+ error:"ભૂલ: ",given:"આપેલું કામ (B)",
+ received:"મળેલું કામ (A)",total:"કુલ",
+ wages:"પૂર્ણ પીસની મજૂરી",paid:"ચૂકવેલ",
+ due:"બાકી",report:"જોબ વર્ક રિપોર્ટ",
+ note:"મજૂરી = પૂર્ણ પીસ × ભાવ. બાકી પીસની મજૂરી ગણાશે નહીં।"
  }
 };
 
 let lang="en",records=[],authorized=false,editingId=null;
-const t=k=>text[lang][k]||text.en[k]||k;
+const tr=k=>translations[lang]?.[k]||translations.en[k]||k;
+
 const today=()=>{
  const d=new Date();
  return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 };
-const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{
+ minimumFractionDigits:2,maximumFractionDigits:2
+});
 const number=n=>Number(n||0).toLocaleString("en-IN");
 const dateFormat=s=>s?s.split("-").reverse().join("/"):"";
+
+const completed=x=>Number(x.completedPieces??x.pieces??0);
+const pending=x=>Math.max(0,Number(x.pieces||0)-completed(x));
+const wages=x=>Number((completed(x)*Number(x.rate||0)).toFixed(2));
+const paid=x=>Number(x.paidAmount||0);
+const due=x=>Math.max(0,wages(x)-paid(x));
 
 function msg(s,color="green"){
  $("message").textContent=s;
  $("message").style.color=color;
 }
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function deptName(k){
+ return departments[k]?.[lang]||k;
+}
+function typeName(k){
+ return tr(k);
+}
+
 function setLang(l){
- lang=text[l]?l:"en";
- document.documentElement.lang=lang;
- Object.entries({
-  pageTitle:"title",adminLabel:"admin",entryTab:"entryTab",
-  recordsTab:"recordsTab",reportTab:"reportTab",trashTab:"trashTab",
-  entryTitle:"entryTitle",dateLabel:"date",companyLabel:"company",
-  typeLabel:"type",departmentLabel:"department",piecesLabel:"pieces",
-  rateLabel:"rate",amountLabel:"amount",saveBtn:editingId?"update":"save",
-  clearBtn:"clear",entryNote:"note",recordsTitle:"recordsTitle",
-  filterLabel:"filter",reportTitle:"reportTitle",fromLabel:"from",
-  toLabel:"to",showBtn:"show",pngBtn:"png",reportNote:"reportNote",
-  rhDate:"dateHead",rhCompany:"companyHead",rhType:"typeHead",
-  rhDept:"deptHead",rhPieces:"piecesHead",rhRate:"rateHead",
-  rhAmount:"amountHead",rhAction:"action",trashTitle:"trashTab"
- }).forEach(([id,k])=>{if($(id))$(id).textContent=t(k)});
- fillDepartment();
+ lang=translations[l]?l:"en";
  renderRecords();
  renderTrash();
  renderReport();
-}
-function fillDepartment(){
- const old=$("department").value;
- $("department").innerHTML=Object.keys(departments).map(k=>
-  `<option value="${k}">${departments[k][lang]}</option>`
- ).join("");
- if(departments[old])$("department").value=old;
+ $("entryNote").textContent=tr("note");
 }
 $("language").onchange=e=>setLang(e.target.value);
+
+function updateCalc(){
+ const total=Number($("pieces").value||0);
+ const done=Number($("completedPieces").value||0);
+ const rate=Number($("rate").value||0);
+ const pendingCount=Math.max(0,total-done);
+ const amount=done*rate;
+
+ $("pendingPieces").value=pendingCount;
+ $("totalAmount").textContent=money(amount);
+ $("pendingAmount").textContent=money(0);
+
+ const paidValue=Number($("paidAmount").value||0);
+ $("dueAmount").textContent=money(Math.max(0,amount-paidValue));
+
+ $("paymentBox").classList.toggle(
+  "hidden",$("type").value!=="give"
+ );
+}
+
+["pieces","completedPieces","rate","paidAmount"].forEach(id=>{
+ $(id).addEventListener("input",updateCalc);
+});
+$("type").onchange=updateCalc;
 
 function showPanel(name){
  ["entry","records","report","trash"].forEach(k=>{
@@ -350,73 +407,99 @@ function showPanel(name){
  if(name==="report")renderReport();
  if(name==="trash")renderTrash();
 }
+
 $("entryTab").onclick=()=>showPanel("entry");
 $("recordsTab").onclick=()=>showPanel("records");
 $("reportTab").onclick=()=>showPanel("report");
 $("trashTab").onclick=()=>showPanel("trash");
 
-function calculate(){
- const pieces=Number($("pieces").value||0);
- const rate=Number($("rate").value||0);
- $("totalAmount").textContent=money(pieces*rate);
-}
-$("pieces").oninput=calculate;
-$("rate").oninput=calculate;
-
 async function load(){
  const snap=await getDocs(collection(db,"jobWorkEntries"));
  records=snap.docs.map(d=>({id:d.id,...d.data()}));
- renderRecords();renderTrash();renderReport();
+ renderRecords();
+ renderTrash();
+ renderReport();
 }
 
 function clearForm(){
  editingId=null;
  $("date").value=today();
  $("company").value="";
- $("type").value="give";
+ $("type").value="take";
  $("department").value="talia";
  $("pieces").value="";
+ $("completedPieces").value="";
+ $("pendingPieces").value="0";
  $("rate").value="";
- $("saveBtn").textContent=t("save");
- calculate();
+ $("paidAmount").value="0";
+ $("saveBtn").textContent="Save Entry";
+ updateCalc();
 }
 $("clearBtn").onclick=clearForm;
 
 $("saveBtn").onclick=async()=>{
  if(!authorized)return;
+
  const date=$("date").value;
  const company=$("company").value.trim();
  const type=$("type").value;
  const department=$("department").value;
- const pieces=Number($("pieces").value);
+ const total=Number($("pieces").value);
+ const done=Number($("completedPieces").value);
  const rate=Number($("rate").value);
+ const paidValue=type==="give"?Number($("paidAmount").value||0):0;
 
- if(!date||!company||$("pieces").value===""||$("rate").value===""||
-  !Number.isInteger(pieces)||pieces<=0||!Number.isFinite(rate)||rate<0){
-  msg("Please enter date, company, pieces and a valid rate.","red");
+ if(!date||!company||$("pieces").value===""||
+    $("completedPieces").value===""||$("rate").value===""){
+  msg("Please enter date, company, total pieces, completed pieces and rate.","red");
   return;
  }
 
- const amount=Number((pieces*rate).toFixed(2));
+ if(!Number.isInteger(total)||total<=0||
+    !Number.isInteger(done)||done<0||done>total||
+    !Number.isFinite(rate)||rate<0||
+    !Number.isFinite(paidValue)||paidValue<0){
+  msg("Check pieces, completed pieces, rate and payment values.","red");
+  return;
+ }
+
+ const amount=Number((done*rate).toFixed(2));
+
+ if(paidValue>amount){
+  msg("Paid amount cannot be greater than wages for completed pieces.","red");
+  return;
+ }
+
  const data={
-  date,company,type,department,pieces,rate,amount,
-  deleted:false,updatedAt:new Date().toISOString()
+  date,company,type,department,
+  pieces:total,
+  completedPieces:done,
+  pendingPieces:total-done,
+  rate,
+  amount,
+  paidAmount:paidValue,
+  deleted:false,
+  updatedAt:new Date().toISOString()
  };
 
  try{
   $("saveBtn").disabled=true;
+
   if(editingId){
    await updateDoc(doc(db,"jobWorkEntries",editingId),data);
-   msg(t("updated"));
+   msg(tr("updated"));
   }else{
    const id="job_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
    await setDoc(doc(db,"jobWorkEntries",id),data);
-   msg(t("saved"));
+   msg(tr("saved"));
   }
+
   clearForm();
   await load();
+
  }catch(e){
-  console.error(e);msg(t("error")+e.message,"red");
+  console.error(e);
+  msg(tr("error")+e.message,"red");
  }finally{
   $("saveBtn").disabled=false;
  }
@@ -424,228 +507,351 @@ $("saveBtn").onclick=async()=>{
 
 function renderRecords(){
  if(!authorized)return;
+
  const q=$("searchCompany").value.trim().toLowerCase();
- const list=records.filter(x=>!x.deleted&&
+
+ const list=records.filter(x=>
+  !x.deleted&&
   String(x.company||"").toLowerCase().includes(q)
- ).sort((a,b)=>b.date.localeCompare(a.date));
+ ).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 
  $("recordRows").innerHTML=list.length?list.map(x=>`
-  <tr>
-   <td>${dateFormat(x.date)}</td>
-   <td>${escapeHTML(x.company)}</td>
-   <td>${x.type==="give"?t("given"):t("received")}</td>
-   <td>${departments[x.department]?.[lang]||x.department}</td>
-   <td>${number(x.pieces)}</td>
-   <td>${money(x.rate)}</td>
-   <td>${money(x.amount)}</td>
-   <td>
-    <button class="secondary" data-edit="${x.id}">${t("edit")}</button>
-    <button class="danger" data-del="${x.id}">${t("delete")}</button>
-   </td>
-  </tr>
- `).join(""):`<tr><td colspan="8">${t("noRecords")}</td></tr>`;
+ <tr>
+  <td>${dateFormat(x.date)}</td>
+  <td>${escapeHTML(x.company)}</td>
+  <td>${typeName(x.type)}</td>
+  <td>${deptName(x.department)}</td>
+  <td>${number(x.pieces)}</td>
+  <td>${number(completed(x))}</td>
+  <td>${number(pending(x))}</td>
+  <td>${money(x.rate)}</td>
+  <td>${money(wages(x))}</td>
+  <td>${x.type==="give"?money(paid(x)):"—"}</td>
+  <td>${x.type==="give"?money(due(x)):"—"}</td>
+  <td>
+   <button class="secondary" data-edit="${x.id}">${tr("edit")}</button>
+   <button class="danger" data-del="${x.id}">${tr("delete")}</button>
+  </td>
+ </tr>
+ `).join(""):`<tr><td colspan="12">${tr("noRecords")}</td></tr>`;
 
  $("recordRows").querySelectorAll("[data-edit]").forEach(b=>{
   b.onclick=()=>editRecord(b.dataset.edit);
  });
+
  $("recordRows").querySelectorAll("[data-del]").forEach(b=>{
   b.onclick=()=>moveTrash(b.dataset.del);
  });
 }
+
 $("searchCompany").oninput=renderRecords;
 
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
 function editRecord(id){
  const x=records.find(r=>r.id===id);
  if(!x||x.deleted)return;
+
  editingId=id;
  $("date").value=x.date;
  $("company").value=x.company;
  $("type").value=x.type;
  $("department").value=x.department;
  $("pieces").value=x.pieces;
+ $("completedPieces").value=completed(x);
  $("rate").value=x.rate;
- $("saveBtn").textContent=t("update");
- calculate();
+ $("paidAmount").value=paid(x);
+
+ $("saveBtn").textContent="Update Entry";
+ updateCalc();
  showPanel("entry");
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 async function moveTrash(id){
- if(!confirm(t("confirm")))return;
+ if(!confirm(tr("confirm")))return;
+
  try{
   await updateDoc(doc(db,"jobWorkEntries",id),{
-   deleted:true,deletedAt:new Date().toISOString()
+   deleted:true,
+   deletedAt:new Date().toISOString()
   });
   await load();
- }catch(e){msg(t("error")+e.message,"red")}
+ }catch(e){
+  msg(tr("error")+e.message,"red");
+ }
 }
+
 function renderTrash(){
  if(!authorized)return;
+
  const list=records.filter(x=>x.deleted);
+
  $("trashRows").innerHTML=list.length?list.map(x=>`
-  <tr>
-   <td>${dateFormat(x.date)}</td>
-   <td>${escapeHTML(x.company)}</td>
-   <td>${x.type==="give"?t("given"):t("received")}</td>
-   <td>${departments[x.department]?.[lang]||x.department}</td>
-   <td>${number(x.pieces)}</td>
-   <td>${money(x.amount)}</td>
-   <td>
-    <button class="gold" data-restore="${x.id}">${t("restore")}</button>
-    <button class="danger" data-hard="${x.id}">×</button>
-   </td>
-  </tr>
- `).join(""):`<tr><td colspan="7">${t("noRecords")}</td></tr>`;
+ <tr>
+  <td>${dateFormat(x.date)}</td>
+  <td>${escapeHTML(x.company)}</td>
+  <td>${typeName(x.type)}</td>
+  <td>${deptName(x.department)}</td>
+  <td>${number(x.pieces)}</td>
+  <td>${number(completed(x))}</td>
+  <td>${number(pending(x))}</td>
+  <td>${money(wages(x))}</td>
+  <td>
+   <button class="gold" data-restore="${x.id}">${tr("restore")}</button>
+   <button class="danger" data-hard="${x.id}">×</button>
+  </td>
+ </tr>
+ `).join(""):`<tr><td colspan="9">${tr("noRecords")}</td></tr>`;
 
  $("trashRows").querySelectorAll("[data-restore]").forEach(b=>{
   b.onclick=async()=>{
    try{
     await updateDoc(doc(db,"jobWorkEntries",b.dataset.restore),{deleted:false});
     await load();
-   }catch(e){msg(t("error")+e.message,"red")}
+   }catch(e){
+    msg(tr("error")+e.message,"red");
+   }
   };
  });
+
  $("trashRows").querySelectorAll("[data-hard]").forEach(b=>{
   b.onclick=async()=>{
-   if(!confirm(t("confirmPermanent")))return;
+   if(!confirm(tr("confirmPermanent")))return;
    try{
     await deleteDoc(doc(db,"jobWorkEntries",b.dataset.hard));
     await load();
-   }catch(e){msg(t("error")+e.message,"red")}
+   }catch(e){
+    msg(tr("error")+e.message,"red");
+   }
   };
  });
 }
 
-function dateRange(from,to){
- const out=[],d=new Date(from+"T12:00:00"),end=new Date(to+"T12:00:00");
- while(d<=end&&out.length<366){
-  out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`);
-  d.setDate(d.getDate()+1);
- }
- return out;
-}
 function reportHTML(from,to){
- const list=records.filter(x=>!x.deleted&&x.date>=from&&x.date<=to);
+ const list=records.filter(x=>
+  !x.deleted&&x.date>=from&&x.date<=to
+ );
+
  const given=list.filter(x=>x.type==="give");
  const received=list.filter(x=>x.type==="take");
- const sum=(arr,key)=>arr.reduce((s,x)=>s+Number(x[key]||0),0);
- const group={};
+
+ const sum=(arr,fn)=>arr.reduce((s,x)=>s+fn(x),0);
+ const groups={};
+
  list.forEach(x=>{
-  const k=x.type+"_"+x.department;
-  if(!group[k])group[k]={pieces:0,amount:0};
-  group[k].pieces+=Number(x.pieces||0);
-  group[k].amount+=Number(x.amount||0);
+  const key=x.type+"_"+x.department;
+
+  if(!groups[key]){
+   groups[key]={
+    total:0,completed:0,pending:0,
+    amount:0,paid:0,due:0
+   };
+  }
+
+  groups[key].total+=Number(x.pieces||0);
+  groups[key].completed+=completed(x);
+  groups[key].pending+=pending(x);
+  groups[key].amount+=wages(x);
+  groups[key].paid+=paid(x);
+  groups[key].due+=x.type==="give"?due(x):0;
  });
- const companies=[...new Set(list.map(x=>x.company))].sort();
 
  return `
  <div class="report-page">
   <h1>💎 HEER GEMS</h1>
-  <h2>${t("reportTitle")}</h2>
+  <h2>${tr("report")}</h2>
   <p>${dateFormat(from)} - ${dateFormat(to)}</p>
 
   <div class="cards">
-   <div class="stat"><small>${t("totalGiven")}</small><strong>${number(sum(given,"pieces"))} pcs</strong></div>
-   <div class="stat"><small>${t("totalReceived")}</small><strong>${number(sum(received,"pieces"))} pcs</strong></div>
-   <div class="stat"><small>${t("amount")}</small><strong>${money(sum(given,"amount")+sum(received,"amount"))}</strong></div>
-   <div class="stat"><small>${t("totalGivenAmount")}</small><strong>${money(sum(given,"amount"))}</strong></div>
-   <div class="stat"><small>${t("totalReceivedAmount")}</small><strong>${money(sum(received,"amount"))}</strong></div>
-   <div class="stat"><small>${t("total")}</small><strong>${number(sum(list,"pieces"))} pcs</strong></div>
+   <div class="stat">
+    <small>${tr("received")}</small>
+    <strong>${number(sum(received,x=>Number(x.pieces||0)))} pcs</strong>
+   </div>
+   <div class="stat">
+    <small>${tr("given")}</small>
+    <strong>${number(sum(given,x=>Number(x.pieces||0)))} pcs</strong>
+   </div>
+   <div class="stat">
+    <small>${tr("wages")}</small>
+    <strong>${money(sum(list,wages))}</strong>
+   </div>
+   <div class="stat">
+    <small>${tr("received")} - ${tr("wages")}</small>
+    <strong>${money(sum(received,wages))}</strong>
+   </div>
+   <div class="stat">
+    <small>${tr("given")} - ${tr("wages")}</small>
+    <strong>${money(sum(given,wages))}</strong>
+   </div>
+   <div class="stat">
+    <small>${tr("due")} (B)</small>
+    <strong>${money(sum(given,due))}</strong>
+   </div>
   </div>
 
-  <h3>${t("recordsTitle")}</h3>
+  <h3>Company-wise Details</h3>
+
   <table>
-   <thead><tr>
-    <th>${t("dateHead")}</th><th>${t("companyHead")}</th>
-    <th>${t("typeHead")}</th><th>${t("deptHead")}</th>
-    <th>${t("piecesHead")}</th><th>${t("rateHead")}</th><th>${t("amountHead")}</th>
-   </tr></thead>
+   <thead>
+    <tr>
+     <th>Date</th><th>Company</th><th>Type</th>
+     <th>Dept.</th><th>Total</th><th>Done</th>
+     <th>Pending</th><th>Rate</th><th>Wages</th>
+     <th>Paid</th><th>Due</th>
+    </tr>
+   </thead>
    <tbody>
-   ${list.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`
+    ${list.sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(x=>`
     <tr>
      <td>${dateFormat(x.date)}</td>
      <td>${escapeHTML(x.company)}</td>
-     <td>${x.type==="give"?t("given"):t("received")}</td>
-     <td>${departments[x.department]?.[lang]||x.department}</td>
-     <td>${number(x.pieces)}</td><td>${money(x.rate)}</td><td>${money(x.amount)}</td>
+     <td>${typeName(x.type)}</td>
+     <td>${deptName(x.department)}</td>
+     <td>${number(x.pieces)}</td>
+     <td>${number(completed(x))}</td>
+     <td>${number(pending(x))}</td>
+     <td>${money(x.rate)}</td>
+     <td>${money(wages(x))}</td>
+     <td>${x.type==="give"?money(paid(x)):"—"}</td>
+     <td>${x.type==="give"?money(due(x)):"—"}</td>
     </tr>
-   `).join("")||`<tr><td colspan="7">${t("noRecords")}</td></tr>`}
+    `).join("")||`<tr><td colspan="11">${tr("noRecords")}</td></tr>`}
    </tbody>
   </table>
 
-  <h3>${t("department")} - ${t("total")}</h3>
+  <h3>Department Summary</h3>
+
   <table>
-   <thead><tr><th>${t("deptHead")}</th><th>${t("typeHead")}</th><th>${t("piecesHead")}</th><th>${t("amountHead")}</th></tr></thead>
+   <thead>
+    <tr>
+     <th>Department</th><th>Type</th><th>Total</th>
+     <th>Done</th><th>Pending</th><th>Wages</th>
+     <th>Paid (B)</th><th>Due (B)</th>
+    </tr>
+   </thead>
    <tbody>
-   ${Object.entries(group).map(([key,v])=>{
-    const [type,dept]=key.split("_");
-    return `<tr><td>${departments[dept]?.[lang]||dept}</td><td>${type==="give"?t("given"):t("received")}</td><td>${number(v.pieces)}</td><td>${money(v.amount)}</td></tr>`;
-   }).join("")||`<tr><td colspan="4">${t("noRecords")}</td></tr>`}
+    ${Object.entries(groups).map(([key,v])=>{
+     const [type,dept]=key.split("_");
+     return `
+     <tr>
+      <td>${deptName(dept)}</td>
+      <td>${typeName(type)}</td>
+      <td>${number(v.total)}</td>
+      <td>${number(v.completed)}</td>
+      <td>${number(v.pending)}</td>
+      <td>${money(v.amount)}</td>
+      <td>${type==="give"?money(v.paid):"—"}</td>
+      <td>${type==="give"?money(v.due):"—"}</td>
+     </tr>`;
+    }).join("")||`<tr><td colspan="8">${tr("noRecords")}</td></tr>`}
    </tbody>
   </table>
-  <p style="text-align:center;margin-top:18px">HEER GEMS - OFFICE RECORD</p>
+
+  <p>HEER GEMS - OFFICE RECORD</p>
  </div>`;
 }
+
 function renderReport(){
  if(!authorized)return;
- const from=$("fromDate").value,to=$("toDate").value;
- if(!from||!to||from>to){$("reportContent").innerHTML="";return}
+ const from=$("fromDate").value;
+ const to=$("toDate").value;
+
+ if(!from||!to||from>to){
+  $("reportContent").innerHTML="";
+  return;
+ }
  $("reportContent").innerHTML=reportHTML(from,to);
 }
+
 $("showBtn").onclick=()=>{
- const from=$("fromDate").value,to=$("toDate").value;
- if(!from||!to){msg(t("badDate"),"red");return}
- if(from>to){msg(t("dateOrder"),"red");return}
- if(dateRange(from,to).length>=366){msg("Please select less than 366 days.","red");return}
- msg("");renderReport();
+ const f=$("fromDate").value;
+ const t=$("toDate").value;
+
+ if(!f||!t||f>t){
+  msg("Please select a valid date range.","red");
+  return;
+ }
+ msg("");
+ renderReport();
 };
+
 $("fromDate").onchange=renderReport;
 $("toDate").onchange=renderReport;
 
 $("pngBtn").onclick=async()=>{
- const from=$("fromDate").value,to=$("toDate").value;
- if(!from||!to){msg(t("badDate"),"red");return}
- if(from>to){msg(t("dateOrder"),"red");return}
- if(dateRange(from,to).length>=366){msg("Please select less than 366 days.","red");return}
- if(!window.html2canvas){msg("PNG library not loaded. Check internet.","red");return}
+ const from=$("fromDate").value;
+ const to=$("toDate").value;
+
+ if(!from||!to||from>to){
+  msg("Please select a valid date range.","red");
+  return;
+ }
+
+ if(!window.html2canvas){
+  msg("PNG library not loaded. Check internet.","red");
+  return;
+ }
 
  const btn=$("pngBtn");
  btn.disabled=true;
+
  try{
-  msg(t("loading"),"#172b45");
   renderReport();
-  await new Promise(r=>setTimeout(r,300));
+  await new Promise(r=>setTimeout(r,250));
+
   const page=$("reportContent").firstElementChild;
+  if(!page)throw new Error("No report to export");
+
   const canvas=await html2canvas(page,{
-   scale:2,backgroundColor:"#ffffff",logging:false
+   scale:2,
+   backgroundColor:"#fff",
+   logging:false
   });
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+
+  const blob=await new Promise(resolve=>
+   canvas.toBlob(resolve,"image/png")
+  );
+
   if(!blob)throw new Error("PNG conversion failed");
+
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
+
   a.href=url;
   a.download=`HEER-GEMS-JOB-WORK-${from}-to-${to}.png`;
-  document.body.appendChild(a);a.click();a.remove();
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
   setTimeout(()=>URL.revokeObjectURL(url),15000);
-  msg(t("done"));
+  msg("PNG image saved.");
+
  }catch(e){
-  console.error(e);msg(t("error")+e.message,"red");
- }finally{btn.disabled=false}
+  console.error(e);
+  msg(tr("error")+e.message,"red");
+ }finally{
+  btn.disabled=false;
+ }
 };
 
 onAuthStateChanged(auth,async user=>{
- if(!user){location.replace("login.html");return}
- if(user.uid!==ADMIN_UID){
-  await signOut(auth);location.replace("login.html");return;
+ if(!user){
+  location.replace("login.html");
+  return;
  }
+
+ if(user.uid!==ADMIN_UID){
+  await signOut(auth);
+  location.replace("login.html");
+  return;
+ }
+
  authorized=true;
  $("date").value=today();
  $("fromDate").value=today();
  $("toDate").value=today();
+ clearForm();
+
  try{
   await load();
   setLang("en");
