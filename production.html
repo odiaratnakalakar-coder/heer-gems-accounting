@@ -1,26 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>HEER GEMS - Production Management</title>
-
+<title>HEER GEMS - Job Work Management</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f5f9;color:#17212f;font-family:Arial,sans-serif}
-header{background:#101827;color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:22px;font-weight:bold;color:#e8c56c}
+header{background:#101827;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{color:#e8c56c;font-size:22px;font-weight:bold}
 select,input{width:100%;padding:12px;border:1px solid #d8deea;border-radius:8px;background:white;font-size:15px}
-header select{width:auto;min-width:110px}
-.container{width:95%;max-width:1100px;margin:20px auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header select{width:auto;min-width:130px}
+.container{width:95%;max-width:1150px;margin:20px auto}
 .panel{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #17212f0d}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 label{display:block;font-weight:bold;margin:12px 0 6px}
-.grid,.report-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{padding:12px 15px;border:0;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{padding:12px 15px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .gold{background:#e9c46a;color:#17212f}
 .primary{background:#172b45;color:white}
 .secondary{background:#e9edf4;color:#17212f}
@@ -30,842 +28,558 @@ button:disabled{opacity:.55;cursor:wait}
 .active{background:#172b45;color:white}
 .hidden{display:none!important}
 .muted{color:#7a8493;font-size:13px;line-height:1.5}
-#message{margin:12px 0;overflow-wrap:anywhere;line-height:1.5}
+#message{margin:12px 0;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{background:#f2f5fa;padding:13px;border-radius:9px}
+.stat small{display:block;color:#687487;margin-bottom:7px}
+.stat strong{font-size:21px}
 .table-wrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:580px;font-size:13px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
 th,td{padding:9px;border:1px solid #ddd;text-align:center}
 th{background:#172b45;color:white}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.stat{background:#f2f5fa;padding:12px;border-radius:8px}
-.stat small{display:block;color:#687487;margin-bottom:6px}
-.stat strong{font-size:21px}
-.report-page{background:#fff;width:100%;padding:18px;margin:14px 0;border:1px solid #ddd}
-.rh{text-align:center}
-.rh h1{font-size:24px;margin:3px}
-.rh h2{font-size:19px;margin:7px}
-.rh p{margin:7px}
-.meta{display:flex;justify-content:space-between;gap:10px;margin:16px 0;font-size:14px;font-weight:bold}
-.report-table{min-width:0!important;width:100%;table-layout:fixed}
-.report-table th,.report-table td{padding:9px 5px;font-size:13px;border:1px solid #555}
-.report-table .dept{text-align:left;font-weight:bold}
-.total{font-weight:bold;background:#e9edf4}
-.sign{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin:38px 0 0;text-align:center;font-size:12px}
-.sign div{border-top:1px solid #333;padding-top:8px}
-.report-footer{text-align:center;font-size:12px;margin-top:20px}
-footer{text-align:center;color:#8993a3;padding:24px}
-@media(max-width:550px){
- .grid,.report-controls{grid-template-columns:1fr}
- .cards{grid-template-columns:1fr 1fr}
- header{padding:13px}
- .report-page{padding:12px}
- .report-table th,.report-table td{font-size:11px;padding:6px 3px}
- .rh h1{font-size:21px}
- .rh h2{font-size:16px}
+.report-page{background:white;padding:18px;margin:15px 0;border:1px solid #ddd}
+.report-page h1,.report-page h2,.report-page p{text-align:center}
+.report-page h1{font-size:24px;margin:4px}
+.report-page h2{font-size:18px;margin:8px}
+.report-page table{min-width:0;width:100%;table-layout:fixed}
+.report-page th,.report-page td{font-size:11px;padding:6px 2px;border:1px solid #555;overflow-wrap:anywhere}
+footer{text-align:center;color:#8993a3;padding:25px}
+.hint{background:#fff8e5;border:1px solid #f0d78e;padding:10px;border-radius:8px;font-size:13px;line-height:1.5}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.report-page{padding:8px}.report-page th,.report-page td{font-size:9px;padding:4px 1px}.logo{font-size:19px}}
+
+/* REPORT LAYOUT FIX v2: prevent clipped summary cards and table columns */
+#reportContent{
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.report-page{
+  width:1120px;
+  max-width:none;
+  margin:15px auto;
+  padding:24px;
+  overflow:visible;
+}
+.report-page .cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  align-items:stretch;
+}
+.report-page .stat{
+  min-width:0;
+  min-height:150px;
+  height:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  overflow:visible;
+  padding:16px;
+}
+.report-page .stat small{
+  display:block;
+  font-size:16px;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.report-page .stat strong{
+  display:block;
+  margin-top:18px;
+  font-size:25px;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.report-page table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+.report-page th,.report-page td{
+  font-size:12px;
+  line-height:1.35;
+  padding:8px 5px;
+  vertical-align:middle;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.report-page th{font-size:12px}
+.report-page table:first-of-type th:nth-child(1),
+.report-page table:first-of-type td:nth-child(1){width:12%}
+.report-page table:first-of-type th:nth-child(2),
+.report-page table:first-of-type td:nth-child(2){width:12%}
+.report-page table:first-of-type th:nth-child(3),
+.report-page table:first-of-type td:nth-child(3){width:9%}
+.report-page table:first-of-type th:nth-child(4),
+.report-page table:first-of-type td:nth-child(4){width:13%}
+.report-page table:first-of-type th:nth-child(5),
+.report-page table:first-of-type td:nth-child(5){width:8%}
+.report-page table:first-of-type th:nth-child(6),
+.report-page table:first-of-type td:nth-child(6){width:9%}
+.report-page table:first-of-type th:nth-child(7),
+.report-page table:first-of-type td:nth-child(7){width:8%}
+.report-page table:first-of-type th:nth-child(8),
+.report-page table:first-of-type td:nth-child(8){width:7%}
+.report-page table:first-of-type th:nth-child(9),
+.report-page table:first-of-type td:nth-child(9){width:10%}
+.report-page table:first-of-type th:nth-child(10),
+.report-page table:first-of-type td:nth-child(10){width:6%}
+.report-page table:first-of-type th:nth-child(11),
+.report-page table:first-of-type td:nth-child(11){width:6%}
+.report-page table:last-of-type th:nth-child(1),
+.report-page table:last-of-type td:nth-child(1){width:14%}
+.report-page table:last-of-type th:nth-child(2),
+.report-page table:last-of-type td:nth-child(2){width:26%}
+.report-page table:last-of-type th:nth-child(3),
+.report-page table:last-of-type td:nth-child(3){width:12%}
+.report-page table:last-of-type th:nth-child(4),
+.report-page table:last-of-type td:nth-child(4){width:12%}
+.report-page table:last-of-type th:nth-child(5),
+.report-page table:last-of-type td:nth-child(5){width:12%}
+.report-page table:last-of-type th:nth-child(6),
+.report-page table:last-of-type td:nth-child(6){width:12%}
+.report-page table:last-of-type th:nth-child(7),
+.report-page table:last-of-type td:nth-child(7){width:6%}
+.report-page table:last-of-type th:nth-child(8),
+.report-page table:last-of-type td:nth-child(8){width:6%}
+.report-page h3{margin:26px 0 10px;font-size:22px}
+@media print{
+  #reportContent{overflow:visible}
+  .report-page{
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+  }
+  .report-page table{
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+  }
+  .report-page th,.report-page td{
+    font-size:8.5pt;
+    padding:4px 3px;
+    overflow-wrap:anywhere;
+  }
+  .report-page .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .report-page .stat{min-height:95px;height:auto;justify-content:flex-start;padding:8px}
+  .report-page .stat small{font-size:9pt;line-height:1.25}
+  .report-page .stat strong{font-size:13pt;margin-top:10px;line-height:1.2}
+}
+
+@media print{header,.top,.tabs,#message,.no-print,footer{display:none!important}body{background:white}.container{width:100%;margin:0}.panel{box-shadow:none;border:0}}
+
+/* REPORT LAYOUT FIX v3: spacing, card height and section separation */
+.report-page{
+  width:1120px !important;
+  max-width:none !important;
+  padding:30px !important;
+}
+.report-page > h1{
+  margin:0 0 8px !important;
+  line-height:1.15 !important;
+}
+.report-page > h2{
+  margin:8px 0 14px !important;
+  line-height:1.2 !important;
+}
+.report-page > p:first-of-type{
+  margin:14px 0 34px !important;
+  line-height:1.25 !important;
+}
+.report-page .cards{
+  margin:30px 0 54px !important;
+  gap:14px !important;
+  grid-auto-rows:minmax(178px,auto) !important;
+  align-items:stretch !important;
+}
+.report-page .stat{
+  min-height:178px !important;
+  height:auto !important;
+  padding:18px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  overflow:visible !important;
+}
+.report-page .stat small{
+  font-size:17px !important;
+  line-height:1.4 !important;
+}
+.report-page .stat strong{
+  margin:0 !important;
+  font-size:27px !important;
+  line-height:1.2 !important;
+}
+.report-page h3{
+  display:block !important;
+  clear:both !important;
+  position:relative !important;
+  margin:48px 0 18px !important;
+  padding:0 !important;
+  line-height:1.25 !important;
+  font-size:25px !important;
+}
+.report-page table{
+  display:table !important;
+  width:100% !important;
+  margin:0 0 52px !important;
+  border-collapse:collapse !important;
+  table-layout:fixed !important;
+}
+.report-page th,.report-page td{
+  padding:10px 6px !important;
+  line-height:1.4 !important;
+  vertical-align:middle !important;
+}
+.report-page tbody td{
+  min-height:54px !important;
+}
+.report-page > p:last-child{
+  margin:42px 0 0 !important;
+  padding:8px 0 0 !important;
+  line-height:1.3 !important;
 }
 @media print{
- header,.no-print,footer,#message,.top{display:none!important}
- body{background:white}
- .container{width:100%;margin:0;padding:0}
- .panel{box-shadow:none;border:0;padding:0;margin:0}
+  .report-page{
+    width:100% !important;
+    max-width:100% !important;
+    padding:0 !important;
+  }
+  .report-page > p:first-of-type{
+    margin:10px 0 20px !important;
+  }
+  .report-page .cards{
+    margin:18px 0 30px !important;
+    grid-auto-rows:minmax(105px,auto) !important;
+  }
+  .report-page .stat{
+    min-height:105px !important;
+    padding:8px !important;
+    gap:8px !important;
+  }
+  .report-page .stat small{font-size:9pt !important}
+  .report-page .stat strong{font-size:13pt !important}
+  .report-page h3{
+    margin:28px 0 12px !important;
+    font-size:16pt !important;
+  }
+  .report-page table{margin-bottom:28px !important}
+  .report-page th,.report-page td{
+    padding:4px 3px !important;
+    font-size:8pt !important;
+  }
 }
+
+
+/* SUMMARY CARD LABELS OFF: show only totals and amounts */
+.report-page .cards .stat small{
+  display:none !important;
+}
+.report-page .cards .stat{
+  justify-content:center !important;
+  align-items:flex-start !important;
+  gap:0 !important;
+}
+.report-page .cards .stat strong{
+  margin:0 !important;
+}
+@media print{
+  .report-page .cards .stat small{
+    display:none !important;
+  }
+}
+
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">💎 HEER GEMS</div>
- <select id="language">
-  <option value="en">English</option>
-  <option value="hi">हिन्दी</option>
-  <option value="gu">ગુજરાતી</option>
+ <select id="language" aria-label="Language">
+  <option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option>
  </select>
 </header>
 
 <main class="container">
-
  <div class="top">
-  <div>
-   <h2 id="pageTitle">Production Management</h2>
-   <p class="muted" id="adminLabel">Admin Office Panel</p>
-  </div>
-  <button class="secondary no-print" id="backBtn">← Dashboard</button>
+  <div><h2 id="pageTitle" data-i18n="pageTitle">Job Work Management</h2><p class="muted" data-i18n="subtitle">Company-wise job work and wages</p></div>
+  <button class="secondary" id="dashboardBtn">← <span data-i18n="dashboard">Dashboard</span></button>
  </div>
 
- <div class="tabs no-print">
-  <button id="tabEntry" class="active">Daily Entry</button>
-  <button id="tabBook" class="secondary">Monthly Notebook</button>
-  <button id="tabReport" class="secondary">Office Report</button>
-  <button id="tabTrash" class="secondary">Recycle Bin</button>
+ <div class="tabs">
+  <button id="entryTab" class="active" data-i18n="newEntry">New Entry</button>
+  <button id="recordsTab" class="secondary" data-i18n="allRecords">All Records</button>
+  <button id="reportTab" class="secondary" data-i18n="reports">Reports</button>
+  <button id="trashTab" class="secondary" data-i18n="recycleBin">Recycle Bin</button>
  </div>
+ <p id="message" role="status"></p>
 
- <p id="message"></p>
-
- <!-- DAILY ENTRY -->
  <section id="entryPanel" class="panel">
-  <h2 id="entryTitle">Daily Production Entry</h2>
-
-  <label id="deptLabel">Department</label>
-  <select id="dept"></select>
-
+  <h2 data-i18n="jobWorkEntry">Job Work Entry</h2>
   <div class="grid">
-   <div>
-    <label id="dateLabel">Date</label>
-    <input type="date" id="date">
-   </div>
-   <div>
-    <label id="workersLabel">Number of Artisans</label>
-    <input type="number" min="0" step="1" id="workers">
-   </div>
-   <div>
-    <label id="prodLabel">Total Production (Pieces)</label>
-    <input type="number" min="0" step="1" id="production">
-   </div>
-   <div>
-    <label id="repairLabel">Repair Pieces</label>
-    <input type="number" min="0" step="1" id="repair">
-   </div>
+   <div><label for="date" data-i18n="date">Date</label><input type="date" id="date"></div>
+   <div><label for="company" data-i18n="companyName">Company Name</label><input type="text" id="company" data-i18n-placeholder="companyPlaceholder" placeholder="Enter company name"></div>
   </div>
-
-  <div class="actions">
-   <button class="gold" id="saveBtn">Save Entry</button>
-   <button class="secondary" id="clearBtn">Clear</button>
+  <div class="grid">
+   <div><label for="type" data-i18n="workType">Work Type</label><select id="type"><option value="take">A - Outside Work Received</option><option value="give">B - Work Given to Outside Company</option></select></div>
+   <div><label for="department" data-i18n="department">Department</label><select id="department"><option value="talia">Talia</option><option value="pel">Pel</option><option value="mathal">Mathal</option><option value="russian">Russian</option><option value="table">Table</option></select></div>
   </div>
-  <p class="muted" id="entryNote">One entry per department per date. Repair is separate.</p>
- </section>
-
- <!-- MONTHLY NOTEBOOK -->
- <section id="bookPanel" class="panel hidden">
-  <h2 id="bookTitle">Monthly Notebook</h2>
-
-  <label id="bookDeptLabel">Select Department</label>
-  <select id="bookDept"></select>
-
-  <p id="monthName"></p>
-
+  <div class="grid">
+   <div><label for="pieces" data-i18n="totalPieces">Total Pieces</label><input type="number" id="pieces" min="1" step="1" data-i18n-placeholder="totalPlaceholder" placeholder="Total pieces"></div>
+   <div><label for="completedPieces" data-i18n="completedPieces">Completed / Returned Pieces</label><input type="number" id="completedPieces" min="0" step="1" data-i18n-placeholder="completedPlaceholder" placeholder="Completed pieces"></div>
+  </div>
+  <div class="grid">
+   <div><label for="pendingPieces" data-i18n="pendingRaw">Pending Raw Pieces</label><input type="number" id="pendingPieces" readonly value="0"></div>
+   <div><label for="rate" data-i18n="rate">Rate Per Completed Piece (₹)</label><input type="number" id="rate" min="0" step="0.01" data-i18n-placeholder="ratePlaceholder" placeholder="Rate"></div>
+  </div>
   <div class="cards">
-   <div class="stat">
-    <small id="sumProdLabel">Total Production</small>
-    <strong id="sumProd">0</strong>
-   </div>
-   <div class="stat">
-    <small id="sumRepairLabel">Total Repair</small>
-    <strong id="sumRepair">0</strong>
-   </div>
-   <div class="stat">
-    <small id="sumWorkersLabel">Artisan Count Total</small>
-    <strong id="sumWorkers">0</strong>
-   </div>
+   <div class="stat"><small data-i18n="wagesCompleted">Wages for Completed Pieces</small><strong id="totalAmount">₹0.00</strong></div>
+   <div class="stat"><small data-i18n="pendingWages">Pending Pieces Wages (Not Counted)</small><strong id="pendingAmount">₹0.00</strong></div>
+   <div class="stat"><small data-i18n="paymentDue">Payment Due (B only)</small><strong id="dueAmount">₹0.00</strong></div>
   </div>
-
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th id="hDate">Date</th>
-      <th id="hProd">Production</th>
-      <th id="hRepair">Repair</th>
-      <th id="hWorkers">Artisans</th>
-      <th class="no-print" id="hAction">Action</th>
-     </tr>
-    </thead>
-    <tbody id="bookRows"></tbody>
-   </table>
+  <div id="paymentBox">
+   <label for="paidAmount" data-i18n="paidOutside">Amount Paid to Outside Company (₹)</label>
+   <input type="number" id="paidAmount" min="0" step="0.01" value="0">
   </div>
-
-  <div class="actions no-print">
-   <button class="primary" id="printBookBtn">Print Notebook</button>
-  </div>
+  <p class="hint" id="entryNote" data-i18n="note">Wages are calculated ONLY on completed/returned pieces. Pending pieces do not count until completed.</p>
+  <div class="actions"><button class="gold" id="saveBtn" data-i18n="saveEntry">Save Entry</button><button class="secondary" id="clearBtn" data-i18n="clear">Clear</button></div>
  </section>
 
- <!-- OFFICE REPORT -->
+ <section id="recordsPanel" class="panel hidden">
+  <h2 data-i18n="allJobRecords">All Job Work Records</h2>
+  <label for="searchCompany" data-i18n="filterCompany">Filter by Company Name</label>
+  <input id="searchCompany" data-i18n-placeholder="searchCompany" placeholder="Search company">
+  <div class="table-wrap" style="margin-top:14px"><table><thead><tr>
+   <th data-i18n="date">Date</th><th data-i18n="company">Company</th><th data-i18n="type">Type</th><th data-i18n="department">Department</th><th data-i18n="total">Total Pieces</th><th data-i18n="completed">Completed</th><th data-i18n="pending">Pending</th><th data-i18n="rateShort">Rate</th><th data-i18n="wages">Wages</th><th data-i18n="paidB">Paid (B)</th><th data-i18n="dueB">Due (B)</th><th data-i18n="action">Action</th>
+  </tr></thead><tbody id="recordRows"></tbody></table></div>
+ </section>
+
  <section id="reportPanel" class="panel hidden">
-  <div class="no-print">
-   <h2 id="reportTitle">Office Production Report</h2>
-
-   <div class="report-controls">
-    <div>
-     <label id="fromLabel">From Date</label>
-     <input type="date" id="fromDate">
-    </div>
-    <div>
-     <label id="toLabel">To Date</label>
-     <input type="date" id="toDate">
-    </div>
-   </div>
-
-   <div class="actions">
-    <button class="primary" id="showReportBtn">Show Report</button>
-    <button class="gold" id="saveImageBtn">Save as Image (PNG)</button>
-   </div>
-
-   <p class="muted" id="rangeNote">
-    All selected dates will be saved together in one PNG image.
-   </p>
+  <div class="no-print"><h2 data-i18n="jobReport">Job Work Report</h2>
+   <div class="grid"><div><label for="fromDate" data-i18n="fromDate">From Date</label><input type="date" id="fromDate"></div><div><label for="toDate" data-i18n="toDate">To Date</label><input type="date" id="toDate"></div></div>
+   <div class="actions"><button class="primary" id="showBtn" data-i18n="showReport">Show Report</button><button class="gold" id="pngBtn" data-i18n="savePNG">Save as Image (PNG)</button></div>
+   <p class="muted" data-i18n="reportNote">Reports include completed-piece wages only. Pending-piece wages are excluded.</p>
   </div>
-
-  <div id="reportPages"></div>
+  <div id="reportContent"></div>
  </section>
 
- <!-- RECYCLE BIN -->
  <section id="trashPanel" class="panel hidden">
-  <h2 id="trashTitle">Recycle Bin</h2>
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th id="trashDateHead">Date</th>
-      <th id="trashDeptHead">Department</th>
-      <th id="trashProdHead">Production</th>
-      <th id="trashRepairHead">Repair</th>
-      <th id="trashWorkersHead">Workers</th>
-      <th id="trashActionHead">Action</th>
-     </tr>
-    </thead>
-    <tbody id="trashRows"></tbody>
-   </table>
-  </div>
+  <h2 data-i18n="recycleBin">Recycle Bin</h2>
+  <div class="table-wrap"><table><thead><tr>
+   <th data-i18n="date">Date</th><th data-i18n="company">Company</th><th data-i18n="type">Type</th><th data-i18n="department">Department</th><th data-i18n="total">Total</th><th data-i18n="completed">Completed</th><th data-i18n="pending">Pending</th><th data-i18n="wages">Wages</th><th data-i18n="action">Action</th>
+  </tr></thead><tbody id="trashRows"></tbody></table></div>
  </section>
-
 </main>
+<footer data-i18n="footer">© 2026 HEER GEMS. All Rights Reserved.</footer>
 
-<footer>© 2026 HEER GEMS. All Rights Reserved.</footer>
-
-<!-- PNG IMAGE LIBRARY -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
- getFirestore,collection,getDocs,doc,setDoc,updateDoc,deleteDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,getDocs,doc,setDoc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
+const config={
+ apiKey: "AIzaSyDQXjmdRbi50c5Jern_gnyPzY2sYwe23J8",
  authDomain:"heer-gems-accounting.firebaseapp.com",
  projectId:"heer-gems-accounting",
  storageBucket:"heer-gems-accounting.firebasestorage.app",
  messagingSenderId:"402585164284",
  appId:"1:402585164284:web:f84b1f138f2a15ef2f7a79"
 };
-
 const ADMIN_UID="3IGaI1478fMUZS6pjEk54voJI5u2";
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
 const departments={
- talia1:{en:"Talia-1",hi:"तलिया-1",gu:"તળિયા-1"},
- talia2:{en:"Talia-2",hi:"तलिया-2",gu:"તળિયા-2"},
- pel1:{en:"Pel-1",hi:"पेल-1",gu:"પેલ-1"},
- pel2:{en:"Pel-2",hi:"पेल-2",gu:"પેલ-2"},
- mathal1:{en:"Mathal-1",hi:"मथाल-1",gu:"મથાળ-1"},
- mathal2:{en:"Mathal-2",hi:"मथाल-2",gu:"મથાળ-2"},
- russian1:{en:"Russian-1",hi:"Russian-1",gu:"Russian-1"},
- table1:{en:"Table-1",hi:"टेबल-1",gu:"ટેબલ-1"}
+ talia:{en:"Talia",hi:"तलिया",gu:"તળિયા"},
+ pel:{en:"Pel",hi:"पेल",gu:"પેલ"},
+ mathal:{en:"Mathal",hi:"मथाल",gu:"મથાળ"},
+ russian:{en:"Russian",hi:"रशियन",gu:"રશિયન"},
+ table:{en:"Table",hi:"टेबल",gu:"ટેબલ"}
+};
+const translations={
+ en:{
+ pageTitle:"Job Work Management",subtitle:"Company-wise job work and wages",dashboard:"Dashboard",newEntry:"New Entry",allRecords:"All Records",reports:"Reports",recycleBin:"Recycle Bin",jobWorkEntry:"Job Work Entry",date:"Date",companyName:"Company Name",company:"Company",companyPlaceholder:"Enter company name",workType:"Work Type",department:"Department",totalPieces:"Total Pieces",completedPieces:"Completed / Returned Pieces",pendingRaw:"Pending Raw Pieces",rate:"Rate Per Completed Piece (₹)",totalPlaceholder:"Total pieces",completedPlaceholder:"Completed pieces",ratePlaceholder:"Rate",wagesCompleted:"Wages for Completed Pieces",pendingWages:"Pending Pieces Wages (Not Counted)",paymentDue:"Payment Due (B only)",paidOutside:"Amount Paid to Outside Company (₹)",note:"Wages are calculated ONLY on completed/returned pieces. Pending pieces do not count until completed.",saveEntry:"Save Entry",clear:"Clear",allJobRecords:"All Job Work Records",filterCompany:"Filter by Company Name",searchCompany:"Search company",type:"Type",total:"Total Pieces",completed:"Completed",pending:"Pending",rateShort:"Rate",wages:"Wages",paidB:"Paid (B)",dueB:"Due (B)",action:"Action",jobReport:"Job Work Report",fromDate:"From Date",toDate:"To Date",showReport:"Show Report",savePNG:"Save as Image (PNG)",reportNote:"Reports include completed-piece wages only. Pending-piece wages are excluded.",footer:"© 2026 HEER GEMS. All Rights Reserved.",take:"A - Outside Work Received",give:"B - Work Given to Outside Company",saved:"Entry saved.",updated:"Entry updated.",noRecords:"No records found.",edit:"Edit",delete:"Move to Bin",restore:"Restore",confirm:"Move this record to Recycle Bin?",confirmPermanent:"Permanently delete this record?",error:"Error: ",given:"Work Given (B)",received:"Work Received (A)",wagesLabel:"Wages on Completed Pieces",paid:"Paid",due:"Due",companyDetails:"Company-wise Details",departmentSummary:"Department Summary",officeRecord:"HEER GEMS - OFFICE RECORD",pleaseValid:"Please select a valid date range.",pngMissing:"PNG library not loaded. Check internet.",pngSaved:"PNG image saved.",noReport:"No report to export",pngFailed:"PNG conversion failed",permission:"You do not have permission to access Job Work data. Check Firestore Rules.",loadError:"Could not load Job Work data: ",login:"Please sign in as the authorized admin.",piecesError:"Check pieces, completed pieces, rate and payment values.",required:"Please enter date, company, total pieces, completed pieces and rate.",paidError:"Paid amount cannot be greater than wages for completed pieces."
+ },
+ hi:{
+ pageTitle:"जॉब वर्क प्रबंधन",subtitle:"कंपनी के अनुसार काम और मजदूरी",dashboard:"डैशबोर्ड",newEntry:"नई एंट्री",allRecords:"सभी रिकॉर्ड",reports:"रिपोर्ट",recycleBin:"रीसायकल बिन",jobWorkEntry:"जॉब वर्क एंट्री",date:"तारीख",companyName:"कंपनी का नाम",company:"कंपनी",companyPlaceholder:"कंपनी का नाम लिखें",workType:"काम का प्रकार",department:"विभाग",totalPieces:"कुल पीस",completedPieces:"पूरे / वापस आए पीस",pendingRaw:"बाकी कच्चे पीस",rate:"प्रति पूरे पीस की दर (₹)",totalPlaceholder:"कुल पीस",completedPlaceholder:"पूरे पीस",ratePlaceholder:"दर",wagesCompleted:"पूरे पीस की मजदूरी",pendingWages:"बाकी पीस की मजदूरी (नहीं जोड़ी)",paymentDue:"बाकी भुगतान (केवल B)",paidOutside:"बाहरी कंपनी को दिया भुगतान (₹)",note:"मजदूरी केवल पूरे/वापस आए पीस पर गिनी जाएगी। बाकी पीस पूरे होने तक नहीं गिने जाएंगे।",saveEntry:"एंट्री सेव करें",clear:"साफ करें",allJobRecords:"सभी जॉब वर्क रिकॉर्ड",filterCompany:"कंपनी के नाम से खोजें",searchCompany:"कंपनी खोजें",type:"प्रकार",total:"कुल पीस",completed:"पूरे",pending:"बाकी",rateShort:"दर",wages:"मजदूरी",paidB:"दिया (B)",dueB:"बाकी (B)",action:"कार्य",jobReport:"जॉब वर्क रिपोर्ट",fromDate:"शुरुआत तारीख",toDate:"अंतिम तारीख",showReport:"रिपोर्ट दिखाएं",savePNG:"PNG इमेज सेव करें",reportNote:"रिपोर्ट में केवल पूरे पीस की मजदूरी शामिल है। बाकी पीस की मजदूरी शामिल नहीं है।",footer:"© 2026 HEER GEMS. सर्वाधिकार सुरक्षित।",take:"A - बाहर से काम मिला",give:"B - बाहर काम दिया",saved:"एंट्री सेव हुई।",updated:"एंट्री अपडेट हुई।",noRecords:"कोई रिकॉर्ड नहीं मिला।",edit:"एडिट",delete:"बिन में भेजें",restore:"वापस लाएं",confirm:"इस रिकॉर्ड को रीसायकल बिन में भेजें?",confirmPermanent:"इस रिकॉर्ड को हमेशा के लिए हटाएं?",error:"त्रुटि: ",given:"दिया गया काम (B)",received:"मिला हुआ काम (A)",wagesLabel:"पूरे पीस की मजदूरी",paid:"भुगतान",due:"बाकी",companyDetails:"कंपनी के अनुसार विवरण",departmentSummary:"विभाग सारांश",officeRecord:"HEER GEMS - कार्यालय रिकॉर्ड",pleaseValid:"कृपया सही तारीख सीमा चुनें।",pngMissing:"PNG लाइब्रेरी लोड नहीं हुई। इंटरनेट जांचें।",pngSaved:"PNG इमेज सेव हुई।",noReport:"एक्सपोर्ट करने के लिए रिपोर्ट नहीं है",pngFailed:"PNG रूपांतरण विफल हुआ",permission:"Job Work डेटा की अनुमति नहीं है। Firestore Rules जांचें।",loadError:"Job Work डेटा लोड नहीं हुआ: ",login:"कृपया अधिकृत एडमिन से लॉगिन करें।",piecesError:"पीस, पूरे पीस, दर और भुगतान जांचें।",required:"तारीख, कंपनी, कुल पीस, पूरे पीस और दर भरें।",paidError:"दिया गया भुगतान पूरे पीस की मजदूरी से अधिक नहीं हो सकता।"
+ },
+ gu:{
+ pageTitle:"જોબ વર્ક મેનેજમેન્ટ",subtitle:"કંપની પ્રમાણે કામ અને મજૂરી",dashboard:"ડેશબોર્ડ",newEntry:"નવી એન્ટ્રી",allRecords:"બધા રેકોર્ડ",reports:"રિપોર્ટ",recycleBin:"રીસાયકલ બિન",jobWorkEntry:"જોબ વર્ક એન્ટ્રી",date:"તારીખ",companyName:"કંપનીનું નામ",company:"કંપની",companyPlaceholder:"કંપનીનું નામ લખો",workType:"કામનો પ્રકાર",department:"વિભાગ",totalPieces:"કુલ પીસ",completedPieces:"પૂર્ણ / પરત આવેલા પીસ",pendingRaw:"બાકી કાચા પીસ",rate:"દર પૂર્ણ પીસનો ભાવ (₹)",totalPlaceholder:"કુલ પીસ",completedPlaceholder:"પૂર્ણ પીસ",ratePlaceholder:"ભાવ",wagesCompleted:"પૂર્ણ પીસની મજૂરી",pendingWages:"બાકી પીસની મજૂરી (ગણતરીમાં નથી)",paymentDue:"બાકી ચુકવણી (ફક્ત B)",paidOutside:"બહારની કંપનીને ચૂકવેલી રકમ (₹)",note:"મજૂરી ફક્ત પૂર્ણ/પરત આવેલા પીસ પર ગણાશે. બાકી પીસ પૂર્ણ થાય ત્યાં સુધી ગણાશે નહીં.",saveEntry:"એન્ટ્રી સેવ કરો",clear:"સાફ કરો",allJobRecords:"બધા જોબ વર્ક રેકોર્ડ",filterCompany:"કંપનીના નામથી શોધો",searchCompany:"કંપની શોધો",type:"પ્રકાર",total:"કુલ પીસ",completed:"પૂર્ણ",pending:"બાકી",rateShort:"ભાવ",wages:"મજૂરી",paidB:"ચૂકવેલ (B)",dueB:"બાકી (B)",action:"કાર્ય",jobReport:"જોબ વર્ક રિપોર્ટ",fromDate:"શરૂઆતની તારીખ",toDate:"અંતિમ તારીખ",showReport:"રિપોર્ટ બતાવો",savePNG:"PNG ઇમેજ સેવ કરો",reportNote:"રિપોર્ટમાં ફક્ત પૂર્ણ પીસની મજૂરી સામેલ છે. બાકી પીસની મજૂરી સામેલ નથી.",footer:"© 2026 HEER GEMS. સર્વાધિકાર સુરક્ષિત.",take:"A - બહારથી કામ મળ્યું",give:"B - બહાર કામ આપ્યું",saved:"એન્ટ્રી સેવ થઈ.",updated:"એન્ટ્રી અપડેટ થઈ.",noRecords:"કોઈ રેકોર્ડ મળ્યો નથી.",edit:"ફેરફાર",delete:"બિનમાં મોકલો",restore:"પાછું લાવો",confirm:"આ રેકોર્ડ રીસાયકલ બિનમાં મોકલવો?",confirmPermanent:"આ રેકોર્ડ કાયમ માટે ડિલીટ કરવો?",error:"ભૂલ: ",given:"આપેલું કામ (B)",received:"મળેલું કામ (A)",wagesLabel:"પૂર્ણ પીસની મજૂરી",paid:"ચૂકવેલ",due:"બાકી",companyDetails:"કંપની પ્રમાણે વિગતો",departmentSummary:"વિભાગનો સારાંશ",officeRecord:"HEER GEMS - ઓફિસ રેકોર્ડ",pleaseValid:"કૃપા કરીને યોગ્ય તારીખ પસંદ કરો.",pngMissing:"PNG લાઇબ્રેરી લોડ થઈ નથી. ઇન્ટરનેટ તપાસો.",pngSaved:"PNG ઇમેજ સેવ થઈ.",noReport:"એક્સપોર્ટ કરવા રિપોર્ટ નથી",pngFailed:"PNG રૂપાંતર નિષ્ફળ થયું",permission:"Job Work ડેટાની પરવાનગી નથી. Firestore Rules તપાસો.",loadError:"Job Work ડેટા લોડ થઈ શક્યો નથી: ",login:"કૃપા કરીને અધિકૃત એડમિન તરીકે લોગિન કરો.",piecesError:"પીસ, પૂર્ણ પીસ, ભાવ અને ચુકવણી તપાસો.",required:"તારીખ, કંપની, કુલ પીસ, પૂર્ણ પીસ અને ભાવ ભરો.",paidError:"ચૂકવેલી રકમ પૂર્ણ પીસની મજૂરી કરતાં વધારે ન હોઈ શકે."
+ }
 };
 
-const keys=Object.keys(departments);
-let language="en";
-let entries=[];
-let authorized=false;
-let editingId=null;
-let reportDates=[];
+let lang="en",records=[],authorized=false,editingId=null;
+const tr=k=>translations[lang]?.[k]??translations.en[k]??k;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const number=n=>Number(n||0).toLocaleString("en-IN");
+const dateFormat=s=>s?s.split("-").reverse().join("/"):"";
+const completed=x=>Number(x.completedPieces??x.pieces??0);
+const pending=x=>Math.max(0,Number(x.pieces||0)-completed(x));
+const wages=x=>Number((completed(x)*Number(x.rate||0)).toFixed(2));
+const paid=x=>Number(x.paidAmount||0);
+const due=x=>Math.max(0,wages(x)-paid(x));
 
-const words={
-en:{
- title:"Production Management",admin:"Admin Office Panel",
- entryTab:"Daily Entry",bookTab:"Monthly Notebook",reportTab:"Office Report",trashTab:"Recycle Bin",
- entryTitle:"Daily Production Entry",department:"Department",date:"Date",
- workers:"Number of Artisans",production:"Total Production (Pieces)",repair:"Repair Pieces",
- save:"Save Entry",update:"Update Entry",clear:"Clear",
- note:"One entry per department per date. Repair is recorded separately.",
- bookTitle:"Monthly Notebook",bookDept:"Select Department",
- totalProduction:"Total Production",totalRepair:"Total Repair",totalWorkers:"Artisan Count Total",
- action:"Action",edit:"Edit",delete:"Delete",restore:"Restore",permanent:"Permanent Delete",
- from:"From Date",to:"To Date",show:"Show Report",saveImage:"Save as Image (PNG)",
- rangeNote:"All selected dates will be saved together in one PNG image.",
- report:"DAILY PRODUCTION REPORT",office:"OFFICE COPY",dateText:"Date:",
- fullDay:"Full Day",deptHead:"Department",workersHead:"Artisans",
- prodHead:"Production (Pieces)",repairHead:"Repair Pieces",total:"TOTAL",
- prepared:"Prepared By / Signature",checked:"Checked By / Signature",
- footer:"HEER GEMS - OFFICE RECORD",none:"No entries found.",
- saved:"Entry saved successfully.",updated:"Entry updated successfully.",
- duplicate:"An entry already exists for this department and date.",
- confirmDelete:"Move this entry to Recycle Bin?",
- confirmPermanent:"Permanently delete this entry?",
- badDate:"Please select valid From Date and To Date.",
- dateOrder:"From Date cannot be after To Date.",
- loading:"Preparing your PNG image. Please wait...",
- imageDone:"All selected dates saved in one PNG image.",
- imageError:"Image could not be created. Please try again.",
- noData:"No entries found for this date.",back:"← Dashboard",
- printBook:"Print Notebook"
-},
-hi:{
- title:"उत्पादन प्रबंधन",admin:"एडमिन ऑफिस पैनल",
- entryTab:"दैनिक एंट्री",bookTab:"मासिक रजिस्टर",reportTab:"ऑफिस रिपोर्ट",trashTab:"रीसायकल बिन",
- entryTitle:"दैनिक उत्पादन एंट्री",department:"विभाग",date:"तारीख",
- workers:"कारीगरों की संख्या",production:"कुल उत्पादन (पीस)",repair:"रिपेयर पीस",
- save:"एंट्री सेव करें",update:"अपडेट करें",clear:"साफ करें",
- note:"प्रति विभाग और तारीख केवल एक एंट्री। रिपेयर अलग दर्ज होगा।",
- bookTitle:"मासिक रजिस्टर",bookDept:"विभाग चुनें",
- totalProduction:"कुल उत्पादन",totalRepair:"कुल रिपेयर",totalWorkers:"कारीगरों की संख्या",
- action:"कार्य",edit:"एडिट",delete:"डिलीट",restore:"वापस लाएं",permanent:"हमेशा के लिए हटाएं",
- from:"शुरुआती तारीख",to:"अंतिम तारीख",show:"रिपोर्ट दिखाएं",saveImage:"इमेज सेव करें (PNG)",
- rangeNote:"चुनी गई सभी तारीखें एक PNG इमेज में सेव होंगी।",
- report:"दैनिक उत्पादन रिपोर्ट",office:"ऑफिस कॉपी",dateText:"तारीख:",
- fullDay:"पूरा दिन",deptHead:"विभाग",workersHead:"कारीगर",
- prodHead:"उत्पादन (पीस)",repairHead:"रिपेयर पीस",total:"कुल",
- prepared:"तैयार करने वाले / हस्ताक्षर",checked:"जांच करने वाले / हस्ताक्षर",
- footer:"HEER GEMS - ऑफिस रिकॉर्ड",none:"कोई एंट्री नहीं मिली।",
- saved:"एंट्री सेव हो गई।",updated:"एंट्री अपडेट हो गई।",
- duplicate:"इस विभाग और तारीख की एंट्री पहले से मौजूद है।",
- confirmDelete:"इस एंट्री को रीसायकल बिन में भेजें?",
- confirmPermanent:"क्या इसे हमेशा के लिए हटाना चाहते हैं?",
- badDate:"कृपया सही तारीख चुनें।",dateOrder:"शुरुआती तारीख अंतिम तारीख के बाद नहीं हो सकती।",
- loading:"PNG इमेज तैयार हो रही है। कृपया प्रतीक्षा करें...",
- imageDone:"सभी तारीखें एक PNG इमेज में सेव हो गईं।",
- imageError:"इमेज नहीं बन पाई। फिर कोशिश करें।",
- noData:"इस तारीख की एंट्री नहीं मिली।",back:"← डैशबोर्ड",
- printBook:"रजिस्टर प्रिंट करें"
-},
-gu:{
- title:"પ્રોડક્શન મેનેજમેન્ટ",admin:"એડમિન ઓફિસ પેનલ",
- entryTab:"દૈનિક એન્ટ્રી",bookTab:"માસિક નોટબુક",reportTab:"ઓફિસ રિપોર્ટ",trashTab:"રીસાયકલ બિન",
- entryTitle:"દૈનિક પ્રોડક્શન એન્ટ્રી",department:"વિભાગ",date:"તારીખ",
- workers:"કારીગરોની સંખ્યા",production:"કુલ પ્રોડક્શન (પીસ)",repair:"રિપેર પીસ",
- save:"એન્ટ્રી સેવ કરો",update:"અપડેટ કરો",clear:"સાફ કરો",
- note:"દરેક વિભાગ અને તારીખ માટે એક જ એન્ટ્રી. રિપેર અલગ નોંધાશે.",
- bookTitle:"માસિક નોટબુક",bookDept:"વિભાગ પસંદ કરો",
- totalProduction:"કુલ પ્રોડક્શન",totalRepair:"કુલ રિપેર",totalWorkers:"કારીગરોની સંખ્યા",
- action:"કાર્ય",edit:"એડિટ",delete:"ડિલીટ",restore:"રીસ્ટોર",permanent:"કાયમ માટે ડિલીટ",
- from:"શરૂઆતની તારીખ",to:"છેલ્લી તારીખ",show:"રિપોર્ટ બતાવો",saveImage:"ઇમેજ સેવ કરો (PNG)",
- rangeNote:"પસંદ કરેલી બધી તારીખો એક PNG ઇમેજમાં સેવ થશે.",
- report:"દૈનિક પ્રોડક્શન રિપોર્ટ",office:"ઓફિસ કોપી",dateText:"તારીખ:",
- fullDay:"આખો દિવસ",deptHead:"વિભાગ",workersHead:"કારીગરો",
- prodHead:"પ્રોડક્શન (પીસ)",repairHead:"રિપેર પીસ",total:"કુલ",
- prepared:"તૈયાર કરનાર / સહી",checked:"ચકાસનાર / સહી",
- footer:"HEER GEMS - ઓફિસ રેકોર્ડ",none:"કોઈ એન્ટ્રી મળી નથી.",
- saved:"એન્ટ્રી સેવ થઈ ગઈ.",updated:"એન્ટ્રી અપડેટ થઈ ગઈ.",
- duplicate:"આ વિભાગ અને તારીખની એન્ટ્રી પહેલેથી છે.",
- confirmDelete:"આ એન્ટ્રી રીસાયકલ બિનમાં મોકલવી?",
- confirmPermanent:"આ એન્ટ્રી કાયમ માટે ડિલીટ કરવી?",
- badDate:"કૃપા કરીને સાચી તારીખ પસંદ કરો.",dateOrder:"શરૂઆતની તારીખ છેલ્લી તારીખ પછી ન હોવી જોઈએ.",
- loading:"PNG ઇમેજ તૈયાર થઈ રહી છે. કૃપા કરીને રાહ જુઓ...",
- imageDone:"બધી તારીખો એક PNG ઇમેજમાં સેવ થઈ ગઈ.",
- imageError:"ઇમેજ બનાવી શકાઈ નથી. ફરી પ્રયાસ કરો.",
- noData:"આ તારીખની એન્ટ્રી મળી નથી.",back:"← ડેશબોર્ડ",
- printBook:"નોટબુક પ્રિન્ટ કરો"
-}
-};
+function msg(s,color="green"){$("message").textContent=s;$("message").style.color=color}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function deptName(k){return departments[k]?.[lang]||k}
+function typeName(k){return tr(k)}
 
-const t=k=>words[language][k]||words.en[k]||k;
-
-function today(){
- const d=new Date();
- return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-}
-function formatNumber(n){
- return Number(n||0).toLocaleString(language==="en"?"en-IN":language==="hi"?"hi-IN":"gu-IN");
-}
-function formatDate(s){
- if(!s)return "";
- const [y,m,d]=s.split("-");
- return `${d}/${m}/${y}`;
-}
-function showMessage(message,color="green"){
- $("message").textContent=message;
- $("message").style.color=color;
-}
-function fillDepartments(id){
- const old=$(id).value;
- $(id).innerHTML=keys.map(k=>
-  `<option value="${k}">${departments[k][language]}</option>`
- ).join("");
- if(keys.includes(old))$(id).value=old;
-}
-
-function setLanguage(lang){
- language=words[lang]?lang:"en";
- document.documentElement.lang=language;
- fillDepartments("dept");
- fillDepartments("bookDept");
-
- const map={
-  pageTitle:"title",adminLabel:"admin",
-  tabEntry:"entryTab",tabBook:"bookTab",tabReport:"reportTab",tabTrash:"trashTab",
-  entryTitle:"entryTitle",deptLabel:"department",dateLabel:"date",
-  workersLabel:"workers",prodLabel:"production",repairLabel:"repair",
-  clearBtn:"clear",entryNote:"note",bookTitle:"bookTitle",
-  bookDeptLabel:"bookDept",sumProdLabel:"totalProduction",
-  sumRepairLabel:"totalRepair",sumWorkersLabel:"totalWorkers",
-  hDate:"date",hProd:"production",hRepair:"repair",hWorkers:"workers",
-  hAction:"action",reportTitle:"reportTab",fromLabel:"from",toLabel:"to",
-  showReportBtn:"show",saveImageBtn:"saveImage",rangeNote:"rangeNote",
-  trashTitle:"trashTab",trashDateHead:"date",trashDeptHead:"department",
-  trashProdHead:"production",trashRepairHead:"repair",
-  trashWorkersHead:"workers",trashActionHead:"action",
-  backBtn:"back",printBookBtn:"printBook"
- };
-
- Object.entries(map).forEach(([id,key])=>{
-  if($(id))$(id).textContent=t(key);
+function setLang(l){
+ lang=translations[l]?l:"en";
+ document.documentElement.lang=lang;
+ $("language").value=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key]!==undefined)el.textContent=translations[lang][key];
  });
-
- $("saveBtn").textContent=editingId?t("update"):t("save");
- renderBook();
- renderTrash();
- renderReport();
-}
-$("language").addEventListener("change",e=>setLanguage(e.target.value));
-
-function switchPanel(name){
- ["entry","book","report","trash"].forEach(k=>{
-  $(k+"Panel").classList.toggle("hidden",k!==name);
-  $("tab"+k[0].toUpperCase()+k.slice(1)).className=
-   k===name?"active":"secondary";
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.dataset.i18nPlaceholder;
+  if(translations[lang][key]!==undefined)el.placeholder=translations[lang][key];
  });
- if(name==="book")renderBook();
- if(name==="trash")renderTrash();
- if(name==="report")renderReport();
+ const type=$("type"),selectedType=type.value;
+ type.innerHTML=`<option value="take">${tr("take")}</option><option value="give">${tr("give")}</option>`;
+ type.value=selectedType;
+ const dept=$("department"),selectedDept=dept.value;
+ dept.innerHTML=Object.keys(departments).map(k=>`<option value="${k}">${deptName(k)}</option>`).join("");
+ dept.value=selectedDept;
+ $("saveBtn").textContent=editingId?({"en":"Update Entry","hi":"एंट्री अपडेट करें","gu":"એન્ટ્રી અપડેટ કરો"}[lang]):tr("saveEntry");
+ updateCalc();
+ renderRecords();renderTrash();renderReport();
 }
-$("tabEntry").onclick=()=>switchPanel("entry");
-$("tabBook").onclick=()=>switchPanel("book");
-$("tabReport").onclick=()=>switchPanel("report");
-$("tabTrash").onclick=()=>switchPanel("trash");
-$("backBtn").onclick=()=>location.href="dashboard.html";
+$("language").addEventListener("change",e=>setLang(e.target.value));
+$("dashboardBtn").onclick=()=>location.href="dashboard.html";
 
-async function loadEntries(){
- const snap=await getDocs(collection(db,"productionEntries"));
- entries=snap.docs.map(d=>({id:d.id,...d.data()}));
- renderBook();
- renderTrash();
- renderReport();
+function updateCalc(){
+ const total=Number($("pieces").value||0),done=Number($("completedPieces").value||0),rate=Number($("rate").value||0);
+ const amount=done*rate;
+ $("pendingPieces").value=Math.max(0,total-done);
+ $("totalAmount").textContent=money(amount);
+ $("pendingAmount").textContent=money(0);
+ const paidValue=Number($("paidAmount").value||0);
+ $("dueAmount").textContent=money(Math.max(0,amount-paidValue));
+ $("paymentBox").classList.toggle("hidden",$("type").value!=="give");
 }
+["pieces","completedPieces","rate","paidAmount"].forEach(id=>$(id).addEventListener("input",updateCalc));
+$("type").addEventListener("change",updateCalc);
 
+function showPanel(name){
+ ["entry","records","report","trash"].forEach(k=>{$(k+"Panel").classList.toggle("hidden",k!==name);$(k+"Tab").className=k===name?"active":"secondary"});
+ if(name==="records")renderRecords();if(name==="report")renderReport();if(name==="trash")renderTrash();
+}
+$("entryTab").onclick=()=>showPanel("entry");$("recordsTab").onclick=()=>showPanel("records");$("reportTab").onclick=()=>showPanel("report");$("trashTab").onclick=()=>showPanel("trash");
+
+async function load(){
+ const snap=await getDocs(collection(db,"jobWorkEntries"));
+ records=snap.docs.map(d=>({id:d.id,...d.data()}));
+ renderRecords();renderTrash();renderReport();
+}
 function clearForm(){
- editingId=null;
- $("date").value=today();
- $("workers").value="";
- $("production").value="";
- $("repair").value="";
- $("saveBtn").textContent=t("save");
+ editingId=null;$("date").value=today();$("company").value="";$("type").value="take";$("department").value="talia";$("pieces").value="";$("completedPieces").value="";$("pendingPieces").value="0";$("rate").value="";$("paidAmount").value="0";
+ $("saveBtn").textContent=tr("saveEntry");updateCalc();
 }
 $("clearBtn").onclick=clearForm;
 
 $("saveBtn").onclick=async()=>{
  if(!authorized)return;
-
- const department=$("dept").value;
- const date=$("date").value;
- const raw=[$("workers").value,$("production").value,$("repair").value];
- const values=raw.map(Number);
-
- if(!date||raw.some(v=>v==="")||
-    values.some(v=>!Number.isInteger(v)||v<0)){
-  showMessage("Please enter the date and valid whole numbers.","red");
-  return;
- }
-
- const newId=department+"_"+date;
-
- const duplicate=entries.find(x=>
-  x.id!==editingId&&x.department===department&&x.date===date
- );
-
- if(duplicate){
-  showMessage(t("duplicate"),"red");
-  return;
- }
-
- const targetId=editingId||newId;
- const data={
-  department,
-  departmentName:departments[department].en,
-  date,
-  workers:values[0],
-  production:values[1],
-  repair:values[2],
-  deleted:false,
-  updatedAt:new Date().toISOString()
- };
-
+ const date=$("date").value,company=$("company").value.trim(),type=$("type").value,department=$("department").value;
+ const total=Number($("pieces").value),done=Number($("completedPieces").value),rate=Number($("rate").value),paidValue=type==="give"?Number($("paidAmount").value||0):0;
+ if(!date||!company||$("pieces").value===""||$("completedPieces").value===""||$("rate").value===""){msg(tr("required"),"red");return}
+ if(!Number.isInteger(total)||total<=0||!Number.isInteger(done)||done<0||done>total||!Number.isFinite(rate)||rate<0||!Number.isFinite(paidValue)||paidValue<0){msg(tr("piecesError"),"red");return}
+ const amount=Number((done*rate).toFixed(2));
+ if(paidValue>amount){msg(tr("paidError"),"red");return}
+ const data={date,company,type,department,pieces:total,completedPieces:done,pendingPieces:total-done,rate,amount,paidAmount:paidValue,deleted:false,updatedAt:new Date().toISOString()};
  try{
   $("saveBtn").disabled=true;
-  await setDoc(doc(db,"productionEntries",targetId),data,{merge:true});
-  showMessage(editingId?t("updated"):t("saved"));
-  clearForm();
-  await loadEntries();
- }catch(error){
-  console.error(error);
-  showMessage(error.message,"red");
- }finally{
-  $("saveBtn").disabled=false;
- }
+  if(editingId){await updateDoc(doc(db,"jobWorkEntries",editingId),data);msg(tr("updated"))}
+  else{const id="job_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);await setDoc(doc(db,"jobWorkEntries",id),data);msg(tr("saved"))}
+  clearForm();await load();
+ }catch(e){console.error(e);msg(tr("error")+e.message,"red")}
+ finally{$("saveBtn").disabled=false}
 };
 
-function renderBook(){
+function renderRecords(){
  if(!authorized)return;
-
- const department=$("bookDept").value||keys[0];
- const month=today().slice(0,7);
-
- const list=entries.filter(x=>
-  x.department===department&&
-  x.date?.startsWith(month)&&
-  !x.deleted
- ).sort((a,b)=>a.date.localeCompare(b.date));
-
- const sum=key=>list.reduce((s,x)=>s+Number(x[key]||0),0);
-
- $("monthName").textContent=new Date(month+"-01").toLocaleDateString(
-  language==="en"?"en-IN":language==="hi"?"hi-IN":"gu-IN",
-  {month:"long",year:"numeric"}
- );
-
- $("sumProd").textContent=formatNumber(sum("production"));
- $("sumRepair").textContent=formatNumber(sum("repair"));
- $("sumWorkers").textContent=formatNumber(sum("workers"));
-
- $("bookRows").innerHTML=list.length?list.map(x=>`
-  <tr>
-   <td>${formatDate(x.date)}</td>
-   <td>${formatNumber(x.production)}</td>
-   <td>${formatNumber(x.repair)}</td>
-   <td>${formatNumber(x.workers)}</td>
-   <td class="no-print">
-    <button class="secondary" data-edit="${x.id}">${t("edit")}</button>
-    <button class="danger" data-delete="${x.id}">${t("delete")}</button>
-   </td>
-  </tr>
- `).join(""):`<tr><td colspan="5">${t("none")}</td></tr>`;
-
- $("bookRows").querySelectorAll("[data-edit]").forEach(b=>{
-  b.onclick=()=>editEntry(b.dataset.edit);
- });
- $("bookRows").querySelectorAll("[data-delete]").forEach(b=>{
-  b.onclick=()=>moveToTrash(b.dataset.delete);
- });
+ const q=$("searchCompany").value.trim().toLowerCase();
+ const list=records.filter(x=>!x.deleted&&String(x.company||"").toLowerCase().includes(q)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $("recordRows").innerHTML=list.length?list.map(x=>`<tr>
+ <td>${dateFormat(x.date)}</td><td>${escapeHTML(x.company)}</td><td>${typeName(x.type)}</td><td>${deptName(x.department)}</td><td>${number(x.pieces)}</td><td>${number(completed(x))}</td><td>${number(pending(x))}</td><td>${money(x.rate)}</td><td>${money(wages(x))}</td><td>${x.type==="give"?money(paid(x)):"—"}</td><td>${x.type==="give"?money(due(x)):"—"}</td>
+ <td><button class="secondary" data-edit="${escapeHTML(x.id)}">${tr("edit")}</button> <button class="danger" data-del="${escapeHTML(x.id)}">${tr("delete")}</button></td></tr>`).join(""):`<tr><td colspan="12">${tr("noRecords")}</td></tr>`;
+ $("recordRows").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editRecord(b.dataset.edit));
+ $("recordRows").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>moveTrash(b.dataset.del));
 }
-$("bookDept").onchange=renderBook;
+$("searchCompany").oninput=renderRecords;
 
-function editEntry(id){
- const x=entries.find(e=>e.id===id);
- if(!x||x.deleted)return;
-
- editingId=id;
- $("dept").value=x.department;
- $("date").value=x.date;
- $("workers").value=x.workers;
- $("production").value=x.production;
- $("repair").value=x.repair;
- $("saveBtn").textContent=t("update");
- switchPanel("entry");
- window.scrollTo({top:0,behavior:"smooth"});
+function editRecord(id){
+ const x=records.find(r=>r.id===id);if(!x||x.deleted)return;
+ editingId=id;$("date").value=x.date||today();$("company").value=x.company||"";$("type").value=x.type||"take";$("department").value=x.department||"talia";$("pieces").value=Number(x.pieces||0);$("completedPieces").value=completed(x);$("rate").value=Number(x.rate||0);$("paidAmount").value=paid(x);
+ $("saveBtn").textContent=({"en":"Update Entry","hi":"एंट्री अपडेट करें","gu":"એન્ટ્રી અપડેટ કરો"}[lang]);updateCalc();showPanel("entry");window.scrollTo({top:0,behavior:"smooth"});
 }
-
-async function moveToTrash(id){
- if(!confirm(t("confirmDelete")))return;
- try{
-  await updateDoc(doc(db,"productionEntries",id),{
-   deleted:true,
-   deletedAt:new Date().toISOString()
-  });
-  showMessage("Deleted entry moved to Recycle Bin.");
-  await loadEntries();
- }catch(error){
-  showMessage(error.message,"red");
- }
+async function moveTrash(id){
+ if(!confirm(tr("confirm")))return;
+ try{await updateDoc(doc(db,"jobWorkEntries",id),{deleted:true,deletedAt:new Date().toISOString()});await load()}
+ catch(e){msg(tr("error")+e.message,"red")}
 }
-
 function renderTrash(){
  if(!authorized)return;
- const list=entries.filter(x=>x.deleted);
-
- $("trashRows").innerHTML=list.length?list.map(x=>`
-  <tr>
-   <td>${formatDate(x.date)}</td>
-   <td>${departments[x.department]?.[language]||x.department}</td>
-   <td>${formatNumber(x.production)}</td>
-   <td>${formatNumber(x.repair)}</td>
-   <td>${formatNumber(x.workers)}</td>
-   <td>
-    <button class="gold" data-restore="${x.id}">${t("restore")}</button>
-    <button class="danger" data-hard="${x.id}">×</button>
-   </td>
-  </tr>
- `).join(""):`<tr><td colspan="6">${t("none")}</td></tr>`;
-
- $("trashRows").querySelectorAll("[data-restore]").forEach(b=>{
-  b.onclick=async()=>{
-   try{
-    await updateDoc(doc(db,"productionEntries",b.dataset.restore),{deleted:false});
-    await loadEntries();
-   }catch(e){showMessage(e.message,"red")}
-  };
- });
-
- $("trashRows").querySelectorAll("[data-hard]").forEach(b=>{
-  b.onclick=async()=>{
-   if(!confirm(t("confirmPermanent")))return;
-   try{
-    await deleteDoc(doc(db,"productionEntries",b.dataset.hard));
-    await loadEntries();
-   }catch(e){showMessage(e.message,"red")}
-  };
- });
-
+ const list=records.filter(x=>x.deleted);
+ $("trashRows").innerHTML=list.length?list.map(x=>`<tr><td>${dateFormat(x.date)}</td><td>${escapeHTML(x.company)}</td><td>${typeName(x.type)}</td><td>${deptName(x.department)}</td><td>${number(x.pieces)}</td><td>${number(completed(x))}</td><td>${number(pending(x))}</td><td>${money(wages(x))}</td><td><button class="gold" data-restore="${escapeHTML(x.id)}">${tr("restore")}</button> <button class="danger" data-hard="${escapeHTML(x.id)}">×</button></td></tr>`).join(""):`<tr><td colspan="9">${tr("noRecords")}</td></tr>`;
+ $("trashRows").querySelectorAll("[data-restore]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"jobWorkEntries",b.dataset.restore),{deleted:false});await load()}catch(e){msg(tr("error")+e.message,"red")}});
+ $("trashRows").querySelectorAll("[data-hard]").forEach(b=>b.onclick=async()=>{if(!confirm(tr("confirmPermanent")))return;try{await deleteDoc(doc(db,"jobWorkEntries",b.dataset.hard));await load()}catch(e){msg(tr("error")+e.message,"red")}});
 }
 
-function dateList(from,to){
- const result=[];
- const d=new Date(from+"T12:00:00");
- const end=new Date(to+"T12:00:00");
-
- while(d<=end&&result.length<366){
-  result.push(
-   `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`
-  );
-  d.setDate(d.getDate()+1);
- }
- return result;
+function reportHTML(from,to){
+ const list=records.filter(x=>!x.deleted&&x.date>=from&&x.date<=to);
+ const given=list.filter(x=>x.type==="give"),received=list.filter(x=>x.type==="take");
+ const sum=(arr,fn)=>arr.reduce((s,x)=>s+fn(x),0),groups={};
+ list.forEach(x=>{const key=x.type+"_"+x.department;if(!groups[key])groups[key]={total:0,completed:0,pending:0,amount:0,paid:0,due:0};groups[key].total+=Number(x.pieces||0);groups[key].completed+=completed(x);groups[key].pending+=pending(x);groups[key].amount+=wages(x);groups[key].paid+=paid(x);groups[key].due+=x.type==="give"?due(x):0});
+ return `<div class="report-page"><h1>💎 HEER GEMS</h1><h2>${tr("jobReport")}</h2><p>${dateFormat(from)} - ${dateFormat(to)}</p>
+ <div class="cards">
+ <div class="stat"><small>${tr("received")}</small><strong>${number(sum(received,x=>Number(x.pieces||0)))} pcs</strong></div>
+ <div class="stat"><small>${tr("given")}</small><strong>${number(sum(given,x=>Number(x.pieces||0)))} pcs</strong></div>
+ <div class="stat"><small>${tr("wagesLabel")}</small><strong>${money(sum(list,wages))}</strong></div>
+ <div class="stat"><small>${tr("received")} - ${tr("wagesLabel")}</small><strong>${money(sum(received,wages))}</strong></div>
+ <div class="stat"><small>${tr("given")} - ${tr("wagesLabel")}</small><strong>${money(sum(given,wages))}</strong></div>
+ <div class="stat"><small>${tr("due")} (B)</small><strong>${money(sum(given,due))}</strong></div></div>
+ <h3>${tr("companyDetails")}</h3><table><thead><tr><th>${tr("date")}</th><th>${tr("company")}</th><th>${tr("type")}</th><th>${tr("department")}</th><th>${tr("total")}</th><th>${tr("completed")}</th><th>${tr("pending")}</th><th>${tr("rateShort")}</th><th>${tr("wages")}</th><th>${tr("paid")}</th><th>${tr("due")}</th></tr></thead><tbody>
+ ${list.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(x=>`<tr><td>${dateFormat(x.date)}</td><td>${escapeHTML(x.company)}</td><td>${typeName(x.type)}</td><td>${deptName(x.department)}</td><td>${number(x.pieces)}</td><td>${number(completed(x))}</td><td>${number(pending(x))}</td><td>${money(x.rate)}</td><td>${money(wages(x))}</td><td>${x.type==="give"?money(paid(x)):"—"}</td><td>${x.type==="give"?money(due(x)):"—"}</td></tr>`).join("")||`<tr><td colspan="11">${tr("noRecords")}</td></tr>`}</tbody></table>
+ <h3>${tr("departmentSummary")}</h3><table><thead><tr><th>${tr("department")}</th><th>${tr("type")}</th><th>${tr("total")}</th><th>${tr("completed")}</th><th>${tr("pending")}</th><th>${tr("wages")}</th><th>${tr("paidB")}</th><th>${tr("dueB")}</th></tr></thead><tbody>
+ ${Object.entries(groups).map(([key,v])=>{const [type,dept]=key.split("_");return `<tr><td>${deptName(dept)}</td><td>${typeName(type)}</td><td>${number(v.total)}</td><td>${number(v.completed)}</td><td>${number(v.pending)}</td><td>${money(v.amount)}</td><td>${type==="give"?money(v.paid):"—"}</td><td>${type==="give"?money(v.due):"—"}</td></tr>`}).join("")||`<tr><td colspan="8">${tr("noRecords")}</td></tr>`}</tbody></table><p>${tr("officeRecord")}</p></div>`;
 }
-
-function makeReportPage(date){
- const data=keys.map(key=>{
-  const item=entries.find(x=>
-   x.department===key&&x.date===date&&!x.deleted
-  );
-  return {
-   key,
-   workers:Number(item?.workers||0),
-   production:Number(item?.production||0),
-   repair:Number(item?.repair||0)
-  };
- });
-
- const total=field=>data.reduce((sum,x)=>sum+x[field],0);
-
- return `
- <article class="report-page">
-  <div class="rh">
-   <h1>💎 HEER GEMS</h1>
-   <h2>${t("report")}</h2>
-   <p>${t("office")}</p>
-  </div>
-
-  <div class="meta">
-   <span>${t("dateText")} ${formatDate(date)}</span>
-   <span>${t("fullDay")}</span>
-  </div>
-
-  <table class="report-table">
-   <thead>
-    <tr>
-     <th>${t("deptHead")}</th>
-     <th>${t("workersHead")}</th>
-     <th>${t("prodHead")}</th>
-     <th>${t("repairHead")}</th>
-    </tr>
-   </thead>
-   <tbody>
-    ${data.map(x=>`
-     <tr>
-      <td class="dept">${departments[x.key][language]}</td>
-      <td>${formatNumber(x.workers)}</td>
-      <td>${formatNumber(x.production)}</td>
-      <td>${formatNumber(x.repair)}</td>
-     </tr>
-    `).join("")}
-   </tbody>
-   <tfoot>
-    <tr class="total">
-     <td>${t("total")}</td>
-     <td>${formatNumber(total("workers"))}</td>
-     <td>${formatNumber(total("production"))}</td>
-     <td>${formatNumber(total("repair"))}</td>
-    </tr>
-   </tfoot>
-  </table>
-
-  <div class="sign">
-   <div>${t("prepared")}</div>
-   <div>${t("checked")}</div>
-  </div>
-
-  <p class="report-footer">${t("footer")}</p>
- </article>`;
-}
-
 function renderReport(){
- if(!authorized)return;
-
- const from=$("fromDate").value;
- const to=$("toDate").value;
-
- if(!from||!to||from>to){
-  $("reportPages").innerHTML="";
-  reportDates=[];
-  return;
- }
-
- reportDates=dateList(from,to);
- $("reportPages").innerHTML=reportDates.map(makeReportPage).join("");
+ if(!authorized)return;const from=$("fromDate").value,to=$("toDate").value;
+ if(!from||!to||from>to){$("reportContent").innerHTML="";return}
+ $("reportContent").innerHTML=reportHTML(from,to);
+ // Hide only the top labels in the six report summary cards.
+ // Keep the pieces and rupee totals visible.
+ $("reportContent").querySelectorAll(".report-page .cards .stat small").forEach(el=>el.remove());
 }
-
-$("showReportBtn").onclick=()=>{
- const from=$("fromDate").value;
- const to=$("toDate").value;
-
- if(!from||!to){
-  showMessage(t("badDate"),"red");
-  return;
- }
- if(from>to){
-  showMessage(t("dateOrder"),"red");
-  return;
- }
- if(dateList(from,to).length>=366){
-  showMessage("Please select a period of less than 366 days.","red");
-  return;
- }
-
- showMessage("");
- renderReport();
+$("showBtn").onclick=()=>{const f=$("fromDate").value,t=$("toDate").value;if(!f||!t||f>t){msg(tr("pleaseValid"),"red");return}msg("");renderReport()};
+$("fromDate").onchange=renderReport;$("toDate").onchange=renderReport;
+$("pngBtn").onclick=async()=>{
+ const from=$("fromDate").value,to=$("toDate").value;if(!from||!to||from>to){msg(tr("pleaseValid"),"red");return}
+ if(!window.html2canvas){msg(tr("pngMissing"),"red");return}
+ const btn=$("pngBtn");btn.disabled=true;
+ try{renderReport();await new Promise(r=>setTimeout(r,250));const page=$("reportContent").firstElementChild;if(!page)throw new Error(tr("noReport"));
+ const canvas=await html2canvas(page,{scale:2,backgroundColor:"#fff",logging:false,windowWidth:1200,scrollX:0,scrollY:0});const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error(tr("pngFailed"));
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`HEER-GEMS-JOB-WORK-${from}-to-${to}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);msg(tr("pngSaved"));
+ }catch(e){console.error(e);msg(tr("error")+e.message,"red")}finally{btn.disabled=false}
 };
-
-$("fromDate").onchange=renderReport;
-$("toDate").onchange=renderReport;
-
-$("saveImageBtn").onclick=async()=>{
- const from=$("fromDate").value;
- const to=$("toDate").value;
-
- if(!from||!to){
-  showMessage(t("badDate"),"red");
-  return;
- }
- if(from>to){
-  showMessage(t("dateOrder"),"red");
-  return;
- }
- if(!window.html2canvas){
-  showMessage(t("imageError"),"red");
-  return;
- }
-
- const dates=dateList(from,to);
- if(dates.length>=366){
-  showMessage("Please select a period of less than 366 days.","red");
-  return;
- }
-
- const button=$("saveImageBtn");
- button.disabled=true;
-
- try{
-  showMessage(t("loading"),"#172b45");
-
-  // Build report using the exact selected dates
-  reportDates=dates;
-  $("reportPages").innerHTML=dates.map(makeReportPage).join("");
-
-  await new Promise(resolve=>setTimeout(resolve,250));
-
-  const pages=[...document.querySelectorAll("#reportPages .report-page")];
-  if(!pages.length)throw new Error("No report pages found");
-
-  const canvases=[];
-
-  for(const page of pages){
-   const canvas=await html2canvas(page,{
-    scale:1,
-    backgroundColor:"#ffffff",
-    logging:false,
-    useCORS:false
-   });
-   canvases.push(canvas);
-  }
-
-  const width=Math.max(...canvases.map(c=>c.width));
-  const height=canvases.reduce((sum,c)=>sum+c.height,0);
-
-  // Prevent extremely large images from crashing a phone
-  if(height>30000||width*height>25000000){
-   throw new Error("Image is too large. Please select fewer dates.");
-  }
-
-  const finalCanvas=document.createElement("canvas");
-  finalCanvas.width=width;
-  finalCanvas.height=height;
-
-  const context=finalCanvas.getContext("2d");
-  context.fillStyle="#ffffff";
-  context.fillRect(0,0,width,height);
-
-  let y=0;
-  canvases.forEach(canvas=>{
-   context.drawImage(canvas,0,y);
-   y+=canvas.height;
-  });
-
-  const blob=await new Promise(resolve=>{
-   finalCanvas.toBlob(resolve,"image/png");
-  });
-
-  if(!blob)throw new Error("PNG conversion failed");
-
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-  link.href=url;
-  link.download=`HEER-GEMS-Report-${from}-to-${to}.png`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),15000);
-  showMessage(t("imageDone"));
-
- }catch(error){
-  console.error(error);
-  showMessage(t("imageError")+" "+error.message,"red");
- }finally{
-  button.disabled=false;
- }
-};
-
-$("printBookBtn").onclick=()=>window.print();
 
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  location.replace("login.html");
-  return;
- }
-
- if(user.uid!==ADMIN_UID){
-  await signOut(auth);
-  location.replace("login.html");
-  return;
- }
-
- authorized=true;
- $("date").value=today();
- $("fromDate").value=today();
- $("toDate").value=today();
-
- fillDepartments("dept");
- fillDepartments("bookDept");
-
- try{
-  await loadEntries();
-  setLanguage("en");
- }catch(error){
-  console.error(error);
-  showMessage("Could not load production data: "+error.message,"red");
- }
+ if(!user){location.replace("login.html");return}
+ if(user.uid!==ADMIN_UID){await signOut(auth);location.replace("login.html");return}
+ authorized=true;$("date").value=today();$("fromDate").value=today();$("toDate").value=today();clearForm();
+ try{await load();setLang($("language").value||"en");msg("")}
+ catch(e){console.error("Job Work load failed:",e);const detail=e.code==="permission-denied"?tr("permission"):tr("loadError")+e.message;msg(detail,"red")}
 });
 </script>
 </body>
